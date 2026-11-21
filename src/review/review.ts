@@ -1,7 +1,8 @@
 import { summarize, mergeFindings } from './advisory-report.js';
 import { reviewProject } from './project-triage.js';
 import type { Lookup } from '../advisories/osv.js';
-import { OSV_QUERY_URL } from '../advisories/osv.js';
+import { OSV_QUERY_URL, createOsvVulnLookup } from '../advisories/osv.js';
+import type { VulnLookup } from '../advisories/osv.js';
 import { parseReviewTarget } from './target.js';
 import { createHash } from 'node:crypto';
 import { reviewReportSchema } from './contracts.js';
@@ -15,15 +16,27 @@ import { checkSource } from './source-analysis.js';
 import { checkWorkflow } from './workflow-analysis.js';
 import { reviewQuestion } from './question/review.js';
 import type { ModelConfig } from '../models/chat.js';
+import { createRegistryLookup } from '../advisories/registry.js';
+import type { RegistryLookup } from '../advisories/registry.js';
 
 // A single review owns one total source deadline. Manifest entries are checked
 // sequentially, so one caller cannot multiply upstream concurrency by its size.
 export type Reviewer = (raw: string) => Promise<ReviewReport>;
 
-export function createReviewer(lookup: Lookup, exploitation: ExploitationLookup = createExploitationLookup(), models: ModelConfig | null = null): Reviewer {
+// Every external source is injectable; production defaults are created once per reviewer.
+export interface ReviewerOptions {
+  exploitation?: ExploitationLookup;
+  vulnLookup?: VulnLookup;
+  registry?: RegistryLookup;
+  models?: ModelConfig | null;
+}
+
+export function createReviewer(lookup: Lookup, options: ReviewerOptions = {}): Reviewer {
+  const exploitation = options.exploitation ?? createExploitationLookup();
+  const sources = { lookup, exploitation, vulnLookup: options.vulnLookup ?? createOsvVulnLookup(), registry: options.registry ?? createRegistryLookup(), models: options.models ?? null };
   return async (raw: string): Promise<ReviewReport> => {
     const parsed = parseReviewTarget(raw);
-    if (parsed.kind === 'question') return reviewQuestion(parsed, lookup, exploitation, models);
+    if (parsed.kind === 'question') return reviewQuestion(parsed, sources);
     if (parsed.kind === 'project_triage') return reviewProject(parsed, lookup, exploitation);
     if (parsed.kind === 'source_code' || parsed.kind === 'github_workflow_yaml') {
       const source = parsed.kind === 'source_code' ? parsed.code : parsed.yaml;

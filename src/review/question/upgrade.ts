@@ -1,9 +1,9 @@
-import { valid, compare } from 'semver';
 import { summarize } from '../advisory-report.js';
 import type { Finding } from '../contracts.js';
 import type { PackageTarget } from '../packages.js';
 import type { Lookup } from '../../advisories/osv.js';
 import { ReviewError } from '../../errors.js';
+import { compareVersions } from '../versions.js';
 
 export type Upgrade =
   | { kind: 'verified_clean'; version: string }
@@ -12,24 +12,10 @@ export type Upgrade =
   | { kind: 'not_computed' };
 export interface LookupBudget { lookups: number }
 
-const SEMVER_ECOSYSTEMS = new Set(['npm', 'crates.io']);
 const MAX_ROUNDS = 3;
 
 export function fixedVersions(finding: Finding): string[] {
   return [...new Set(finding.evidence.flatMap((e) => Array.isArray(e.fixed_versions_reported) ? e.fixed_versions_reported as string[] : []))];
-}
-
-// Plain dotted releases only; pre-releases and qualifiers are not ordered, so no upgrade is computed for them.
-export function compareVersions(ecosystem: string, a: string, b: string): number | null {
-  if (SEMVER_ECOSYSTEMS.has(ecosystem)) return valid(a) === a && valid(b) === b ? compare(a, b) : null;
-  const [x, y] = [a, b].map((v) => ecosystem === 'Go' ? v.replace(/^v/, '') : v) as [string, string];
-  if (!/^\d+(?:\.\d+)*$/.test(x) || !/^\d+(?:\.\d+)*$/.test(y)) return null;
-  const xs = x.split('.').map(Number), ys = y.split('.').map(Number);
-  for (let i = 0; i < Math.max(xs.length, ys.length); i++) {
-    const diff = (xs[i] ?? 0) - (ys[i] ?? 0);
-    if (diff) return Math.sign(diff);
-  }
-  return 0;
 }
 
 type Step = { kind: 'candidate'; version: string } | { kind: 'no_fix'; ids: string[] } | { kind: 'not_computed' };

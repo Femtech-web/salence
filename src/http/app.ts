@@ -15,7 +15,7 @@ export async function buildApp(options: { lookup?: Lookup; models?: ModelConfig 
     connectionTimeout: 15_000,
     ajv: { customOptions: { coerceTypes: false, removeAdditional: false, useDefaults: false } },
   });
-  const review = createReviewer(options.lookup ?? createOsvLookup(), undefined, options.models ?? null);
+  const review = createReviewer(options.lookup ?? createOsvLookup(), { models: options.models ?? null });
   let inFlight = 0;
   await app.register(rateLimit, { global: false, max: options.rateLimitMax ?? 30, timeWindow: 60_000, cache: 5000 });
 
@@ -39,7 +39,7 @@ export async function buildApp(options: { lookup?: Lookup; models?: ModelConfig 
   app.get('/health', async () => ({
     status: 'ok',
     service: 'salence',
-    version: '0.4.0',
+    version: '0.5.1',
     capability: 'pinned-npm-and-bounded-javascript-config-review',
     telegraph_registration: 'not_registered',
     upstream_readiness: 'not_checked',

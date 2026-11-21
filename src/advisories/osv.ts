@@ -73,6 +73,43 @@ async function readBounded(response: Response, maxBytes: number): Promise<string
   }
 }
 
+export const OSV_VULN_URL = 'https://api.osv.dev/v1/vulns/';
+// A record fetched by identifier may name no packages at all (for example a bare CVE record).
+const vulnRecord = advisory.extend({ affected: z.array(affected).default([]) });
+export interface VulnRecord { advisory: Advisory | null; page: SourcePage | null; retrieved_at: string }
+export type VulnLookup = (id: string, signal?: AbortSignal) => Promise<VulnRecord>;
+
+// One advisory by identifier. A 404 is a real answer: the identifier is unknown to OSV.
+export function createOsvVulnLookup(options: { fetch?: typeof fetch; timeoutMs?: number; maxResponseBytes?: number } = {}): VulnLookup {
+  const transport = options.fetch ?? fetch;
+  const timeoutMs = options.timeoutMs ?? 6000;
+  const maxResponseBytes = options.maxResponseBytes ?? 512_000;
+  return async (id, parentSignal) => {
+    if (!identifier.safeParse(id).success) throw new ReviewError('invalid_identifier', 'Advisory identifier is not well formed.', 422);
+    const timeout = AbortSignal.timeout(timeoutMs);
+    const signal = parentSignal ? AbortSignal.any([timeout, parentSignal]) : timeout;
+    try {
+      const response = await transport(`${OSV_VULN_URL}${encodeURIComponent(id)}`, { redirect: 'manual', signal, headers: { accept: 'application/json' } });
+      if (response.status === 404) {
+        await response.body?.cancel();
+        return { advisory: null, page: null, retrieved_at: new Date().toISOString() };
+      }
+      if (!response.ok) {
+        await response.body?.cancel();
+        throw new ReviewError('source_unavailable', 'Advisory source did not return a successful response.', 503);
+      }
+      const raw = await readBounded(response, maxResponseBytes);
+      const parsed = vulnRecord.safeParse(JSON.parse(raw));
+      if (!parsed.success) throw new ReviewError('source_invalid', 'Advisory source returned an unsupported advisory shape.', 503);
+      return { advisory: parsed.data, page: { sha256: createHash('sha256').update(raw).digest('hex'), bytes: Buffer.byteLength(raw) }, retrieved_at: new Date().toISOString() };
+    } catch (error) {
+      if (error instanceof ReviewError) throw error;
+      if (signal.aborted) throw new ReviewError('source_timeout', 'Advisory lookup timed out.', 503);
+      throw new ReviewError('source_unavailable', 'Advisory lookup failed or returned unreadable data.', 503);
+    }
+  };
+}
+
 export function createOsvLookup(options: {
   fetch?: typeof fetch;
   timeoutMs?: number;

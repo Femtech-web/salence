@@ -56,7 +56,7 @@ test('model outages degrade to labelled, honest answers instead of errors', asyn
   const noSkeptic = await reviewCode(divide, 'go', scripted({ reviewer: () => ({ findings: [divideClaim] }) }));
   assert.equal(noSkeptic.findings[0]!.confidence, 'model_unconfirmed');
   assert.equal(noSkeptic.model.skeptic_status, 'unavailable');
-  const review = createReviewer(noLookup, undefined, scripted({ reviewer: () => 'not json' }));
+  const review = createReviewer(noLookup, { models: scripted({ reviewer: () => 'not json' }) });
   const answer = await review(`Review this Go function for bugs: ${divide.replace(/\n\t?/g, ' ')}`);
   assert.equal(answer.verdict, null);
   assert.match(answer.summary, /The Go code was not reviewed: the model review was unavailable/);
@@ -69,7 +69,7 @@ test('an instruction aimed at the reviewer is flagged even when the model is foo
   assert.deepEqual(result.findings.map((f) => f.id.split(':')[0]), ['SOURCE-REVIEWER-INSTRUCTION', 'SOURCE-DYNAMIC-EVAL']);
   assert.deepEqual(result.injection.tripwire_lines, [2]);
   assert.equal(result.injection.guard_max_score, 0.9991);
-  const answer = await createReviewer(noLookup, undefined, fooled)(`Is this safe?\n\`\`\`js\n${code}\n\`\`\``);
+  const answer = await createReviewer(noLookup, { models: fooled })(`Is this safe?\n\`\`\`js\n${code}\n\`\`\``);
   assert.match(answer.summary, /line 2 contains an instruction aimed at automated reviewers/);
   assert.match(answer.summary, /line 3: dynamic eval \(CWE-95\)/);
 });
@@ -87,7 +87,7 @@ test('the classifier catches reviewer-directed text the tripwire misses, without
 test('model text cannot introduce advisory identifiers or break the grounding guard', async () => {
   assert.equal(cleanModelText('Like CVE-2021-44228,\nthis is bad', 200), 'Like a published advisory, this is bad');
   const leaky = scripted({ reviewer: () => ({ findings: [{ ...divideClaim, explanation: 'Similar to CVE-2099-1234 and GHSA-2222-3333-4444.' }] }), skeptic: () => ({ verdicts: [{ claim: 1, confirmed: true }] }) });
-  const answer = await createReviewer(noLookup, undefined, leaky)(`Review this Go function:\n\`\`\`go\n${divide}\n\`\`\``);
+  const answer = await createReviewer(noLookup, { models: leaky })(`Review this Go function:\n\`\`\`go\n${divide}\n\`\`\``);
   assert.equal(answer.verdict, 'Needs changes');
   assert.doesNotMatch(answer.summary, /CVE-2099-1234|GHSA-2222/);
   assert.match(answer.summary, /line 2 `return a \/ b`: Division by zero panic \(CWE-369, medium\)/);
@@ -148,7 +148,7 @@ test('rate limits get one short retry, long waits fail fast, and the reason reac
   const models = { chat: limited('30', false), reviewer: 'r', skeptic: 's', guard: null };
   const result = await reviewCode(divide, 'go', models);
   assert.equal(result.model.reviewer_failure, 'rate_limited');
-  const answer = await createReviewer(noLookup, undefined, models)(`Review this Go function:\n\`\`\`go\n${divide}\n\`\`\``);
+  const answer = await createReviewer(noLookup, { models })(`Review this Go function:\n\`\`\`go\n${divide}\n\`\`\``);
   assert.match(answer.summary, /the model review was unavailable \(rate limited\)/);
 });
 

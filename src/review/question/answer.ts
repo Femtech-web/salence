@@ -9,6 +9,7 @@ import type { ExploitationResult } from '../../advisories/exploitation.js';
 import { ReviewError } from '../../errors.js';
 import { fixedVersions } from './upgrade.js';
 import type { Upgrade } from './upgrade.js';
+import type { AskedCheck } from './focus.js';
 
 // Plain-language answer composition. Every sentence is built from evidence already in the report.
 const MAX_LISTED = 5;
@@ -38,14 +39,48 @@ export function assumedEcosystemSentence(target: PackageTarget): string {
   return `I read ${target.name} as an npm package because the question names no ecosystem.`;
 }
 
+export function upgradeSentence(target: PackageTarget, upgrade: Upgrade): string {
+  if (upgrade.kind === 'verified_clean') return `Upgrade to ${upgrade.version} or later: it is the lowest version above ${target.version} that the reported fixes point to, and OSV lists no advisories for ${upgrade.version}.`;
+  if (upgrade.kind === 'still_affected') return `Following the reported fixes leads to ${upgrade.version}, but OSV still lists ${upgrade.remaining} advisory group(s) for that version, so no fully fixed release was confirmed.`;
+  if (upgrade.kind === 'no_fix') return `No fixed release above ${target.version} is reported for ${upgrade.ids.join(', ')}; mitigate or replace the package.`;
+  return '';
+}
+
+export function registryEcosystemSentence(target: PackageTarget): string {
+  const where = target.ecosystem === 'npm' ? 'the npm registry' : target.ecosystem;
+  return `The question names no ecosystem; ${target.name} ${target.version} is published on ${where}, so it was checked as ${target.ecosystem === 'npm' ? 'an' : 'a'} ${target.ecosystem} package.`;
+}
+
 export function packageSentence(target: PackageTarget, findings: Finding[], upgrade: Upgrade): string {
   if (!findings.length) return `OSV lists no known advisories affecting ${label(target)}. No published vulnerability applies to this exact version, although that does not prove it is safe.`;
-  const action = upgrade.kind === 'verified_clean'
-    ? ` Upgrade to ${upgrade.version} or later: it is the lowest version above ${target.version} that the reported fixes point to, and OSV lists no advisories for ${upgrade.version}.`
-    : upgrade.kind === 'still_affected'
-      ? ` Following the reported fixes leads to ${upgrade.version}, but OSV still lists ${upgrade.remaining} advisory group(s) for that version, so no fully fixed release was confirmed.`
-      : upgrade.kind === 'no_fix' ? ` No fixed release above ${target.version} is reported for ${upgrade.ids.join(', ')}; mitigate or replace the package.` : '';
-  return `${label(target)} is affected by ${findings.length} known advisor${findings.length === 1 ? 'y' : 'ies'}: ${listed(findings, advisoryLine)}.${action}`;
+  const action = upgradeSentence(target, upgrade);
+  return `${label(target)} is affected by ${findings.length} known advisor${findings.length === 1 ? 'y' : 'ies'}: ${listed(findings, advisoryLine)}.${action ? ` ${action}` : ''}`;
+}
+
+// Leads with a direct yes or no to the advisory the question named.
+export function askedSentence(check: AskedCheck): string {
+  const { id, target, finding } = check;
+  if (check.status === 'affects' && finding) {
+    const alias = finding.id !== id ? ` (${finding.id})` : '';
+    return `Yes: ${id}${alias} applies to ${label(target)}. ${advisoryLine(finding).replace(`${finding.id} (`, '(')}.`;
+  }
+  if (check.status === 'does_not_affect') return `No: ${id} does not apply to ${label(target)}. OSV lists it for ${check.range ?? 'other versions'}, which does not include ${target.version}.`;
+  if (check.status === 'not_for_package') return `No: ${id} is not an advisory for ${target.name}; OSV lists it for ${check.listed_for.join(', ')}.`;
+  if (check.status === 'unknown_id') return `OSV has no record of ${id}, so it cannot be confirmed for ${label(target)}; check the identifier.`;
+  return `Whether ${id} applies to ${label(target)} could not be determined from OSV's version data.`;
+}
+
+export function contextSentence(target: PackageTarget, others: Finding[]): string {
+  if (!others.length) return '';
+  return `OSV also lists ${others.length} other advisor${others.length === 1 ? 'y' : 'ies'} for ${label(target)}: ${listed(others, (f) => `${f.id} (${f.severity})`)}.`;
+}
+
+export function listTimedOutSentence(target: PackageTarget): string {
+  return `OSV's full advisory list for ${label(target)} could not be retrieved in time, so only the advisories named in the question were checked.`;
+}
+
+export function tooLargeSentence(target: PackageTarget): string {
+  return `OSV returned more advisories for ${label(target)} than this review can process, so its full advisory list was not reviewed; treat it as heavily affected and move to a currently supported release.`;
 }
 
 function percent(probability: string): string {
@@ -104,9 +139,11 @@ export function workflowSentence(findings: Finding[]): string {
 
 export const NOTHING_REVIEWED = 'No exact package version, CVE identifier, code or GitHub Actions workflow was found in the question, so nothing was reviewed. Send one, for example "lodash@4.17.15", "django==4.2.1", a CVE identifier, or a fenced code block.';
 
-// The answer may only name advisory identifiers present in its own evidence or in the question.
-export function assertGrounded(summary: string, findings: Finding[], askedCves: string[]): void {
-  const allowed = new Set([...askedCves, ...findings.flatMap((f) => [f.id, ...f.aliases])]);
+// The answer may only name advisory identifiers present in the question or in its own evidence,
+// including identifiers quoted inside a source's advisory text.
+export function assertGrounded(summary: string, findings: Finding[], askedIds: string[]): void {
+  const evidenceText = findings.flatMap((f) => f.evidence.map((e) => typeof e.summary === 'string' ? e.summary : '')).join('\n');
+  const allowed = new Set([...askedIds, ...advisoryIds(evidenceText), ...findings.flatMap((f) => [f.id, ...f.aliases])]);
   if (advisoryIds(summary).some((id) => !allowed.has(id))) {
     throw new ReviewError('ungrounded_answer', 'Answer named identifiers absent from its evidence; no answer is returned.', 500);
   }

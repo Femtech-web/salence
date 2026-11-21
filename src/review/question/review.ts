@@ -7,31 +7,114 @@ import { reviewCode } from '../code/review.js';
 import type { CodeReviewResult } from '../code/review.js';
 import type { ModelConfig } from '../../models/chat.js';
 import { OSV_QUERY_URL } from '../../advisories/osv.js';
-import type { Lookup, SourcePage } from '../../advisories/osv.js';
+import type { Lookup, SourcePage, VulnLookup, VulnRecord } from '../../advisories/osv.js';
 import { KEV_URL, EPSS_URL } from '../../advisories/exploitation.js';
 import type { ExploitationLookup, ExploitationResult } from '../../advisories/exploitation.js';
+import type { RegistryLookup } from '../../advisories/registry.js';
+import { packageSchema } from '../packages.js';
 import { ReviewError } from '../../errors.js';
+import { MAX_QUESTION_PACKAGES } from './parse.js';
 import type { QuestionTarget, EcosystemBasis } from './parse.js';
 import { findUpgrade } from './upgrade.js';
 import type { Upgrade } from './upgrade.js';
-import { assertGrounded, assumedEcosystemSentence, codeSentence, cveSentence, NOTHING_REVIEWED, packageSentence, workflowSentence } from './answer.js';
+import { checkAsked } from './focus.js';
+import type { AskedCheck, FocusContext } from './focus.js';
+import { askedSentence, assertGrounded, assumedEcosystemSentence, registryEcosystemSentence, codeSentence, contextSentence, cveSentence, NOTHING_REVIEWED, listTimedOutSentence, packageSentence, tooLargeSentence, upgradeSentence, workflowSentence } from './answer.js';
 
 const SOURCE_DEADLINE_MS = 12000;
 const UPGRADE_LOOKUP_BUDGET = 6;
 
-type PackageResult = { target: PackageTarget; basis: EcosystemBasis; findings: Finding[]; upgrade: Upgrade };
+export interface QuestionSources {
+  lookup: Lookup;
+  vulnLookup: VulnLookup;
+  exploitation: ExploitationLookup;
+  registry: RegistryLookup;
+  models: ModelConfig | null;
+}
+
+// `focus` holds the advisories that answer the question; `context` holds the rest of OSV's list.
+type ListStatus = 'complete' | 'exceeds_budget' | 'timed_out';
+type PackageResult = {
+  target: PackageTarget; basis: EcosystemBasis; listed: Finding[] | null; listStatus: ListStatus;
+  asked: AskedCheck[]; focus: Finding[]; context: Finding[]; upgrade: Upgrade;
+};
 type Evidence = { pages: SourcePage[]; queries: Record<string, unknown>[] };
 
-async function reviewPackages(question: QuestionTarget, lookup: Lookup, signal: AbortSignal, evidence: Evidence): Promise<PackageResult[]> {
-  const results: PackageResult[] = [];
-  const budget = { lookups: UPGRADE_LOOKUP_BUDGET };
-  for (const { target, basis } of question.packages) {
-    if (signal.aborted) throw new ReviewError('source_timeout', 'Question review exceeded its total source deadline; no complete answer is available.', 503);
+// A version with hundreds of advisories is answered without its full list, never failed outright. A slow list
+// is tolerated only when the question names advisories, because those can still be answered by identifier.
+async function listAdvisories(target: PackageTarget, lookup: Lookup, signal: AbortSignal, evidence: Evidence, namedAdvisories: boolean): Promise<{ listed: Finding[] | null; status: ListStatus }> {
+  try {
     const report = summarize(target, await lookup(target, signal));
     evidence.pages.push(...report.source.pages);
     evidence.queries.push({ package: target, retrieved_at: report.source.retrieved_at });
-    results.push({ target, basis, findings: report.findings, upgrade: await findUpgrade(target, report.findings, lookup, signal, budget) });
+    return { listed: report.findings, status: 'complete' };
+  } catch (error) {
+    if (error instanceof ReviewError && error.code === 'source_limit') {
+      evidence.queries.push({ package: target, result: 'advisory_list_exceeds_budget' });
+      return { listed: null, status: 'exceeds_budget' };
+    }
+    if (error instanceof ReviewError && error.code === 'source_timeout' && namedAdvisories && !signal.aborted) {
+      evidence.queries.push({ package: target, result: 'advisory_list_timed_out' });
+      return { listed: null, status: 'timed_out' };
+    }
+    throw error;
   }
+}
+
+// Names with no stated ecosystem are matched against the public registries; the answer says which one matched.
+async function resolveEcosystems(question: QuestionTarget, registry: RegistryLookup, signal: AbortSignal, notes: string[]): Promise<QuestionTarget['packages']> {
+  const resolved: QuestionTarget['packages'] = [];
+  for (const { name, version } of question.unresolved) {
+    const { published, unavailable } = await registry(name, version, signal);
+    const ecosystem = published.includes('npm') ? 'npm' : published[0];
+    if (!ecosystem) {
+      notes.push(unavailable
+        ? `${name} ${version} was not looked up: the question names no ecosystem and a registry check failed.`
+        : `${name} ${version} is not published on npm or PyPI, so it was not looked up; name its ecosystem (for example Maven or RubyGems).`);
+      continue;
+    }
+    if (published.length > 1) notes.push(`${name} ${version} is published on both npm and PyPI; it was checked as npm. Name the ecosystem to check PyPI instead.`);
+    const parsed = packageSchema.safeParse({ ecosystem, name, version });
+    if (parsed.success) resolved.push({ target: parsed.data, basis: 'registry' });
+  }
+  return resolved;
+}
+
+// An advisory checked against several packages is reported only where it belongs.
+function relevantChecks(results: PackageResult[]): void {
+  for (const id of new Set(results.flatMap((r) => r.asked.map((a) => a.id)))) {
+    const checks = results.flatMap((r) => r.asked.filter((a) => a.id === id));
+    const placed = checks.some((a) => a.status !== 'not_for_package' && a.status !== 'unknown_id');
+    let unknownKept = false;
+    for (const r of results) r.asked = r.asked.filter((a) => {
+      if (a.id !== id) return true;
+      if (a.status === 'not_for_package') return !placed;
+      if (a.status === 'unknown_id') return unknownKept ? false : (unknownKept = true);
+      return true;
+    });
+  }
+}
+
+async function reviewPackages(question: QuestionTarget, sources: QuestionSources, signal: AbortSignal, evidence: Evidence): Promise<PackageResult[]> {
+  const results: PackageResult[] = [];
+  const budget = { lookups: UPGRADE_LOOKUP_BUDGET };
+  const focusContext: FocusContext = { vulnLookup: sources.vulnLookup, signal, pages: evidence.pages, queries: evidence.queries, records: new Map<string, Promise<VulnRecord>>() };
+  for (const { target, basis } of question.packages) {
+    if (signal.aborted) throw new ReviewError('source_timeout', 'Question review exceeded its total source deadline; no complete answer is available.', 503);
+    const { listed, status: listStatus } = await listAdvisories(target, sources.lookup, signal, evidence, question.advisories.length > 0);
+    const asked: AskedCheck[] = [];
+    // Non-CVE identifiers first: their records name their CVE aliases, which then need no separate check.
+    for (const id of [...question.advisories].sort((a, b) => Number(a.startsWith('CVE-')) - Number(b.startsWith('CVE-')))) {
+      if (asked.some((a) => a.covers.includes(id))) continue;
+      asked.push(await checkAsked(id, target, listed, focusContext));
+    }
+    const focus = question.advisories.length
+      ? [...new Map(asked.flatMap((a) => a.status === 'affects' && a.finding ? [[a.finding.id, a.finding] as const] : [])).values()]
+      : listed ?? [];
+    const context = question.advisories.length ? (listed ?? []).filter((f) => !focus.some((x) => x.id === f.id)) : [];
+    results.push({ target, basis, listed, listStatus, asked, focus, context, upgrade: await findUpgrade(target, focus, sources.lookup, signal, budget) });
+  }
+  relevantChecks(results);
   return results;
 }
 
@@ -59,11 +142,24 @@ function reviewWorkflow(question: QuestionTarget, notes: string[]): Finding[] | 
   }
 }
 
-function coverage(packages: PackageResult[], context: ExploitationResult | null, code: CodeReviewResult | null, workflow: Finding[] | null) {
+function packageParts(result: PackageResult, focused: boolean): string[] {
+  const parts = result.basis === 'assumed' ? [assumedEcosystemSentence(result.target)] : result.basis === 'registry' ? [registryEcosystemSentence(result.target)] : [];
+  const unlisted = result.listStatus === 'timed_out' ? listTimedOutSentence(result.target) : tooLargeSentence(result.target);
+  if (!focused) return [...parts, result.listed ? packageSentence(result.target, result.focus, result.upgrade) : unlisted];
+  return [
+    ...parts,
+    ...result.asked.map(askedSentence),
+    ...(result.focus.length ? [upgradeSentence(result.target, result.upgrade)] : []),
+    ...(result.listed ? [contextSentence(result.target, result.context)] : [unlisted]),
+  ].filter(Boolean);
+}
+
+function coverage(packages: PackageResult[], focused: boolean, context: ExploitationResult | null, code: CodeReviewResult | null, workflow: Finding[] | null) {
   const modelReviewed = code?.model.status === 'reviewed';
   return {
     checked: [
       ...(packages.length ? [`OSV known advisories for ${packages.length} exact package version(s), with each recommended upgrade re-checked against OSV`] : []),
+      ...(focused ? ['Each advisory named in the question, checked against the package version through OSV\'s version list or its affected ranges'] : []),
       ...(context ? ['CISA KEV listing and FIRST EPSS prediction for each named CVE'] : []),
       ...(code && code.rules !== 'not_applicable' && code.rules !== 'unparsed' ? ['Bounded single-file JavaScript/TypeScript eval/Function and shell-execution sink rules'] : []),
       ...(code ? ['Deterministic tripwire for instructions aimed at automated reviewers'] : []),
@@ -73,26 +169,31 @@ function coverage(packages: PackageResult[], context: ExploitationResult | null,
     ],
     not_checked: [
       ...(modelReviewed ? ['runtime behaviour, other files and how the code is called'] : ['code in languages other than JavaScript/TypeScript', 'SQL injection, XSS, path traversal, authorization and logic flaws']),
+      ...(packages.some((p) => !p.listed) ? ['the full advisory list of versions whose list exceeds the review budget'] : []),
       'transitive dependencies of named packages', 'package authenticity or malicious packages', 'exploitability in the caller\'s application',
     ],
     uncertainty: 'Package ecosystems come from the question, its context, a short list of well-known names, or the npm default, and each assumption is stated. OSV coverage can be incomplete; no advisories is not a safety guarantee. KEV absence does not mean unexploited; EPSS is a probability, not proof.'
+      + (focused ? ' When the question names advisories, the verdict and count describe those advisories; other listed advisories are context.' : '')
       + (modelReviewed ? ' Model findings are review claims anchored to quoted lines, not demonstrated exploits; a model can miss defects.' : ''),
   };
 }
 
-export async function reviewQuestion(question: QuestionTarget, lookup: Lookup, exploitation: ExploitationLookup, models: ModelConfig | null = null): Promise<ReviewReport> {
+export async function reviewQuestion(question: QuestionTarget, sources: QuestionSources): Promise<ReviewReport> {
   const signal = AbortSignal.timeout(SOURCE_DEADLINE_MS);
   const evidence: Evidence = { pages: [], queries: [{ question_sha256: question.sha256 }] };
   const notes = [...question.notes];
+  const resolved = await resolveEcosystems(question, sources.registry, signal, notes);
+  const target = { ...question, packages: [...question.packages, ...resolved].slice(0, MAX_QUESTION_PACKAGES) };
+  const focused = target.advisories.length > 0 && target.packages.length > 0;
 
-  const packages = await reviewPackages(question, lookup, signal, evidence);
-  const cves = await reviewCves(question, exploitation, signal, evidence);
-  const code = question.code ? await reviewCode(question.code.code, question.code.language, models) : null;
+  const packages = await reviewPackages(target, sources, signal, evidence);
+  const cves = await reviewCves(question, sources.exploitation, signal, evidence);
+  const code = question.code ? await reviewCode(question.code.code, question.code.language, sources.models) : null;
   const workflow = reviewWorkflow(question, notes);
 
-  const findings = [...mergeFindings([...packages.flatMap((p) => p.findings), ...cves.findings]), ...(code?.findings ?? []), ...(workflow ?? [])];
+  const findings = [...mergeFindings([...packages.flatMap((p) => p.focus), ...cves.findings]), ...(code?.findings ?? []), ...(workflow ?? [])];
   const parts = [
-    ...packages.flatMap((p) => [...(p.basis === 'assumed' ? [assumedEcosystemSentence(p.target)] : []), packageSentence(p.target, p.findings, p.upgrade)]),
+    ...packages.flatMap((p) => packageParts(p, focused)),
     ...(cves.context ? [cveSentence(cves.context)] : []),
     ...(question.code && code ? [codeSentence(question.code.language, code)] : []),
     ...(workflow ? [workflowSentence(workflow)] : []),
@@ -100,14 +201,15 @@ export async function reviewQuestion(question: QuestionTarget, lookup: Lookup, e
     ...(!packages.length && !cves.context && !code && !question.workflow ? [NOTHING_REVIEWED] : []),
   ];
   const summary = parts.join(' ');
-  assertGrounded(summary, findings, question.cves);
+  assertGrounded(summary, [...findings, ...packages.flatMap((p) => p.context)], question.advisories);
 
   return reviewReportSchema.parse({
     status: 'complete_for_supported_scope', intent: 'SECURITY_REVIEW_GENERAL', intent_schema_version: 3,
     target: {
       kind: 'question', sha256: question.sha256, bytes: question.bytes,
-      packages: packages.map((p) => ({ ...p.target, ecosystem_basis: p.basis, upgrade: p.upgrade })),
-      cves: question.cves, code_language: question.code?.language ?? null, workflow: question.workflow !== null, notes,
+      packages: packages.map((p) => ({ ...p.target, ecosystem_basis: p.basis, advisory_list: p.listStatus, upgrade: p.upgrade,
+        ...(focused ? { asked: p.asked.map((a) => ({ id: a.id, status: a.status, range: a.range })), context_advisories: p.context.map((f) => f.id) } : {}) })),
+      cves: question.cves, advisories_named: question.advisories, code_language: question.code?.language ?? null, workflow: question.workflow !== null, notes,
       ...(code ? { code_review: { rules: code.rules, model: code.model, injection: code.injection } } : {}),
     },
     verdict: findings.length ? 'Needs changes' : null,
@@ -116,7 +218,7 @@ export async function reviewQuestion(question: QuestionTarget, lookup: Lookup, e
     findings,
     ...(cves.context ? { risk_context: cves.context.records } : {}),
     summary,
-    coverage: coverage(packages, cves.context, code, workflow),
+    coverage: coverage(packages, focused, cves.context, code, workflow),
     source: { name: 'Question review: OSV.dev, CISA KEV, FIRST EPSS, bounded rules and anchored model review', endpoint: packages.length ? OSV_QUERY_URL : null,
       retrieved_at: new Date().toISOString(), pages: evidence.pages, queries: evidence.queries },
   });

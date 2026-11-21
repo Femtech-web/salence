@@ -4,17 +4,22 @@ import { packageSchema } from '../packages.js';
 import type { Ecosystem, PackageTarget } from '../packages.js';
 import { detectLanguage } from '../code/language.js';
 import type { CodeLanguage } from '../code/language.js';
+import { advisoryIds } from '../contracts.js';
 
-export type EcosystemBasis = 'explicit' | 'context' | 'known_package' | 'assumed';
+export type EcosystemBasis = 'explicit' | 'context' | 'known_package' | 'registry' | 'assumed';
 export interface QuestionTarget {
   kind: 'question';
   sha256: string;
   bytes: number;
   packages: { target: PackageTarget; basis: EcosystemBasis }[];
   cves: string[];
+  // Every advisory identifier the question names (GHSA, CVE, PYSEC and others).
+  advisories: string[];
   code: { language: CodeLanguage; code: string } | null;
   workflow: string | null;
   notes: string[];
+  // Name and version pairs with no stated ecosystem, resolved later against the public registries.
+  unresolved: { name: string; version: string }[];
 }
 
 export const MAX_QUESTION_PACKAGES = 5;
@@ -99,6 +104,7 @@ function addPackage(found: Map<string, QuestionTarget['packages'][number]>, note
 // Returns null only for a single unreadable token, such as a bare URL, which keeps the strict 422 path.
 export function parseQuestion(text: string): QuestionTarget | null {
   const notes: string[] = [];
+  const unresolved: QuestionTarget['unresolved'] = [];
   const found = new Map<string, QuestionTarget['packages'][number]>();
 
   const extracted = extractCode(text, notes);
@@ -166,7 +172,7 @@ export function parseQuestion(text: string): QuestionTarget | null {
     // vendor/package without a domain is Composer's naming scheme.
     if (name.includes('/') && !name.split('/')[0]!.includes('.')) { addPackage(found, notes, 'Packagist', name.toLowerCase(), m[2]!, 'explicit'); continue; }
     if (!context && !known[name.toLowerCase()]) {
-      notes.push(`${name} ${m[2]} was not looked up because the question does not say which package ecosystem it belongs to (for example npm, PyPI or Maven).`);
+      if (!unresolved.some((u) => u.name === name && u.version === m[2])) unresolved.push({ name, version: m[2]! });
       continue;
     }
     const [ecosystem, basis] = infer(name);
@@ -178,7 +184,7 @@ export function parseQuestion(text: string): QuestionTarget | null {
   const cves = [...new Set([...text.matchAll(/\bCVE-\d{4}-\d{4,}\b/gi)].map((m) => m[0].toUpperCase()))];
   if (cves.length > MAX_QUESTION_CVES) notes.push(`Only the first ${MAX_QUESTION_CVES} of ${cves.length} CVE identifiers were checked.`);
 
-  const empty = !packages.length && !cves.length && !code && !workflow;
+  const empty = !packages.length && !unresolved.length && !cves.length && !code && !workflow;
   if (empty && !/\s/.test(text.trim())) return null;
   return {
     kind: 'question',
@@ -186,7 +192,9 @@ export function parseQuestion(text: string): QuestionTarget | null {
     bytes: Buffer.byteLength(text),
     packages: packages.slice(0, MAX_QUESTION_PACKAGES),
     cves: cves.slice(0, MAX_QUESTION_CVES),
+    advisories: [...new Set([...cves, ...advisoryIds(text.replace(/\bghsa-/gi, 'GHSA-'))])].slice(0, MAX_QUESTION_CVES),
     code, workflow,
     notes: [...new Set(notes)],
+    unresolved: unresolved.slice(0, MAX_QUESTION_PACKAGES),
   };
 }
