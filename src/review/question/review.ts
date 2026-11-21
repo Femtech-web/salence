@@ -18,6 +18,8 @@ import type { QuestionTarget, EcosystemBasis } from './parse.js';
 import { findUpgrade } from './upgrade.js';
 import type { Upgrade } from './upgrade.js';
 import { checkAsked } from './focus.js';
+import { extractPackages } from './extract.js';
+import type { ExtractionResult } from './extract.js';
 import type { AskedCheck, FocusContext } from './focus.js';
 import { askedSentence, assertGrounded, assumedEcosystemSentence, registryEcosystemSentence, codeSentence, contextSentence, cveSentence, NOTHING_REVIEWED, listTimedOutSentence, packageSentence, tooLargeSentence, upgradeSentence, workflowSentence } from './answer.js';
 
@@ -78,6 +80,13 @@ async function resolveEcosystems(question: QuestionTarget, registry: RegistryLoo
     if (parsed.success) resolved.push({ target: parsed.data, basis: 'registry' });
   }
   return resolved;
+}
+
+// Only when the parser found nothing to review and the question still contains a version-like number.
+async function readUnusualPhrasing(question: QuestionTarget, models: ModelConfig | null, signal: AbortSignal): Promise<ExtractionResult> {
+  const needed = !question.packages.length && !question.unresolved.length && !question.code && !question.workflow && /\b\d+\.\d+/.test(question.text);
+  if (!needed || !models?.reader) return { candidates: [], status: 'not_needed', model: null, dropped_unanchored: 0, failure: null };
+  return extractPackages(question.text, models, signal);
 }
 
 // An advisory checked against several packages is reported only where it belongs.
@@ -154,11 +163,12 @@ function packageParts(result: PackageResult, focused: boolean): string[] {
   ].filter(Boolean);
 }
 
-function coverage(packages: PackageResult[], focused: boolean, context: ExploitationResult | null, code: CodeReviewResult | null, workflow: Finding[] | null) {
+function coverage(packages: PackageResult[], focused: boolean, context: ExploitationResult | null, code: CodeReviewResult | null, workflow: Finding[] | null, reading: ExtractionResult) {
   const modelReviewed = code?.model.status === 'reviewed';
   return {
     checked: [
       ...(packages.length ? [`OSV known advisories for ${packages.length} exact package version(s), with each recommended upgrade re-checked against OSV`] : []),
+      ...(reading.status === 'extracted' ? [`Package names in free text read by ${reading.model}, kept only when the exact name and version appear in the question and a public registry publishes them`] : []),
       ...(focused ? ['Each advisory named in the question, checked against the package version through OSV\'s version list or its affected ranges'] : []),
       ...(context ? ['CISA KEV listing and FIRST EPSS prediction for each named CVE'] : []),
       ...(code && code.rules !== 'not_applicable' && code.rules !== 'unparsed' ? ['Bounded single-file JavaScript/TypeScript eval/Function and shell-execution sink rules'] : []),
@@ -182,7 +192,8 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
   const signal = AbortSignal.timeout(SOURCE_DEADLINE_MS);
   const evidence: Evidence = { pages: [], queries: [{ question_sha256: question.sha256 }] };
   const notes = [...question.notes];
-  const resolved = await resolveEcosystems(question, sources.registry, signal, notes);
+  const reading = await readUnusualPhrasing(question, sources.models, signal);
+  const resolved = await resolveEcosystems({ ...question, unresolved: [...question.unresolved, ...reading.candidates] }, sources.registry, signal, notes);
   const target = { ...question, packages: [...question.packages, ...resolved].slice(0, MAX_QUESTION_PACKAGES) };
   const focused = target.advisories.length > 0 && target.packages.length > 0;
 
@@ -211,6 +222,7 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
         ...(focused ? { asked: p.asked.map((a) => ({ id: a.id, status: a.status, range: a.range })), context_advisories: p.context.map((f) => f.id) } : {}) })),
       cves: question.cves, advisories_named: question.advisories, code_language: question.code?.language ?? null, workflow: question.workflow !== null, notes,
       ...(code ? { code_review: { rules: code.rules, model: code.model, injection: code.injection } } : {}),
+      ...(reading.status !== 'not_needed' ? { reader: { status: reading.status, model: reading.model, kept: reading.candidates.length, dropped_unanchored: reading.dropped_unanchored, failure: reading.failure } } : {}),
     },
     verdict: findings.length ? 'Needs changes' : null,
     vulnerability_count: findings.length,
@@ -218,7 +230,7 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
     findings,
     ...(cves.context ? { risk_context: cves.context.records } : {}),
     summary,
-    coverage: coverage(packages, focused, cves.context, code, workflow),
+    coverage: coverage(packages, focused, cves.context, code, workflow, reading),
     source: { name: 'Question review: OSV.dev, CISA KEV, FIRST EPSS, bounded rules and anchored model review', endpoint: packages.length ? OSV_QUERY_URL : null,
       retrieved_at: new Date().toISOString(), pages: evidence.pages, queries: evidence.queries },
   });

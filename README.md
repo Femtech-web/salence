@@ -2,7 +2,7 @@
 
 Salence is an evidence-grounded security review Provider for Telegraph's `SECURITY_REVIEW_GENERAL` Intent. It answers the questions buyers actually ask, such as "is lodash 4.17.15 vulnerable?" or "review this function", with version-exact advisories, re-checked upgrades and located findings.
 
-**On-chain identity is unchanged.** Salence is registration **4938** (routing ID 905227). Its registered display name `Evidence Security Review`, slug `evidence-security-review` and Worker URL stay as they are until a planned `updateMiner`, because the registration commits to the YAML's URL and hash.
+**On-chain identity.** Salence is registration **6157** (routing ID 905227, slug `salence`). It replaced registration 4938 ("Evidence Security Review") through `updateMiner` on 21 November 2026: bond approval `0x12aa235dbf6b502d49604c240cf4f1e9d87dd8e05dd38dff8aa5722cf0bb551e`, update `0x89d678e9b72e845a1b70c52242bf8b290ce437fbcf4e60e2416998479a1567d9` (Sepolia block 12182107). The registration commits to `/salence.yaml` (SHA-256 `d491e420…a48`); the legacy `/miner.yaml` stays byte-identical to 4938's commitment. The update rewrote the endpoint description that Telegraph's request builder reads, so the network now sends buyers' questions unchanged instead of reshaping them into the old structured targets. Evidence: `docs/evidence/salence-update-2026-11-21.json`.
 
 ## Code review: the model proposes, evidence disposes — version 0.4.0
 

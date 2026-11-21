@@ -9,6 +9,8 @@ import { advisoryIds } from '../contracts.js';
 export type EcosystemBasis = 'explicit' | 'context' | 'known_package' | 'registry' | 'assumed';
 export interface QuestionTarget {
   kind: 'question';
+  // The original question, kept in memory for the optional reader model; never echoed into the report.
+  text: string;
   sha256: string;
   bytes: number;
   packages: { target: PackageTarget; basis: EcosystemBasis }[];
@@ -188,6 +190,7 @@ export function parseQuestion(text: string): QuestionTarget | null {
   if (empty && !/\s/.test(text.trim())) return null;
   return {
     kind: 'question',
+    text,
     sha256: createHash('sha256').update(text).digest('hex'),
     bytes: Buffer.byteLength(text),
     packages: packages.slice(0, MAX_QUESTION_PACKAGES),

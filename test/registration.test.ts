@@ -1,3 +1,4 @@
+import { MINER_ID, MINER_SLUG } from '../src/telegraph/miner-config.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { assertAvailableIdentity, assertRegistrationCommand, boundedGas, equalUsdBond, maximumSwapInput } from '../scripts/miner-registration.js';
@@ -32,11 +33,21 @@ test('bond conversion requires equal live USD requirements rather than a guessed
 
 
 test('updates retain only the exact existing identity while fresh registrations and collisions fail', () => {
-  const current = { id: 905227, slug: 'evidence-security-review' };
+  const current = { id: MINER_ID, slug: MINER_SLUG };
   assert.doesNotThrow(() => assertAvailableIdentity([current], true));
   assert.throws(() => assertAvailableIdentity([current], false));
   assert.throws(() => assertAvailableIdentity([{ ...current, slug: 'someone-else' }], true));
   assert.throws(() => assertAvailableIdentity([{ ...current, id: 2 }], true));
   assert.throws(() => assertAvailableIdentity([current, current], true));
   assert.throws(() => assertAvailableIdentity({}, true));
+});
+
+test('the Salence rename is allowed only when the routing ID and slug belong to the signer', async () => {
+  const { assertRenameAllowed } = await import('../scripts/update-miner.js');
+  const owner = '0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27';
+  const ours = { id: MINER_ID, slug: 'evidence-security-review', wallet_address: owner.toLowerCase() };
+  assert.doesNotThrow(() => assertRenameAllowed([ours, { id: 1, slug: 'other', wallet_address: '0xabc' }], owner));
+  assert.throws(() => assertRenameAllowed([{ ...ours, wallet_address: '0xabc' }], owner), /Routing ID is held by another operator/);
+  assert.throws(() => assertRenameAllowed([ours, { id: 7, slug: MINER_SLUG, wallet_address: '0xabc' }], owner), /Slug is held by another operator/);
+  assert.throws(() => assertRenameAllowed({}, owner), /catalogue shape/);
 });

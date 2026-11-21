@@ -6,7 +6,14 @@ import type { Reviewer } from './review/review.js';
 import { modelConfigFromEnv } from './models/chat.js';
 import type { ModelConfig, ModelEnv } from './models/chat.js';
 import { ReviewError } from './errors.js';
-import { createMinerConfiguration } from './telegraph/miner-config.js';
+import { createMinerConfiguration, MINER_YAML_PATH } from './telegraph/miner-config.js';
+import { createLegacyMinerConfiguration } from './telegraph/miner-config-legacy.js';
+
+// Each published configuration stays byte-stable at its own path, so a registration's commitment never drifts.
+const CONFIGURATIONS: Record<string, (origin: string) => { yaml: string; sha256: string }> = {
+  '/miner.yaml': createLegacyMinerConfiguration,
+  [MINER_YAML_PATH]: createMinerConfiguration,
+};
 
 export interface WorkerEnv extends ModelEnv {
   MINER_PUBLIC_URL?: string;
@@ -55,11 +62,12 @@ export function createWorker(lookup: Lookup = createOsvLookup({ maxPages: 3, max
   return {
     async fetch(request: Request, env: WorkerEnv): Promise<Response> {
       const path = new URL(request.url).pathname;
-      if (request.method === 'GET' && path === '/health') return json({ status: 'ok', service: 'salence', version: '0.5.1', code_review: env.SALENCE_MODEL_API_KEY ? 'rules_and_models' : 'rules_only', telegraph_registration: env.MINER_REGISTRATION_ID ? 'registered_onchain' : 'not_registered', telegraph_registration_id: env.MINER_REGISTRATION_ID ?? null, telegraph_activation: 'not_checked', upstream_readiness: 'not_checked' });
-      if (request.method === 'GET' && path === '/miner.yaml') {
+      if (request.method === 'GET' && path === '/health') return json({ status: 'ok', service: 'salence', version: '0.6.0', code_review: env.SALENCE_MODEL_API_KEY ? 'rules_and_models' : 'rules_only', telegraph_registration: env.MINER_REGISTRATION_ID ? 'registered_onchain' : 'not_registered', telegraph_registration_id: env.MINER_REGISTRATION_ID ?? null, telegraph_activation: 'not_checked', upstream_readiness: 'not_checked' });
+      const configure = Object.hasOwn(CONFIGURATIONS, path) ? CONFIGURATIONS[path] : undefined;
+      if (request.method === 'GET' && configure) {
         if (!env.MINER_PUBLIC_URL) return failure(503, 'configuration_pending', 'Public origin has not been configured.');
         try {
-          const config = createMinerConfiguration(env.MINER_PUBLIC_URL);
+          const config = configure(env.MINER_PUBLIC_URL);
           return new Response(config.yaml, { headers: { ...headers, 'content-type': 'application/yaml; charset=utf-8', 'x-yaml-sha256': config.sha256 } });
         } catch { return failure(503, 'configuration_invalid', 'Public origin configuration is invalid.'); }
       }

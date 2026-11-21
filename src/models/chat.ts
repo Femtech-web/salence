@@ -7,6 +7,8 @@ export interface ModelConfig {
   reviewer: string;
   skeptic: string;
   guard: string | null;
+  // Small model that only points at package names in free text; absent means no extraction.
+  reader?: string | null;
 }
 
 export interface ModelEnv {
@@ -15,6 +17,7 @@ export interface ModelEnv {
   SALENCE_REVIEWER_MODEL?: string;
   SALENCE_SKEPTIC_MODEL?: string;
   SALENCE_GUARD_MODEL?: string;
+  SALENCE_READER_MODEL?: string;
 }
 
 // The skeptic comes from a different model family so the two reviews fail independently.
@@ -23,6 +26,7 @@ export const DEFAULT_MODELS = {
   reviewer: 'openai/gpt-oss-120b',
   skeptic: 'qwen/qwen3.8-27b',
   guard: 'meta-llama/llama-prompt-guard-2-86m',
+  reader: 'openai/gpt-oss-20b',
 } as const;
 
 const MAX_RESPONSE_CHARS = 200_000;
@@ -97,5 +101,6 @@ export function modelConfigFromEnv(env: ModelEnv, fetchImpl?: typeof fetch): Mod
     reviewer: env.SALENCE_REVIEWER_MODEL?.trim() || DEFAULT_MODELS.reviewer,
     skeptic: env.SALENCE_SKEPTIC_MODEL?.trim() || DEFAULT_MODELS.skeptic,
     guard: guard === 'none' ? null : guard,
+    reader: env.SALENCE_READER_MODEL?.trim() || DEFAULT_MODELS.reader,
   };
 }

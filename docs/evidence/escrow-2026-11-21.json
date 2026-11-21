@@ -1,0 +1,52 @@
+[
+  {
+    "operation": "escrow_deposit",
+    "amount_uusdc": "2000000",
+    "approval": "0x64f986ddf35d074ab1b1f1268bf75f6d345887605af0d44c0b82865288a6859f",
+    "deposit": "0x2c1f874782d0579bde935762fd2c71c04aede209a38d3126b058a356c7cffa75",
+    "block": "12182140",
+    "at": "2026-11-21T13:31:52.362Z"
+  },
+  {
+    "operation": "escrow_ask",
+    "path": "/engine/v1/ask/905227",
+    "question": "Dependabot raised GHSA-qx2g-xrx7-vfh8 on nltk==3.10.0 in a data pipeline worker. Is the alert valid?",
+    "status": "delivered",
+    "events": [
+      {
+        "type": "authorized",
+        "nonce": "c3ceb589-5d1a-4be6-bcc2-fdcdc08c3360",
+        "resource": "/v1/ask/905227",
+        "amount_uusdc": "10000"
+      },
+      {
+        "type": "delivered",
+        "nonce": "c3ceb589-5d1a-4be6-bcc2-fdcdc08c3360",
+        "resource": "/v1/ask/905227",
+        "amount_uusdc": "10000",
+        "detail": {
+          "receipt_hash": "0xb64066d730f6d9658c0071828b212f2315d9adb799c64a5b762b4d215bb1b3e0",
+          "epoch_id": 31,
+          "miner": "4938"
+        }
+      }
+    ],
+    "receipt": {
+      "receipt_hash": "0xb64066d730f6d9658c0071828b212f2315d9adb799c64a5b762b4d215bb1b3e0",
+      "rail": "escrow",
+      "payer": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+      "miner": "4938",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "amount_uusdc": "10000",
+      "epoch_id": 31,
+      "settlement": "epoch",
+      "chain": "telegraph",
+      "timestamp": 1795267944
+    },
+    "miner_id": "905227",
+    "result_shape": "intent",
+    "signal_hash": "0x4600553e4a5f8695338ffcb56f3e63610c7edd92a4c01040f34b33b12de1eb95",
+    "verdict": "Needs changes",
+    "at": "2026-11-21T13:32:24.298Z"
+  }
+]

@@ -1,6 +1,6 @@
 {
   "name": "salence",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Bounded evidence-backed security review provider for Telegraph V2",
@@ -26,6 +26,8 @@
     "worker:whoami": "wrangler whoami",
     "worker:smoke": "node --import tsx scripts/worker-smoke.ts",
     "miner:registration": "node --import tsx scripts/miner-registration.ts",
+    "miner:update": "node --import tsx scripts/update-miner.ts",
+    "escrow": "node --import tsx scripts/escrow.ts",
     "evidence:signal": "node --import tsx scripts/signal-evidence.ts",
     "benchmark": "node --import tsx scripts/benchmark.ts",
     "worker:load": "node --import tsx scripts/worker-load.ts",

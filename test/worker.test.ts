@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { createWorker } from '../src/worker.js';
 import type { WorkerEnv } from '../src/worker.js';
 import { buildApp } from '../src/http/app.js';
-import { createMinerConfiguration } from '../src/telegraph/miner-config.js';
+import { createMinerConfiguration, MINER_ID, MINER_YAML_PATH } from '../src/telegraph/miner-config.js';
+import { createLegacyMinerConfiguration } from '../src/telegraph/miner-config-legacy.js';
 import { ReviewError } from '../src/errors.js';
 import { createOsvLookup } from '../src/advisories/osv.js';
 
@@ -103,4 +104,19 @@ test('paid Worker reviews sanitized agent metadata and refuses raw secret fields
   const invalid = await worker.fetch(request({ target: JSON.stringify({ kind: 'agent_action', action: { ...action, token: 'synthetic-secret-value' } }) }), env);
   assert.equal(invalid.status, 422);
   assert.ok(!(await invalid.text()).includes('synthetic-secret-value'));
+});
+
+test('the legacy commitment stays byte-stable while the Salence configuration is served beside it', async () => {
+  const origin = 'https://telegraph-evidence-security.truly-learning-app.workers.dev';
+  assert.equal(createLegacyMinerConfiguration(origin).sha256, '4e02315d359b1ddb38b66b6756aba583e96ef52dfee7c54c25bb4dfac8415c65', 'registration 4938 commits to these exact bytes');
+  const worker = createWorker(noSource);
+  const salence = await worker.fetch(new Request(`https://miner.example.com${MINER_YAML_PATH}`), env);
+  const yaml = await salence.text();
+  assert.equal(salence.headers.get('x-yaml-sha256'), createHash('sha256').update(yaml).digest('hex'));
+  const config = JSON.parse(yaml);
+  assert.deepEqual([config.id, config.slug, config.name], [MINER_ID, 'salence', 'Salence']);
+  assert.match(config.endpoints[0].description, /^Send the buyer's question or target unchanged/);
+  assert.match(config.intent_mapping.SECURITY_REVIEW_GENERAL.input.target.how, /unchanged; do not summarize/);
+  assert.notEqual(yaml, await (await worker.fetch(new Request('https://miner.example.com/miner.yaml'), env)).text());
+  assert.equal((await worker.fetch(new Request('https://miner.example.com/constructor'), env)).status, 404);
 });

@@ -1,0 +1,20 @@
+{
+  "bond_required_uusdc": "1000000",
+  "allowance_uusdc": "0",
+  "state": "confirmed",
+  "updated_at": "2026-11-21T13:24:51.267Z",
+  "bond_approval_transaction": "0x12aa235dbf6b502d49604c240cf4f1e9d87dd8e05dd38dff8aa5722cf0bb551e",
+  "bond_approval_block": "12182106",
+  "operation": "updateMiner",
+  "previous_registration_id": "4938",
+  "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/salence.yaml",
+  "yaml_sha256": "0xd491e4206df5ef21fccc31d790ef7822ff7ac2ab6517dd054aba1ea9bfe59a48",
+  "slug": "salence",
+  "routing_id": 905227,
+  "simulation": "passed",
+  "gas_limit": "2286820",
+  "transaction": "0x89d678e9b72e845a1b70c52242bf8b290ce437fbcf4e60e2416998479a1567d9",
+  "block": "12182107",
+  "gas_used": "1810724",
+  "registration_id": "6157"
+}
