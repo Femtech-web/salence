@@ -1,0 +1,9 @@
+.git
+.local
+.env
+.env.*
+private-notes
+node_modules
+dist
+coverage
+docs

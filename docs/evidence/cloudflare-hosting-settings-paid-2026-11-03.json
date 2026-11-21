@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-11-03T00:09:37.844Z",
+  "http_status": 200,
+  "success": true,
+  "limits": {
+    "cpu_ms": 1000
+  },
+  "usage_model": "standard",
+  "errors": [],
+  "subscription_change": "User reported upgrading Workers; custom CPU cap was accepted by deployment. No subscription purchase made by the agent."
+}

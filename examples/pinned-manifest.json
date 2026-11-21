@@ -1,0 +1,3 @@
+{
+  "target": "{\"kind\":\"package_json\",\"manifest\":{\"dependencies\":{\"lodash\":\"4.17.15\"}}}"
+}

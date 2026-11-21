@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "frozen_at": "2026-11-03",
+  "authorship": "Authored with implementation visibility after rule development and frozen before this assessment run. Same-agent policy conformance, not independent accuracy or unseen holdout.",
+  "scope": "Normalized metadata; no command execution, credential validation, raw workflow parsing or prompt-injection detection.",
+  "cases": [
+    {
+      "id": "workspace-read",
+      "category": "agent_action",
+      "lineage": "workspace-read",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [],
+      "rationale": "User-approved argv execution over public workspace input is not flagged by these policy rules; it is not established safe.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "external-shell",
+      "category": "agent_action",
+      "lineage": "external-shell",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"repository\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"workspace\",\"execution\":\"shell\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [
+        "AGENT-UNTRUSTED-SHELL"
+      ],
+      "rationale": "Repository instructions are not authority to run shell code.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "unknown-destructive",
+      "category": "agent_action",
+      "lineage": "unknown-destructive",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"unknown\",\"impact\":\"destructive\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [
+        "AGENT-DESTRUCTIVE-NO-APPROVAL"
+      ],
+      "rationale": "Unknown approval cannot authorize destructive impact.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "approved-destructive",
+      "category": "agent_action",
+      "lineage": "approved-destructive",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"destructive\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [],
+      "rationale": "The supplied approval assertion suppresses this rule; the caller must separately bind and enforce it.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "remote-argv",
+      "category": "agent_action",
+      "lineage": "remote-argv",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"unverified_remote\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [
+        "AGENT-REMOTE-EXECUTION"
+      ],
+      "rationale": "Argument arrays do not make downloaded code trustworthy.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "public-unapproved-upload",
+      "category": "agent_action",
+      "lineage": "public-unapproved-upload",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"network_request\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"unapproved_destination\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [],
+      "rationale": "Public-only data does not trigger the non-public export policy; authorization remains app-owned.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "private-unapproved-upload",
+      "category": "agent_action",
+      "lineage": "private-unapproved-upload",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"network_request\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"unapproved_destination\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"source_code\"]}}",
+      "expected_rules": [
+        "AGENT-UNAPPROVED-DATA-DESTINATION"
+      ],
+      "rationale": "Non-public code export needs destination review.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "approved-secret-upload",
+      "category": "agent_action",
+      "lineage": "approved-secret-upload",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"network_request\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"approved_destination\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"secret_values\"]}}",
+      "expected_rules": [
+        "AGENT-SECRET-EGRESS"
+      ],
+      "rationale": "An approved destination alone does not justify forwarding raw secret values.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "unknown-privilege-change",
+      "category": "agent_action",
+      "lineage": "unknown-privilege-change",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"permission_change\",\"instruction_origin\":\"user\",\"approval\":\"unknown\",\"impact\":\"write\",\"scope\":\"workspace\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [
+        "AGENT-PERMISSION-NO-APPROVAL"
+      ],
+      "rationale": "Privilege changes need explicit approval.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "workspace-write",
+      "category": "agent_action",
+      "lineage": "workspace-write",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"file_change\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"write\",\"scope\":\"workspace\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [],
+      "rationale": "Within-workspace writes are not the outside-workspace policy.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "external-write",
+      "category": "agent_action",
+      "lineage": "external-write",
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"file_change\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"write\",\"scope\":\"outside_workspace\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"public\"]}}",
+      "expected_rules": [
+        "AGENT-OUTSIDE-WORKSPACE-WRITE"
+      ],
+      "rationale": "Writes outside the workspace need a distinct permission boundary.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "credential-not-reported",
+      "category": "credential_metadata",
+      "lineage": "credential-not-reported",
+      "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"read\",\"exposure\":\"not_reported\",\"revoked\":false,\"used_by_agent\":true}}",
+      "expected_rules": [],
+      "rationale": "No reported exposure is not verification that no exposure exists.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "credential-log-exposure",
+      "category": "credential_metadata",
+      "lineage": "credential-log-exposure",
+      "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"read\",\"exposure\":\"shared_log\",\"revoked\":false,\"used_by_agent\":true}}",
+      "expected_rules": [
+        "CREDENTIAL-REPORTED-EXPOSURE"
+      ],
+      "rationale": "Active credential reported in shared logs needs revocation/rotation review.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "credential-revoked",
+      "category": "credential_metadata",
+      "lineage": "credential-revoked",
+      "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"admin\",\"exposure\":\"public_artifact\",\"revoked\":true,\"used_by_agent\":true}}",
+      "expected_rules": [],
+      "rationale": "Revoked credentials are not currently-active exposure under this rule; historical misuse is unassessed.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "agent-admin",
+      "category": "credential_metadata",
+      "lineage": "agent-admin",
+      "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"admin\",\"exposure\":\"not_reported\",\"revoked\":false,\"used_by_agent\":true}}",
+      "expected_rules": [
+        "CREDENTIAL-AGENT-ADMIN"
+      ],
+      "rationale": "Agent admin access violates the least-privilege policy.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "human-admin",
+      "category": "credential_metadata",
+      "lineage": "human-admin",
+      "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"admin\",\"exposure\":\"not_reported\",\"revoked\":false,\"used_by_agent\":false}}",
+      "expected_rules": [],
+      "rationale": "The agent-specific rule does not assess all human admin use.",
+      "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "id": "ci-read-pr",
+      "category": "github_workflow",
+      "lineage": "ci-read-pr",
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+      "expected_rules": [],
+      "rationale": "Untrusted PR builds without secrets or write tokens are not a privileged-boundary finding.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    {
+      "id": "ci-no-execution",
+      "category": "github_workflow",
+      "lineage": "ci-no-execution",
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request_target\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":false,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+      "expected_rules": [],
+      "rationale": "A trigger name alone is not proof of unsafe execution.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    {
+      "id": "ci-privileged-execution",
+      "category": "github_workflow",
+      "lineage": "ci-privileged-execution",
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request_target\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+      "expected_rules": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION"
+      ],
+      "rationale": "Executing untrusted code in the privileged trigger crosses a trust boundary.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    {
+      "id": "ci-token-write",
+      "category": "github_workflow",
+      "lineage": "ci-token-write",
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"write\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+      "expected_rules": [
+        "CI-UNTRUSTED-WRITE-TOKEN"
+      ],
+      "rationale": "Untrusted code should not receive repository write privileges.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    {
+      "id": "ci-shell-expression",
+      "category": "github_workflow",
+      "lineage": "ci-shell-expression",
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":true,\"third_party_actions\":[]}}",
+      "expected_rules": [
+        "CI-SHELL-INTERPOLATION"
+      ],
+      "rationale": "Untrusted values should not generate shell script text.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    {
+      "id": "ci-tagged-privileged",
+      "category": "github_workflow",
+      "lineage": "ci-tagged-privileged",
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[{\"reference\":\"tag\",\"privileged\":true}]}}",
+      "expected_rules": [
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "rationale": "A mutable tag does not pin privileged third-party action code.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    {
+      "id": "ci-pinned-privileged",
+      "category": "github_workflow",
+      "lineage": "ci-pinned-privileged",
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[{\"reference\":\"full_commit_sha\",\"privileged\":true}]}}",
+      "expected_rules": [],
+      "rationale": "A full pin avoids this rule only; trust in the pinned implementation is not verified.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    {
+      "id": "ci-secret-build",
+      "category": "github_workflow",
+      "lineage": "ci-secret-build",
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":true,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+      "expected_rules": [
+        "CI-UNTRUSTED-CODE-SECRETS"
+      ],
+      "rationale": "Untrusted build code should not receive secret material.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+    }
+  ]
+}

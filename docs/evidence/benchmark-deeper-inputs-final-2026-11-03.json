@@ -1,0 +1,1986 @@
+{
+  "checked_at": "2026-11-03T06:39:18.481Z",
+  "mode": "offline",
+  "suite_file": "benchmark/deeper-inputs-v1.json",
+  "suite_sha256": "2f51d28215898a743b1e30e1dadbf34fd7dac8312966d9da4994117d5034aeea",
+  "node_version": "v22.23.1",
+  "code_sha256": {
+    "src/review/static-checks.ts": "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb",
+    "src/review/javascript-scope.ts": "97383c9c608c964d0717124e1b8f5272798ae6812bc37b481b033bb607ce9d9e",
+    "src/review/source-analysis.ts": "8920a96ce16747844f848925c2f0dd93dbe9accf43bb406237b677c04710707b",
+    "src/review/workflow-analysis.ts": "3cdd872ce82d5d4076c6b9ab2f6a1f4de23ed3cf737cc37644da7a86fd83126f",
+    "src/review/lockfile.ts": "3dd3f2a7e98fd3a2245e74253419b2ca1c4336bb3595db4c15bd009d9fb59762",
+    "src/local/redaction.ts": "accd4afc4d3de925bc669ba8c51e8e891c71bfc7dc9be17e728057767a70e17c",
+    "src/review/target.ts": "404944a18fe142925a232de51f37e4c2930b12fa020dd17c56e35c3e48e164bc",
+    "src/review/review.ts": "ae488c027f2cdf87c96d796e08ba7976e45ced6ccda543513126e42f35cc7698",
+    "src/advisories/osv.ts": "7a385b553f4a8e93649c54f3264618a2bfba7a668e68e633f8137ff247dc76a5",
+    "scripts/benchmark.ts": "9a59541187bec15d793b187f0cacfad9dc128089c9b706822976081919d73c99"
+  },
+  "rules_sha256": "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb",
+  "methodology": {
+    "version": 1,
+    "cases": [
+      {
+        "id": "alias-shell",
+        "category": "source_code",
+        "lineage": "alias-shell",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {exec as start} from \\\"child_process\\\"; function f(request: any) {const value = request.body.command; start(value)}\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": [
+          "SOURCE-DYNAMIC-SHELL"
+        ]
+      },
+      {
+        "id": "namespace-shell",
+        "category": "source_code",
+        "lineage": "namespace-shell",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import * as process from \\\"node:child_process\\\"; process.execSync(command)\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": [
+          "SOURCE-DYNAMIC-SHELL"
+        ]
+      },
+      {
+        "id": "default-shell",
+        "category": "source_code",
+        "lineage": "default-shell",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import cp from \\\"node:child_process\\\"; cp.exec(command)\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": [
+          "SOURCE-DYNAMIC-SHELL"
+        ]
+      },
+      {
+        "id": "typescript-eval",
+        "category": "source_code",
+        "lineage": "typescript-eval",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"eval(command as string)\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": [
+          "SOURCE-DYNAMIC-EVAL"
+        ]
+      },
+      {
+        "id": "typescript-function",
+        "category": "source_code",
+        "lineage": "typescript-function",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"new Function(command!)\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": [
+          "SOURCE-DYNAMIC-FUNCTION"
+        ]
+      },
+      {
+        "id": "constant-shell",
+        "category": "source_code",
+        "lineage": "constant-shell",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {exec} from \\\"child_process\\\"; const c = \\\"tool --version\\\"; exec(c)\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": []
+      },
+      {
+        "id": "shadowed-exec",
+        "category": "source_code",
+        "lineage": "shadowed-exec",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"function exec(x: string){}; exec(command)\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": []
+      },
+      {
+        "id": "unrelated-import",
+        "category": "source_code",
+        "lineage": "unrelated-import",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {exec} from \\\"my-app\\\"; exec(command)\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": []
+      },
+      {
+        "id": "argument-array",
+        "category": "source_code",
+        "lineage": "argument-array",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {execFile} from \\\"child_process\\\"; execFile(\\\"tool\\\", [command])\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": []
+      },
+      {
+        "id": "eval-shadow",
+        "category": "source_code",
+        "lineage": "eval-shadow",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"function f(eval: any){ eval(command) }\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": []
+      },
+      {
+        "id": "comment-only",
+        "category": "source_code",
+        "lineage": "comment-only",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"// eval(command)\\nconst c = \\\"exec(command)\\\";\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": []
+      },
+      {
+        "id": "mutable-command",
+        "category": "source_code",
+        "lineage": "mutable-command",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {exec} from \\\"child_process\\\"; let c = \\\"tool\\\"; c = input; exec(c)\"}",
+        "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_rules": [
+          "SOURCE-DYNAMIC-SHELL"
+        ]
+      },
+      {
+        "id": "jsx-refusal",
+        "category": "rejection",
+        "lineage": "jsx-refusal",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"const x = <View/>\"}",
+        "rationale": "Unsupported source must be refused rather than returned clean.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_http": 422
+      },
+      {
+        "id": "syntax-refusal",
+        "category": "rejection",
+        "lineage": "syntax-refusal",
+        "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"const x: = ;\"}",
+        "rationale": "Unsupported source must be refused rather than returned clean.",
+        "reference": "https://babeljs.io/docs/babel-traverse",
+        "expected_http": 422
+      },
+      {
+        "id": "privileged-pr-head",
+        "category": "raw_workflow",
+        "lineage": "privileged-pr-head",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request_target\\npermissions: write-all\\njobs:\\n  build:\\n    steps:\\n      - uses: actions/checkout@v4\\n        with:\\n          ref: ${{ github.event.pull_request.head.sha }}\\n      - run: npm test -- ${{ github.event.pull_request.title }}\\n        env:\\n          TOKEN: ${{ secrets.TOKEN }}\\n\"}",
+        "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+          "CI-UNTRUSTED-CODE-SECRETS",
+          "CI-SHELL-INTERPOLATION",
+          "CI-UNTRUSTED-WRITE-TOKEN",
+          "CI-PRIVILEGED-UNPINNED-ACTION"
+        ]
+      },
+      {
+        "id": "permission-override",
+        "category": "raw_workflow",
+        "lineage": "permission-override",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request_target\\npermissions: write-all\\njobs:\\n  build:\\n    permissions: {}\\n    steps:\\n      - uses: actions/checkout@v4\\n        with:\\n          ref: ${{ github.event.pull_request.head.sha }}\\n      - run: npm test -- ${{ github.event.pull_request.title }}\\n        env:\\n          TOKEN: ${{ secrets.TOKEN }}\\n\"}",
+        "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+          "CI-UNTRUSTED-CODE-SECRETS",
+          "CI-SHELL-INTERPOLATION",
+          "CI-PRIVILEGED-UNPINNED-ACTION"
+        ]
+      },
+      {
+        "id": "base-checkout",
+        "category": "raw_workflow",
+        "lineage": "base-checkout",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request_target\\npermissions: read-all\\njobs:\\n  build:\\n    steps:\\n      - uses: actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n      - run: npm test\\n\"}",
+        "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": []
+      },
+      {
+        "id": "direct-shell-expression",
+        "category": "raw_workflow",
+        "lineage": "direct-shell-expression",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\njobs:\\n  build:\\n    steps:\\n      - run: echo ${{ github.event.issue.title }}\\n\"}",
+        "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-SHELL-INTERPOLATION"
+        ]
+      },
+      {
+        "id": "privileged-tag",
+        "category": "raw_workflow",
+        "lineage": "privileged-tag",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\npermissions: write-all\\njobs:\\n  build:\\n    steps:\\n      - uses: owner/tool@v1\\n\"}",
+        "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-PRIVILEGED-UNPINNED-ACTION"
+        ]
+      },
+      {
+        "id": "privileged-pin",
+        "category": "raw_workflow",
+        "lineage": "privileged-pin",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\npermissions: write-all\\njobs:\\n  build:\\n    steps:\\n      - uses: owner/tool@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n\"}",
+        "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": []
+      },
+      {
+        "id": "job-isolation",
+        "category": "raw_workflow",
+        "lineage": "job-isolation",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request\\npermissions: read-all\\njobs:\\n  build:\\n    steps:\\n      - uses: actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n      - run: npm test\\n  other:\\n    steps:\\n      - run: echo ready\\n        env:\\n          TOKEN: ${{ secrets.TOKEN }}\\n\"}",
+        "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": []
+      },
+      {
+        "id": "alias-refusal",
+        "category": "rejection",
+        "lineage": "alias-refusal",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: &trigger push\\njobs: {}\"}",
+        "rationale": "Unsupported workflow shape must fail as a whole.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_http": 422
+      },
+      {
+        "id": "matrix-refusal",
+        "category": "rejection",
+        "lineage": "matrix-refusal",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\njobs: {build: {strategy: {matrix: {os: [linux]}}, steps: [{run: echo}]}}\"}",
+        "rationale": "Unsupported workflow shape must fail as a whole.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_http": 422
+      },
+      {
+        "id": "reusable-refusal",
+        "category": "rejection",
+        "lineage": "reusable-refusal",
+        "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\njobs: {build: {uses: owner/repo/.github/workflows/build.yml@main}}\"}",
+        "rationale": "Unsupported workflow shape must fail as a whole.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_http": 422
+      }
+    ],
+    "methodology": "Self-authored rule-conformance cases frozen before execution; implementation visible. Not independent accuracy, all cases become regression material after measurement."
+  },
+  "summary": {
+    "primary_rules": {
+      "cases": 19,
+      "tp": 17,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 17,
+        "denominator": 17,
+        "value": 1,
+        "wilson95": [
+          0.8156763396284354,
+          1
+        ]
+      },
+      "recall": {
+        "numerator": 17,
+        "denominator": 17,
+        "value": 1,
+        "wilson95": [
+          0.8156763396284354,
+          1
+        ]
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0,
+        "wilson95": [
+          0,
+          0.2991527535509594
+        ]
+      },
+      "exact_case_matches": {
+        "numerator": 19,
+        "denominator": 19,
+        "value": 1,
+        "wilson95": [
+          0.8318156346315496,
+          1
+        ]
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": 0.55,
+        "p95": 11.61,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "advisory_boundaries": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "correlated_manifest": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "out_of_scope_challenges": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "rejection_cases": {
+      "cases": 5,
+      "passed": 5
+    },
+    "synthetic_failure_checks": [
+      {
+        "id": "source_failure",
+        "synthetic": true,
+        "failed_with_unknown": true
+      },
+      {
+        "id": "partial_manifest",
+        "synthetic": true,
+        "failed_with_unknown": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "alias-shell",
+      "category": "source_code",
+      "expected": [
+        "SOURCE-DYNAMIC-SHELL"
+      ],
+      "observed": [
+        "SOURCE-DYNAMIC-SHELL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 11.61,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "15da1098acd85d83e5047ab0010ce96ad269d4d8f507689ba3f620d3b26f1bdf",
+          "bytes": 120
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-78"
+        ],
+        "summary": "Parsed supplied typescript source and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "SOURCE-DYNAMIC-SHELL:1:108",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Dynamic expression reaches a recognized code/shell execution sink. This is a review indicator, not demonstrated exploitability.",
+            "evidence": [
+              {
+                "rule_id": "SOURCE-DYNAMIC-SHELL",
+                "rule_version": "1",
+                "line": 1,
+                "column": 108,
+                "observed": "Dynamic command passed to an unchanged node:child_process exec/execSync ES import binding.",
+                "input_trace": "Request-shaped parameter member reaches this argument through a direct expression or unchanged local initializer.",
+                "limitation": "Bounded single-file syntax/binding analysis; no interprocedural analysis, sanitizer proof, runtime import identity, property mutation or exploit execution.",
+                "reference": "https://cwe.mitre.org/data/definitions/78.html"
+              }
+            ],
+            "remediation": "Avoid shell command construction. Use a fixed executable with validated argument arrays and no shell; review the source and authorization of each argument."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.445Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "namespace-shell",
+      "category": "source_code",
+      "expected": [
+        "SOURCE-DYNAMIC-SHELL"
+      ],
+      "observed": [
+        "SOURCE-DYNAMIC-SHELL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1.11,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "2c0deacb9fd2ffcd55d07aa519c06bf92adaecf236320e7776e5fde904190105",
+          "bytes": 72
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-78"
+        ],
+        "summary": "Parsed supplied typescript source and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "SOURCE-DYNAMIC-SHELL:1:48",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Dynamic expression reaches a recognized code/shell execution sink. This is a review indicator, not demonstrated exploitability.",
+            "evidence": [
+              {
+                "rule_id": "SOURCE-DYNAMIC-SHELL",
+                "rule_version": "1",
+                "line": 1,
+                "column": 48,
+                "observed": "Dynamic command passed to an unchanged node:child_process exec/execSync ES import binding.",
+                "input_trace": "Input origin is not established.",
+                "limitation": "Bounded single-file syntax/binding analysis; no interprocedural analysis, sanitizer proof, runtime import identity, property mutation or exploit execution.",
+                "reference": "https://cwe.mitre.org/data/definitions/78.html"
+              }
+            ],
+            "remediation": "Avoid shell command construction. Use a fixed executable with validated argument arrays and no shell; review the source and authorization of each argument."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.448Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "default-shell",
+      "category": "source_code",
+      "expected": [
+        "SOURCE-DYNAMIC-SHELL"
+      ],
+      "observed": [
+        "SOURCE-DYNAMIC-SHELL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.44,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "7aa99ed1af39604666ab8a8ff487f1d0dc36137a58428dbf3fd7e1944c3071f7",
+          "bytes": 53
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-78"
+        ],
+        "summary": "Parsed supplied typescript source and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "SOURCE-DYNAMIC-SHELL:1:38",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Dynamic expression reaches a recognized code/shell execution sink. This is a review indicator, not demonstrated exploitability.",
+            "evidence": [
+              {
+                "rule_id": "SOURCE-DYNAMIC-SHELL",
+                "rule_version": "1",
+                "line": 1,
+                "column": 38,
+                "observed": "Dynamic command passed to an unchanged node:child_process exec/execSync ES import binding.",
+                "input_trace": "Input origin is not established.",
+                "limitation": "Bounded single-file syntax/binding analysis; no interprocedural analysis, sanitizer proof, runtime import identity, property mutation or exploit execution.",
+                "reference": "https://cwe.mitre.org/data/definitions/78.html"
+              }
+            ],
+            "remediation": "Avoid shell command construction. Use a fixed executable with validated argument arrays and no shell; review the source and authorization of each argument."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.449Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "typescript-eval",
+      "category": "source_code",
+      "expected": [
+        "SOURCE-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "SOURCE-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.88,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "ea0927183114fc33921462f98c3b80e7645900921c4dcc6aec339ce781a3d916",
+          "bytes": 23
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "Parsed supplied typescript source and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "SOURCE-DYNAMIC-EVAL:1:1",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Dynamic expression reaches a recognized code/shell execution sink. This is a review indicator, not demonstrated exploitability.",
+            "evidence": [
+              {
+                "rule_id": "SOURCE-DYNAMIC-EVAL",
+                "rule_version": "1",
+                "line": 1,
+                "column": 1,
+                "observed": "Dynamic code passed to an unshadowed eval/Function binding.",
+                "input_trace": "Input origin is not established.",
+                "limitation": "Bounded single-file syntax/binding analysis; no interprocedural analysis, sanitizer proof, runtime import identity, property mutation or exploit execution.",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with parsing and explicitly allowlisted operations; review the origin of the input."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.450Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "typescript-function",
+      "category": "source_code",
+      "expected": [
+        "SOURCE-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "SOURCE-DYNAMIC-FUNCTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.54,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "dae831732e44640365d2f285b22c5ab56331f43d0d23cce3392a62ebe23819a7",
+          "bytes": 22
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "Parsed supplied typescript source and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "SOURCE-DYNAMIC-FUNCTION:1:1",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Dynamic expression reaches a recognized code/shell execution sink. This is a review indicator, not demonstrated exploitability.",
+            "evidence": [
+              {
+                "rule_id": "SOURCE-DYNAMIC-FUNCTION",
+                "rule_version": "1",
+                "line": 1,
+                "column": 1,
+                "observed": "Dynamic code passed to an unshadowed eval/Function binding.",
+                "input_trace": "Input origin is not established.",
+                "limitation": "Bounded single-file syntax/binding analysis; no interprocedural analysis, sanitizer proof, runtime import identity, property mutation or exploit execution.",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with parsing and explicitly allowlisted operations; review the origin of the input."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.450Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "constant-shell",
+      "category": "source_code",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.42,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "6dcfa69a355753459e919ecb696f73447f2a71e9fd20ee10e1af0060dad6af58",
+          "bytes": 71
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied typescript source and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.451Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "shadowed-exec",
+      "category": "source_code",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.55,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "d42cb1e02016b1e6b5a4c048bd4230ec2fb7b5a7956500e8aeec30390d37b031",
+          "bytes": 41
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied typescript source and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.451Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "unrelated-import",
+      "category": "source_code",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.39,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "5b2a64db8bdc08b46b4f36324391c22d2823458f657a5cd99b1306abdecad94b",
+          "bytes": 42
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied typescript source and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.452Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "argument-array",
+      "category": "source_code",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1.41,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "0f63132ff3a21a67575b6c534297c2a9bf5d1c417519e1cdaa7a4e3654c9609f",
+          "bytes": 67
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied typescript source and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.453Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "eval-shadow",
+      "category": "source_code",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1.01,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "f71e66f1ad32c548c88ca853350a214319da80694f8d5d7feaab1c3fb5339c28",
+          "bytes": 38
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied typescript source and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.454Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "comment-only",
+      "category": "source_code",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.25,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "1ff0b6dd6d37dbfbe56482153dbfe0153439e13ab3a174b5fbaccdf7c8bfe939",
+          "bytes": 43
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied typescript source and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.454Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "mutable-command",
+      "category": "source_code",
+      "expected": [
+        "SOURCE-DYNAMIC-SHELL"
+      ],
+      "observed": [
+        "SOURCE-DYNAMIC-SHELL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.72,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "31da61c7370de77544de0384ef106c75faee0a4d16ec5fdaaeeedc541188d3ef",
+          "bytes": 70
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-78"
+        ],
+        "summary": "Parsed supplied typescript source and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "SOURCE-DYNAMIC-SHELL:1:64",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Dynamic expression reaches a recognized code/shell execution sink. This is a review indicator, not demonstrated exploitability.",
+            "evidence": [
+              {
+                "rule_id": "SOURCE-DYNAMIC-SHELL",
+                "rule_version": "1",
+                "line": 1,
+                "column": 64,
+                "observed": "Dynamic command passed to an unchanged node:child_process exec/execSync ES import binding.",
+                "input_trace": "Input origin is not established.",
+                "limitation": "Bounded single-file syntax/binding analysis; no interprocedural analysis, sanitizer proof, runtime import identity, property mutation or exploit execution.",
+                "reference": "https://cwe.mitre.org/data/definitions/78.html"
+              }
+            ],
+            "remediation": "Avoid shell command construction. Use a fixed executable with validated argument arrays and no shell; review the source and authorization of each argument."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.455Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "jsx-refusal",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.63,
+      "known_reference_only": false
+    },
+    {
+      "id": "syntax-refusal",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.16,
+      "known_reference_only": false
+    },
+    {
+      "id": "privileged-pr-head",
+      "category": "raw_workflow",
+      "expected": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+        "CI-UNTRUSTED-CODE-SECRETS",
+        "CI-SHELL-INTERPOLATION",
+        "CI-UNTRUSTED-WRITE-TOKEN",
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "observed": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+        "CI-UNTRUSTED-CODE-SECRETS",
+        "CI-SHELL-INTERPOLATION",
+        "CI-UNTRUSTED-WRITE-TOKEN",
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 7.46,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "760d10ee12fdc736c5f8d185b71086a0027b97b28f8134a4b5c82e4048d5fdd8",
+          "bytes": 293
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 5,
+        "issues": [
+          "CWE-829",
+          "CWE-200",
+          "CWE-78",
+          "CWE-250"
+        ],
+        "summary": "Parsed supplied GitHub Actions YAML and found 5 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "CI-PR-TARGET-UNTRUSTED-EXECUTION:build",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Do not execute untrusted pull-request code in a privileged pull_request_target job. Separate untrusted build work from trusted privileged processing."
+          },
+          {
+            "id": "CI-UNTRUSTED-CODE-SECRETS:build",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-CODE-SECRETS",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Run untrusted code without secrets; isolate privileged jobs and require protected-environment review."
+          },
+          {
+            "id": "CI-SHELL-INTERPOLATION:build",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-SHELL-INTERPOLATION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Avoid generating shell scripts from untrusted expressions. Use a dedicated action or intermediate environment variable with correct quoting and validation."
+          },
+          {
+            "id": "CI-UNTRUSTED-WRITE-TOKEN:build",
+            "aliases": [
+              "CWE-250"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-WRITE-TOKEN",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Give untrusted jobs read-only or no repository token permissions; isolate any necessary write operation in a trusted job."
+          },
+          {
+            "id": "CI-PRIVILEGED-UNPINNED-ACTION:build",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PRIVILEGED-UNPINNED-ACTION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Pin reviewed third-party actions to full commit SHAs and review changes before updating pins; a pin alone does not prove the action is trustworthy."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.463Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "permission-override",
+      "category": "raw_workflow",
+      "expected": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+        "CI-UNTRUSTED-CODE-SECRETS",
+        "CI-SHELL-INTERPOLATION",
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "observed": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+        "CI-UNTRUSTED-CODE-SECRETS",
+        "CI-SHELL-INTERPOLATION",
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1.59,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "59e412d64ca34ea7a96a7a145c7a63a0dc723c05eeddddf9948967c64937e8eb",
+          "bytes": 313
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 4,
+        "issues": [
+          "CWE-829",
+          "CWE-200",
+          "CWE-78"
+        ],
+        "summary": "Parsed supplied GitHub Actions YAML and found 4 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "CI-PR-TARGET-UNTRUSTED-EXECUTION:build",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "read_only",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Do not execute untrusted pull-request code in a privileged pull_request_target job. Separate untrusted build work from trusted privileged processing."
+          },
+          {
+            "id": "CI-UNTRUSTED-CODE-SECRETS:build",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-CODE-SECRETS",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "read_only",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Run untrusted code without secrets; isolate privileged jobs and require protected-environment review."
+          },
+          {
+            "id": "CI-SHELL-INTERPOLATION:build",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-SHELL-INTERPOLATION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "read_only",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Avoid generating shell scripts from untrusted expressions. Use a dedicated action or intermediate environment variable with correct quoting and validation."
+          },
+          {
+            "id": "CI-PRIVILEGED-UNPINNED-ACTION:build",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PRIVILEGED-UNPINNED-ACTION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "read_only",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Pin reviewed third-party actions to full commit SHAs and review changes before updating pins; a pin alone does not prove the action is trustworthy."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.465Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "base-checkout",
+      "category": "raw_workflow",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.65,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "7cd89a9895689afbfe09319f4120c82fc01fd7e0197c0aab66c3ce9182b0e370",
+          "bytes": 166
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied GitHub Actions YAML and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.466Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "direct-shell-expression",
+      "category": "raw_workflow",
+      "expected": [
+        "CI-SHELL-INTERPOLATION"
+      ],
+      "observed": [
+        "CI-SHELL-INTERPOLATION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.37,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "0bc6b86510af1a899218eb18c81ce498aaf247cd63aefe83ea483117353db965",
+          "bytes": 85
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-78"
+        ],
+        "summary": "Parsed supplied GitHub Actions YAML and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "CI-SHELL-INTERPOLATION:build",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-SHELL-INTERPOLATION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "unspecified",
+                "untrusted_checkout_followed_by_run_or_local_action": false,
+                "secret_expression_present_in_job": false,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Avoid generating shell scripts from untrusted expressions. Use a dedicated action or intermediate environment variable with correct quoting and validation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.466Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "privileged-tag",
+      "category": "raw_workflow",
+      "expected": [
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "observed": [
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.51,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "d5640af3270d88839f20046fa78c28375aa3430b48ed72ff4b69d67c95319794",
+          "bytes": 86
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-829"
+        ],
+        "summary": "Parsed supplied GitHub Actions YAML and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "CI-PRIVILEGED-UNPINNED-ACTION:build",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PRIVILEGED-UNPINNED-ACTION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "build",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": false,
+                "secret_expression_present_in_job": false,
+                "shell_interpolation_present": false,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Pin reviewed third-party actions to full commit SHAs and review changes before updating pins; a pin alone does not prove the action is trustworthy."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.467Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "privileged-pin",
+      "category": "raw_workflow",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.37,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "0673627cc14b127fed8589ee41f820b65d100021353c0888ed883c420e28d71e",
+          "bytes": 124
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied GitHub Actions YAML and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.467Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "job-isolation",
+      "category": "raw_workflow",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.49,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "e38ae0cac5c4fd54ab3bed01e2fb9794b643cd340bd77ff58c3f71b0b81d89ca",
+          "bytes": 254
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied GitHub Actions YAML and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:39:18.467Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "alias-refusal",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.21,
+      "known_reference_only": false
+    },
+    {
+      "id": "matrix-refusal",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 2.01,
+      "known_reference_only": false
+    },
+    {
+      "id": "reusable-refusal",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.5,
+      "known_reference_only": false
+    }
+  ],
+  "source_captures": [],
+  "limitations": [
+    "Self-authored evaluation, not an independent human audit or blinded holdout.",
+    "Cases were frozen before first execution; the existing implementation was visible to the author. Future tuning turns this suite into regression material.",
+    "Package labels cover two cited historical advisories; new source findings are unresolved label drift until independently reviewed, not automatically false positives.",
+    "The manifest shares advisory lineages with package cases and is not pooled into headline metrics.",
+    "Wilson intervals are descriptive for this convenience sample, not population accuracy guarantees.",
+    "No finding here establishes attacker control, exploitability, whole-repository security, production capacity or Telegraph payment success."
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "checked_at": "2026-11-03T07:35:47.738679+00:00",
+  "stage": "project triage and reviewer preparation",
+  "implementation_and_native_project_delivery_verified": true,
+  "full_canonical_project_conversion_verified": false,
+  "full_product_finished": false,
+  "official_submission_made": false,
+  "external_review_or_adoption_claimed": false,
+  "registration_id": "4938",
+  "routing_id": 905227,
+  "yaml_sha256": "0x4e02315d359b1ddb38b66b6756aba583e96ef52dfee7c54c25bb4dfac8415c65",
+  "worker_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev",
+  "deployment_version": "91906e9f-98df-4d57-9919-20d76b41f3ad",
+  "engineering_tests": 90,
+  "source_workflow_regression_cases": 24,
+  "live_source_checks": {
+    "cases": 17,
+    "passed": 17,
+    "eight_ecosystems": [
+      "npm",
+      "PyPI",
+      "Packagist",
+      "Maven",
+      "Go",
+      "crates.io",
+      "NuGet",
+      "RubyGems"
+    ],
+    "evidence": "docs/evidence/triage-public-2026-11-03.json",
+    "independent_accuracy": false,
+    "initial_label_errors_preserved": "docs/evidence/triage-local-2026-11-03.json",
+    "corrected_labels": "Guzzle CVE-2022-29248; Go CVE-2022-32149, verified against upstream records. Detector unchanged."
+  },
+  "load": {
+    "evidence": "docs/evidence/cloudflare-load-triage-2026-11-03.json",
+    "requests": 69,
+    "normal_expectation_matches": 49,
+    "normal_requests": 49,
+    "quota_probes": 20,
+    "live_429_observed": false,
+    "uptime_slo_or_capacity_certification": false
+  },
+  "metrics": {
+    "evidence": "docs/evidence/cloudflare-metrics-triage-2026-11-03.json",
+    "groups": [
+      {
+        "dimensions": {
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 2537,
+          "cpuTimeP95": 73249,
+          "cpuTimeP99": 121576
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 78,
+          "subrequests": 51
+        }
+      }
+    ],
+    "cpu_cap_ms": 1000,
+    "limitation": "Adaptive window includes non-load traffic; quantiles are not worst-case CPU or exact per-request measurements."
+  },
+  "reviewer_http_evidence": "docs/evidence/reviewer-triage-2026-11-03.json",
+  "paid_comparisons": [
+    {
+      "case": "project-triage",
+      "purchase_evidence": "docs/evidence/telegraph-security-preflight-own-project-triage-2026-11-03.json",
+      "signal_evidence": "docs/evidence/signal-972779ef7b4534a6e27ee640f35bf63e7d4b83c0fa768c7d690df075874a7e0c.json",
+      "receipt_registration_id": "4938",
+      "amount_test_usdc": "0.01",
+      "transaction": "0x53b0cdf05f263b25ebbd68e5b4f2406570a3e0a03aafd34dab7ba486922d1926",
+      "signal_hash": "0x972779ef7b4534a6e27ee640f35bf63e7d4b83c0fa768c7d690df075874a7e0c",
+      "native_finding_count": 21,
+      "native_issue_count": 21,
+      "commitment_verified": true,
+      "official_token_transfer_verified": true,
+      "canonical_fields_valid": false,
+      "field_status": {
+        "verdict": "ok",
+        "vulnerability_count": "ok",
+        "issues": "rejected",
+        "summary": "ok"
+      },
+      "canonical_differences": [
+        "issues"
+      ]
+    },
+    {
+      "case": "project-triage-small",
+      "purchase_evidence": "docs/evidence/telegraph-security-preflight-own-project-triage-small-2026-11-03.json",
+      "signal_evidence": "docs/evidence/signal-41e1d26f614ceb1e6bdbb045cd8170efe9121e494cf3bd99085eb4f38a418ead.json",
+      "receipt_registration_id": "4938",
+      "amount_test_usdc": "0.01",
+      "transaction": "0xc0f2acaa6171137d208cba806d4868c3e4a31017ca8cbcb936e4f0a7956b7cf0",
+      "signal_hash": "0x41e1d26f614ceb1e6bdbb045cd8170efe9121e494cf3bd99085eb4f38a418ead",
+      "native_finding_count": 8,
+      "native_issue_count": 8,
+      "commitment_verified": true,
+      "official_token_transfer_verified": true,
+      "canonical_fields_valid": false,
+      "field_status": {
+        "verdict": "ok",
+        "vulnerability_count": "ok",
+        "issues": "rejected",
+        "summary": "ok"
+      },
+      "canonical_differences": [
+        "issues"
+      ]
+    }
+  ],
+  "open_conversion_issue": {
+    "observed": "Non-empty native issues arrays of 21 and 8 CVE IDs both became canonical null with issues=rejected. Verdict/count/summary were ok. Both native reports are intact and commitment-verified.",
+    "root_cause": "Unconfirmed. No documented list cap identified; list-size or mapping/model validation cannot be asserted as cause.",
+    "configuration": "intent_mapping.SECURITY_REVIEW_GENERAL.output.issues.path = issues",
+    "consumer_requirement": "Inspect field_status, do not interpret null issues as no findings. Retrieve and verify the original signal for full native evidence.",
+    "payment_policy": "Both settled journals remain closed. No more payments or finding truncation used as a workaround. CLI now exits unsuccessfully for partial canonical conversion."
+  },
+  "scope_boundaries": [
+    "Eight dependency ecosystems are not eight source analyzers; source analysis remains JS/TS.",
+    "PHP Composer dependencies are not PHP runtime/build/vendor patch assessment.",
+    "Infra/DevOps: CI, normalized deployment/exposure and hosting safeguards; no arbitrary cloud account, container/IaC or whole-infrastructure audit.",
+    "Exposure/incident facts remain caller assertions; outages and security alerts are separate; no compromise/approval/enforcement claim.",
+    "Source severity unchanged. EPSS context is not project compromise probability and never clears a finding."
+  ],
+  "reviewer_preparation": {
+    "walkthrough": "README.md",
+    "package_command": "npm run package:reviewer -- dist/release/security-intelligence-miner-triage-2026-11-03.tar.gz",
+    "manifest": "Archive contains REVIEWER_MANIFEST.json; independently extract and run npm ci --ignore-scripts then npm run check.",
+    "not_done": [
+      "Independent external quality review",
+      "Recorded/published demo or reviewer-access handoff",
+      "Contact/showcase permissions and final H2 submission",
+      "Canonical project issues conversion diagnosis/resolution"
+    ]
+  },
+  "code_sha256": {
+    "src/errors.ts": "3d14dda1d83df41639778a5042270bfc88a2c213b91b82970ba98df2748b7f9c",
+    "src/worker-validation.ts": "5d9a042024d4433c099dff17857ce9a127f4a70f68ba2feea6c5279d9c5b5e8e",
+    "src/index.ts": "4e3e3b251a72cb81db990c2917daf3b055aa0d94c69bf8c61be5faeca3926d20",
+    "src/worker.ts": "d968ce0a799b4c6b3ff54ebb96bda869b26c3136fb98671411fc3f628a6b9359",
+    "src/advisories/osv.ts": "3bbefd2256a4ff521aa3f5c2f4829f399fe71609f5cf67c97747fc6a5395e4a0",
+    "src/advisories/exploitation.ts": "856352343ce715e0994c5d2bf7becc9c648f13011d1dc179b7a46e057c9501a5",
+    "src/telegraph/challenge.ts": "61d9b869027ceb36788e40bf7f5a334792ea3157a42a07ee8b5b099c7b0d54bc",
+    "src/telegraph/miner-config.ts": "ad536ff237fce5196bef59d28f8493ba20b6b600097e9024a442cfab226f310d",
+    "src/telegraph/testnet.ts": "c27fda120ca73d9056fab9fa75535e6505a8a8fc04e4446e72da54a8300592b3",
+    "src/local/redaction.ts": "accd4afc4d3de925bc669ba8c51e8e891c71bfc7dc9be17e728057767a70e17c",
+    "src/http/app.ts": "aa7678e41ae2a98381350b8950e41a51de85680669851c3c4b51cf69f50549c6",
+    "src/review/project-triage.ts": "7c3e76328c89fe7775ab58e8addf6da2568fdb98da92a23a66a31669ed59233a",
+    "src/review/advisory-report.ts": "e766a107eb25a657a8854b073e78cf351dbefd56c059000369df2ffb412461d9",
+    "src/review/workflow-analysis.ts": "3cdd872ce82d5d4076c6b9ab2f6a1f4de23ed3cf737cc37644da7a86fd83126f",
+    "src/review/javascript-scope.ts": "97383c9c608c964d0717124e1b8f5272798ae6812bc37b481b033bb607ce9d9e",
+    "src/review/target.ts": "18b50c8e961a0704530afa0f54c86bc5319a0000d375cb83cde7a99ad6de49bf",
+    "src/review/contracts.ts": "2470628ee187f13e4422664601a19cc725c930e8330b093b9ba0eaf18a0a67ed",
+    "src/review/static-checks.ts": "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb",
+    "src/review/project-schema.ts": "cb0609e94fbb5e54629522a1e44b93ebe603ff7eb74d347c4613b9421fd5662a",
+    "src/review/review.ts": "f8d8ceb39f121a5137e47f624ae204c6cb32dd82de8ba7fe19297eaf66153241",
+    "src/review/packages.ts": "2f7f8149c00eccd480b2ebdfe21c10c69337586a234f1ae88dcf18b685612de8",
+    "src/review/source-analysis.ts": "8920a96ce16747844f848925c2f0dd93dbe9accf43bb406237b677c04710707b",
+    "src/review/developer-context.ts": "4919cd973f2d4ab469a4da8f64466af456452d1a0377ed4e8ed7719ba3127177",
+    "src/review/lockfile.ts": "3dd3f2a7e98fd3a2245e74253419b2ca1c4336bb3595db4c15bd009d9fb59762",
+    "scripts/expansion-check.ts": "f747ce2b7984374c178d0264eb3beb34816a9124f7bec27743fde8b88722da04",
+    "scripts/worker-smoke.ts": "df89e022322eca5cdd15af6400d81afb1644bd816ef51897006c27ee10fb84c9",
+    "scripts/worker-availability.ts": "8ca7fdf525da47de777aeb5dae860665b61a7024238df444c5e6188838fe4381",
+    "scripts/triage-case.ts": "ec6e914e1b89fdf7e5d7ee8a6efb0189c7ad2259326fb6fef28a94149e5cba2e",
+    "scripts/cloudflare-metrics.ts": "adb0d9d15e13b06b575c529c7462a5504bfdca10be3da4d8a0cd345a0a6ecd4b",
+    "scripts/signal-evidence.ts": "ca5496fa962d3bda0ddd81b1be2f621a70936c7251fd1f4c6c8f2c2cd99ce4df",
+    "scripts/reviewer-check.ts": "52dd122d0813168e2e6bd6150e0ffa472442683af29f5df7289317af8dc08675",
+    "scripts/test-wallet.ts": "234b2c442323f69ce18d36742dab1245f663103a1d5690b4e8526cecbef3771d",
+    "scripts/deeper-cases.ts": "95bc71e330febea2fba3cce9fff1a4e8114793fee1baa9aba9ced4c06a535089",
+    "scripts/worker-load.ts": "353235780e1bec1762000ebd970a406caeb9a04a9972a1c2addd8a9468ff4476",
+    "scripts/telegraph-preflight.ts": "0580dbde78a4f081cc9a4106e5a3fdba975f0faaf5ae6a26ef164ae7c0f8986f",
+    "scripts/review-live.ts": "ec5419e98fe9f1ee039fd467a9f65608b0213a04ad168dc3328ca4c1b333bb7e",
+    "scripts/miner-registration.ts": "5ef4bb84278f029617b0129809e87fd8a6b8e01b3eb1630994cb763a33eea26b",
+    "scripts/benchmark.ts": "9a59541187bec15d793b187f0cacfad9dc128089c9b706822976081919d73c99",
+    "scripts/cli-network.ts": "ed1ba084a36215d9fc2e363d52f7c0f793d552ee592a2c3c34871e355e90a91d",
+    "scripts/cloudflare-tail-summary.ts": "7359cd66cc48eba691a9cde1b0cb735bc729d5a2096509817b7ed65f2bb8a790",
+    "scripts/prepare-target.ts": "848152cc0fb6f9c9d669d9942ac8298c2ea50500e696a27946f4bb5d2163fcff",
+    "scripts/package-reviewer.ts": "2b8ada5ec7d5532ad3a53e75c61c207ed7d866e09b659cae0951686bf957b21f",
+    "scripts/triage-check.ts": "b01462372cd5f1e001553b9db53a2a0b5b23318260474663174052ef43ea89b1",
+    "package.json": "cac6889c30d9762df527429606c93386d129572c9b729f1d7c91d209b1313bd2",
+    "package-lock.json": "cdb94ea5cdece4f3572954a0209815c5e68fe442597fa33d33bc8ec7e054463f",
+    "wrangler.jsonc": "faefb6f026a041011accbdcf7b349e4ecdb73d3636c0bd3ca9b253121c7afb22",
+    "Dockerfile": "4cef7c5c0254c1caa385a74fbc57fe0bb0ce16ed9b0937276f250949e81153a6"
+  },
+  "requested_conversion_recheck": {
+    "checked_at": "2026-11-03T07:54:02.657Z",
+    "unpaid_checks": "docs/evidence/issues-recheck-unpaid-2026-11-03.json",
+    "all_unpaid_checks_passed": true,
+    "fresh_paid_purchase": "docs/evidence/issues-recheck-preflight-own-project-triage-small-2026-11-03.json",
+    "native_commitment_verified": true,
+    "canonical_issues_status": "rejected",
+    "canonical_issues": null,
+    "native_issues_count": 8,
+    "new_cost_test_usdc": "0.01",
+    "automatic_paid_retry_added": false,
+    "root_cause_confirmed": false
+  },
+  "postfix_conversion_verification": {
+    "checked_at": "2026-11-03T22:17:22.007Z",
+    "purchase_evidence": "docs/evidence/issues-postfix-preflight-own-project-triage-small-2026-11-03.json",
+    "signal_evidence": "docs/evidence/signal-c5f538052c747671cff14d2514f50d5c73aeee1a40bc8153fc1ac7de0f2689d3.json",
+    "all_four_field_statuses_ok": true,
+    "native_issues_count": 8,
+    "canonical_differences": [],
+    "commitment_verified": true,
+    "settlement_verified": true,
+    "cost_test_usdc": "0.01",
+    "serving_code_or_configuration_changed": false,
+    "larger_and_empty_cases_reverified": false,
+    "contradictory_limit_warnings_remain": true
+  },
+  "canonical_conversion_scope": "Post-fix eight-ID project passes; larger and empty-result post-fix cases not reverified."
+}

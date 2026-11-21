@@ -1,0 +1,685 @@
+{
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "proposed_id": 905227,
+  "proposed_slug": "evidence-security-review",
+  "bond_usd_micro": "1000000",
+  "candidate_bond_machina_wei": "548168484494405730",
+  "machina_balance_wei": "44231649117940415",
+  "test_usdc_balance_micro": "8855410",
+  "checked_at": "2026-11-03T07:23:28.247Z",
+  "chain_id": 11155111,
+  "owner": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+  "acquisition_quote": {
+    "quoted_input_micro": "1054590",
+    "max_input_micro": "1075682",
+    "exact_output_wei": "879674232623307310",
+    "slippage_percent": 2,
+    "quoted_at": "2026-11-02T13:53:43.639Z",
+    "pool": "0x3AF68f69b9c9Cb36bAc5dac6a9e2899eeB03B0f7"
+  },
+  "usdc-router-approval_transaction": "0x43a295aeebc16e0ca046d14e21012b4113910ad3ee4b67cb897c6bfc57ab55e6",
+  "usdc-router-approval": {
+    "state": "success",
+    "transaction": "0x43a295aeebc16e0ca046d14e21012b4113910ad3ee4b67cb897c6bfc57ab55e6",
+    "nonce": 1,
+    "block_number": "12048570",
+    "gas_used": "127802"
+  },
+  "acquire-machina_transaction": "0xe7076a3caeb19766d37dbf65412e8880e837f47470545544a21e41d35e8d2bec",
+  "acquire-machina": {
+    "state": "success",
+    "transaction": "0xe7076a3caeb19766d37dbf65412e8880e837f47470545544a21e41d35e8d2bec",
+    "nonce": 2,
+    "block_number": "12048571",
+    "gas_used": "265374"
+  },
+  "reset-usdc-router_transaction": "0x684f8389b7ad182f209ac7e941dbf14500cd9b21c428621e8133d39202d0c272",
+  "reset-usdc-router": {
+    "state": "success",
+    "transaction": "0x684f8389b7ad182f209ac7e941dbf14500cd9b21c428621e8133d39202d0c272",
+    "nonce": 3,
+    "block_number": "12048572",
+    "gas_used": "23877"
+  },
+  "acquisition_verified": true,
+  "usdc_spent_micro": "1054590",
+  "router_allowance_after": "0",
+  "machina-bond-approval_transaction": "0x5e995a93fa7cba1131585300a796a917fd2ebc1a2aa2a31b0bd5d79384733d9b",
+  "machina-bond-approval": {
+    "state": "success",
+    "transaction": "0x5e995a93fa7cba1131585300a796a917fd2ebc1a2aa2a31b0bd5d79384733d9b",
+    "nonce": 4,
+    "block_number": "12048579",
+    "gas_used": "127923"
+  },
+  "dry_run_passed": true,
+  "simulated_registration_id": "4890",
+  "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+  "yaml_sha256": "0x4e02315d359b1ddb38b66b6756aba583e96ef52dfee7c54c25bb4dfac8415c65",
+  "fee_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+  "min_price_uusdc": "10000",
+  "supported_intents": [
+    "SECURITY_REVIEW_GENERAL"
+  ],
+  "register-miner_transaction": "0xac5ef167d3e954c0b873b179d7e7893370febbd5c8cb84d1d6745163e8af8aaa",
+  "register-miner": {
+    "state": "success",
+    "transaction": "0xac5ef167d3e954c0b873b179d7e7893370febbd5c8cb84d1d6745163e8af8aaa",
+    "nonce": 5,
+    "block_number": "12048601",
+    "gas_used": "2367638"
+  },
+  "registration_id": "4938",
+  "registration_event": {
+    "registrationId": "4938",
+    "miner": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+    "yamlUrl": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+    "yamlHash": "0x4e02315d359b1ddb38b66b6756aba583e96ef52dfee7c54c25bb4dfac8415c65",
+    "feeAddress": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+    "minPriceUsdc": "10000",
+    "supportedIntents": [
+      "SECURITY_REVIEW_GENERAL"
+    ]
+  },
+  "registration_state": "active",
+  "reset-machina-bond_transaction": "0x9a7353f0355c65aa3888001f26f9205be524f61794bfd6dc480f2a48c6f9b42d",
+  "reset-machina-bond": {
+    "state": "success",
+    "transaction": "0x9a7353f0355c65aa3888001f26f9205be524f61794bfd6dc480f2a48c6f9b42d",
+    "nonce": 6,
+    "block_number": "12048613",
+    "gas_used": "23926"
+  },
+  "diamond_machina_allowance_after": "0",
+  "activation": {
+    "checked_at": "2026-11-03T07:23:28.247Z",
+    "registration_id": "4938",
+    "http_status": 200,
+    "body": {
+      "miner": {
+        "registration_id": 4938,
+        "slug": "evidence-security-review",
+        "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+        "activation_status": "active",
+        "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+        "yaml_hash": "4e02315d359b1ddb38b66b6756aba583e96ef52dfee7c54c25bb4dfac8415c65",
+        "supported_intents": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+        "min_price_usdc": 10000,
+        "rejection_reason": null,
+        "fetch_attempts": 0,
+        "retrying": false,
+        "registered_at": "2026-11-03T07:23:26Z",
+        "updated_at": "2026-11-03T07:23:26Z"
+      }
+    }
+  },
+  "activation_checks": [
+    {
+      "checked_at": "2026-11-02T21:02:37.094Z",
+      "registration_id": "4892",
+      "http_status": 200,
+      "body": {
+        "miner": {
+          "registration_id": 4892,
+          "slug": "evidence-security-review",
+          "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+          "activation_status": "active",
+          "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+          "yaml_hash": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+          "supported_intents": [
+            "SECURITY_REVIEW_GENERAL"
+          ],
+          "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+          "min_price_usdc": 10000,
+          "rejection_reason": null,
+          "fetch_attempts": 0,
+          "retrying": false,
+          "registered_at": "2026-11-02T21:02:32Z",
+          "updated_at": "2026-11-02T21:02:32Z"
+        }
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:18:49.434Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:19:36.249Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:20:22.956Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:21:09.818Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:21:56.666Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:22:43.594Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:23:30.682Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:24:17.815Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:25:04.700Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:25:51.429Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:26:38.219Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:27:25.087Z",
+      "registration_id": "4934",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T05:28:11.969Z",
+      "registration_id": "4934",
+      "http_status": 200,
+      "body": {
+        "miner": {
+          "registration_id": 4934,
+          "slug": "evidence-security-review",
+          "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+          "activation_status": "active",
+          "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+          "yaml_hash": "2af2b75b888fd47935647d93d1ed87c3bd13ee658d0a0ad6e2e5455c00bb54f5",
+          "supported_intents": [
+            "SECURITY_REVIEW_GENERAL"
+          ],
+          "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+          "min_price_usdc": 10000,
+          "rejection_reason": null,
+          "fetch_attempts": 0,
+          "retrying": false,
+          "registered_at": "2026-11-03T05:28:08Z",
+          "updated_at": "2026-11-03T05:28:08Z"
+        }
+      }
+    },
+    {
+      "checked_at": "2026-11-03T06:31:37.389Z",
+      "registration_id": "4936",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T06:32:24.266Z",
+      "registration_id": "4936",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T06:33:13.286Z",
+      "registration_id": "4936",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T06:36:03.098Z",
+      "registration_id": "4936",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T06:36:50.046Z",
+      "registration_id": "4936",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T06:37:36.876Z",
+      "registration_id": "4936",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T06:38:24.219Z",
+      "registration_id": "4936",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T06:39:11.183Z",
+      "registration_id": "4936",
+      "http_status": 200,
+      "body": {
+        "miner": {
+          "registration_id": 4936,
+          "slug": "evidence-security-review",
+          "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+          "activation_status": "active",
+          "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+          "yaml_hash": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+          "supported_intents": [
+            "SECURITY_REVIEW_GENERAL"
+          ],
+          "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+          "min_price_usdc": 10000,
+          "rejection_reason": null,
+          "fetch_attempts": 0,
+          "retrying": false,
+          "registered_at": "2026-11-03T06:38:38Z",
+          "updated_at": "2026-11-03T06:38:38Z"
+        }
+      }
+    },
+    {
+      "checked_at": "2026-11-03T07:17:58.716Z",
+      "registration_id": "4938",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T07:18:45.471Z",
+      "registration_id": "4938",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T07:19:31.664Z",
+      "registration_id": "4938",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T07:20:18.773Z",
+      "registration_id": "4938",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T07:21:06.464Z",
+      "registration_id": "4938",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T07:21:54.281Z",
+      "registration_id": "4938",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T07:22:41.273Z",
+      "registration_id": "4938",
+      "http_status": 404,
+      "body": {
+        "error": "miner registration not found"
+      }
+    },
+    {
+      "checked_at": "2026-11-03T07:23:28.247Z",
+      "registration_id": "4938",
+      "http_status": 200,
+      "body": {
+        "miner": {
+          "registration_id": 4938,
+          "slug": "evidence-security-review",
+          "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+          "activation_status": "active",
+          "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+          "yaml_hash": "4e02315d359b1ddb38b66b6756aba583e96ef52dfee7c54c25bb4dfac8415c65",
+          "supported_intents": [
+            "SECURITY_REVIEW_GENERAL"
+          ],
+          "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+          "min_price_usdc": 10000,
+          "rejection_reason": null,
+          "fetch_attempts": 0,
+          "retrying": false,
+          "registered_at": "2026-11-03T07:23:26Z",
+          "updated_at": "2026-11-03T07:23:26Z"
+        }
+      }
+    }
+  ],
+  "pending_yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+  "pending_yaml_sha256": "0x4e02315d359b1ddb38b66b6756aba583e96ef52dfee7c54c25bb4dfac8415c65",
+  "yaml_verification_connection": "google_doh",
+  "update-miner-4890_transaction": "0x6105ded2b348718855543824c68d129f8d10480a21c6ee0ca8b5af6930a99b57",
+  "update-miner-4890": {
+    "state": "success",
+    "transaction": "0x6105ded2b348718855543824c68d129f8d10480a21c6ee0ca8b5af6930a99b57",
+    "nonce": 7,
+    "block_number": "12048764",
+    "gas_used": "2090738"
+  },
+  "previous_registrations": [
+    {
+      "registration_id": "4890",
+      "event": {
+        "registrationId": "4890",
+        "miner": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "yamlUrl": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+        "yamlHash": "0xd896aeecf705ec1dd68007605ff8c5aab2da5ad0971de180d32ebe023abf1d21",
+        "feeAddress": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "minPriceUsdc": "10000",
+        "supportedIntents": [
+          "SECURITY_REVIEW_GENERAL"
+        ]
+      },
+      "activation": {
+        "checked_at": "2026-11-02T14:12:59.025Z",
+        "http_status": 200,
+        "body": {
+          "miner": {
+            "registration_id": 4890,
+            "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "activation_status": "rejected",
+            "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+            "yaml_hash": "d896aeecf705ec1dd68007605ff8c5aab2da5ad0971de180d32ebe023abf1d21",
+            "supported_intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ],
+            "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "min_price_usdc": 10000,
+            "rejection_reason": "YAML schema validation failed: [on_chain: fields is required]. This will NOT be retried: fix the YAML and re-submit the registration with updateMiner().",
+            "fetch_attempts": 0,
+            "retrying": false,
+            "registered_at": "2026-11-02T14:12:49Z",
+            "updated_at": "2026-11-02T14:12:49Z"
+          }
+        }
+      },
+      "yaml_sha256": "0xd896aeecf705ec1dd68007605ff8c5aab2da5ad0971de180d32ebe023abf1d21"
+    },
+    {
+      "registration_id": "4891",
+      "event": {
+        "registrationId": "4891",
+        "miner": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "yamlUrl": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+        "yamlHash": "0x38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+        "feeAddress": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "minPriceUsdc": "10000",
+        "supportedIntents": [
+          "SECURITY_REVIEW_GENERAL"
+        ]
+      },
+      "activation": {
+        "checked_at": "2026-11-02T14:49:53.832Z",
+        "registration_id": "4891",
+        "http_status": 200,
+        "body": {
+          "miner": {
+            "registration_id": 4891,
+            "slug": "evidence-security-review",
+            "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "activation_status": "active",
+            "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+            "yaml_hash": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+            "supported_intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ],
+            "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "min_price_usdc": 10000,
+            "rejection_reason": null,
+            "fetch_attempts": 0,
+            "retrying": false,
+            "registered_at": "2026-11-02T14:45:50Z",
+            "updated_at": "2026-11-02T14:45:51Z"
+          }
+        }
+      },
+      "yaml_sha256": "0x38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691"
+    },
+    {
+      "registration_id": "4892",
+      "event": {
+        "registrationId": "4892",
+        "miner": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "yamlUrl": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+        "yamlHash": "0xf95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+        "feeAddress": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "minPriceUsdc": "10000",
+        "supportedIntents": [
+          "SECURITY_REVIEW_GENERAL"
+        ]
+      },
+      "activation": {
+        "checked_at": "2026-11-02T21:02:37.094Z",
+        "registration_id": "4892",
+        "http_status": 200,
+        "body": {
+          "miner": {
+            "registration_id": 4892,
+            "slug": "evidence-security-review",
+            "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "activation_status": "active",
+            "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+            "yaml_hash": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+            "supported_intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ],
+            "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "min_price_usdc": 10000,
+            "rejection_reason": null,
+            "fetch_attempts": 0,
+            "retrying": false,
+            "registered_at": "2026-11-02T21:02:32Z",
+            "updated_at": "2026-11-02T21:02:32Z"
+          }
+        }
+      },
+      "yaml_sha256": "0xf95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7"
+    },
+    {
+      "registration_id": "4934",
+      "event": {
+        "registrationId": "4934",
+        "miner": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "yamlUrl": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+        "yamlHash": "0x2af2b75b888fd47935647d93d1ed87c3bd13ee658d0a0ad6e2e5455c00bb54f5",
+        "feeAddress": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "minPriceUsdc": "10000",
+        "supportedIntents": [
+          "SECURITY_REVIEW_GENERAL"
+        ]
+      },
+      "activation": {
+        "checked_at": "2026-11-03T05:28:11.969Z",
+        "registration_id": "4934",
+        "http_status": 200,
+        "body": {
+          "miner": {
+            "registration_id": 4934,
+            "slug": "evidence-security-review",
+            "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "activation_status": "active",
+            "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+            "yaml_hash": "2af2b75b888fd47935647d93d1ed87c3bd13ee658d0a0ad6e2e5455c00bb54f5",
+            "supported_intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ],
+            "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "min_price_usdc": 10000,
+            "rejection_reason": null,
+            "fetch_attempts": 0,
+            "retrying": false,
+            "registered_at": "2026-11-03T05:28:08Z",
+            "updated_at": "2026-11-03T05:28:08Z"
+          }
+        }
+      },
+      "yaml_sha256": "0x2af2b75b888fd47935647d93d1ed87c3bd13ee658d0a0ad6e2e5455c00bb54f5"
+    },
+    {
+      "registration_id": "4936",
+      "event": {
+        "registrationId": "4936",
+        "miner": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "yamlUrl": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+        "yamlHash": "0x8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+        "feeAddress": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "minPriceUsdc": "10000",
+        "supportedIntents": [
+          "SECURITY_REVIEW_GENERAL"
+        ]
+      },
+      "activation": {
+        "checked_at": "2026-11-03T06:39:11.183Z",
+        "registration_id": "4936",
+        "http_status": 200,
+        "body": {
+          "miner": {
+            "registration_id": 4936,
+            "slug": "evidence-security-review",
+            "miner_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "activation_status": "active",
+            "yaml_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev/miner.yaml",
+            "yaml_hash": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+            "supported_intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ],
+            "fee_address": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+            "min_price_usdc": 10000,
+            "rejection_reason": null,
+            "fetch_attempts": 0,
+            "retrying": false,
+            "registered_at": "2026-11-03T06:38:38Z",
+            "updated_at": "2026-11-03T06:38:38Z"
+          }
+        }
+      },
+      "yaml_sha256": "0x8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13"
+    }
+  ],
+  "original_registration_chain_verification": {
+    "checked_at": "2026-11-02T14:07:15.848Z",
+    "status": "success",
+    "transaction": "0xac5ef167d3e954c0b873b179d7e7893370febbd5c8cb84d1d6745163e8af8aaa",
+    "block_number": "12048601",
+    "machina_transfers": [
+      {
+        "from": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "to": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b",
+        "amount_wei": "835442583505366895"
+      }
+    ]
+  },
+  "update-miner-4891_transaction": "0x3f32fc1278176a26878b67ae54ea9013feb0840612db503f383504ee5f7efa77",
+  "update-miner-4891": {
+    "state": "success",
+    "transaction": "0x3f32fc1278176a26878b67ae54ea9013feb0840612db503f383504ee5f7efa77",
+    "nonce": 8,
+    "block_number": "12050651",
+    "gas_used": "2090738"
+  },
+  "update-miner-4892_transaction": "0x2c435de7e697f8a87ae47210d1ada6a753e43cca1a1848e3f68724dd7113779a",
+  "update-miner-4892": {
+    "state": "success",
+    "transaction": "0x2c435de7e697f8a87ae47210d1ada6a753e43cca1a1848e3f68724dd7113779a",
+    "nonce": 9,
+    "block_number": "12053156",
+    "gas_used": "2090726"
+  },
+  "update-miner-4934_transaction": "0x14a721ddc67d12f7608e8da1982342c30d7868879ca365d3f4031bf3ddf165b7",
+  "update-miner-4934": {
+    "state": "success",
+    "transaction": "0x14a721ddc67d12f7608e8da1982342c30d7868879ca365d3f4031bf3ddf165b7",
+    "nonce": 10,
+    "block_number": "12053516",
+    "gas_used": "2090738"
+  },
+  "update-miner-4936_transaction": "0x3727f741e611f87acc77bc11465c48b650bceadc92c7fd2e43e1ca3b4195631e",
+  "update-miner-4936": {
+    "state": "success",
+    "transaction": "0x3727f741e611f87acc77bc11465c48b650bceadc92c7fd2e43e1ca3b4195631e",
+    "nonce": 11,
+    "block_number": "12053736",
+    "gas_used": "2090738"
+  }
+}

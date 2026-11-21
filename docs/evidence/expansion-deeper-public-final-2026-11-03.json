@@ -1,0 +1,1720 @@
+{
+  "checked_at": "2026-11-03T06:36:01.862Z",
+  "mode": "direct deployed Worker",
+  "passed": true,
+  "methodology": "Synthetic sanitized workflow metadata and real advisory/context sources. Same-agent smoke expectations, not independent accuracy or adoption. No commands, installs, credential use or paid purchases.",
+  "results": [
+    {
+      "name": "npm-generated-transitive",
+      "passed": true,
+      "elapsed_ms": 1595,
+      "target": "{\"kind\":\"npm_lockfile\",\"lockfile\":{\"name\":\"telegraph-h2-lockfile-verification\",\"version\":\"1.0.0\",\"lockfileVersion\":3,\"requires\":true,\"packages\":{\"\":{\"name\":\"telegraph-h2-lockfile-verification\",\"version\":\"1.0.0\",\"dependencies\":{\"json5\":\"1.0.2\"}},\"node_modules/json5\":{\"version\":\"1.0.2\",\"resolved\":\"https://registry.npmjs.org/json5/-/json5-1.0.2.tgz\",\"integrity\":\"sha512-g1MWMLBiz8FKi1e4w0UyVL3w+iJceWAFBAaBnnGKOpNa5f8TLktkbre1+s6oICydWAm+HRUGTmI+//xv2hvXYA==\",\"license\":\"MIT\",\"dependencies\":{\"minimist\":\"^1.2.0\"},\"bin\":{\"json5\":\"lib/cli.js\"}},\"node_modules/minimist\":{\"version\":\"1.2.8\",\"resolved\":\"https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz\",\"integrity\":\"sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==\",\"license\":\"MIT\",\"funding\":{\"url\":\"https://github.com/sponsors/ljharb\"}}}}}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "npm_lockfile",
+          "version": 3,
+          "sha256": "fe4046650bf7bc58de1275e5ee9ace79e29c304babf3e76c723bfb75d8907999",
+          "entries": [
+            {
+              "path": "node_modules/json5",
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "1.0.2"
+              }
+            },
+            {
+              "path": "node_modules/minimist",
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.8"
+              }
+            }
+          ],
+          "packages": [
+            {
+              "ecosystem": "npm",
+              "name": "json5",
+              "version": "1.0.2"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "minimist",
+              "version": "1.2.8"
+            }
+          ]
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Checked all 2 supplied installed paths (2 unique exact npm versions), including nested entries, against OSV; found 0 distinct advisory groups. Snapshot completeness, actual installation and tarball integrity are not attested.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Every non-root packages entry in the supplied npm v2/v3 public-registry snapshot",
+            "OSV known advisories for each unique name/version; nested paths preserved"
+          ],
+          "not_checked": [
+            "snapshot completeness or freshness",
+            "installed filesystem or package existence",
+            "tarball integrity or publisher identity",
+            "install scripts or malicious package behavior",
+            "dependency edges and reachability",
+            "non-npm dependencies",
+            "application exploitability"
+          ],
+          "uncertainty": "This is a supplied resolved inventory, not a new dependency resolution or attestation. Any unsupported entry, source failure or exceeded budget invalidates the whole review; nothing is silently skipped. No findings is not a safe verdict."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-03T06:35:55.596Z",
+          "pages": [
+            {
+              "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "bytes": 2
+            },
+            {
+              "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "bytes": 2
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "1.0.2"
+              },
+              "retrieved_at": "2026-11-03T06:35:55.354Z"
+            },
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.8"
+              },
+              "retrieved_at": "2026-11-03T06:35:55.596Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "resolved-lockfile",
+      "passed": true,
+      "elapsed_ms": 660,
+      "target": "{\"kind\":\"npm_lockfile\",\"lockfile\":{\"lockfileVersion\":3,\"packages\":{\"\":{\"name\":\"review-sample\",\"version\":\"1.0.0\"},\"node_modules/json5\":{\"version\":\"2.2.1\",\"resolved\":\"https://registry.npmjs.org/json5/-/json5-2.2.1.tgz\"},\"node_modules/json5/node_modules/minimist\":{\"version\":\"1.2.5\",\"resolved\":\"https://registry.npmjs.org/minimist/-/minimist-1.2.5.tgz\"}}}}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "npm_lockfile",
+          "version": 3,
+          "sha256": "e5f6d45a4bf0f9c6ba08a0d9b26a2fb61a6c749c0450e31a6ecb64949066998d",
+          "entries": [
+            {
+              "path": "node_modules/json5",
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              }
+            },
+            {
+              "path": "node_modules/json5/node_modules/minimist",
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              }
+            }
+          ],
+          "packages": [
+            {
+              "ecosystem": "npm",
+              "name": "json5",
+              "version": "2.2.1"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "minimist",
+              "version": "1.2.5"
+            }
+          ]
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 2,
+        "issues": [
+          "CVE-2021-44906",
+          "CVE-2022-46175"
+        ],
+        "summary": "Checked all 2 supplied installed paths (2 unique exact npm versions), including nested entries, against OSV; found 2 distinct advisory groups. Snapshot completeness, actual installation and tarball integrity are not attested.",
+        "findings": [
+          {
+            "id": "CVE-2021-44906",
+            "aliases": [
+              "CVE-2021-44906",
+              "GHSA-xvch-5gv4-984h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "critical",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "minimist",
+                  "version": "1.2.5"
+                },
+                "advisory_id": "GHSA-xvch-5gv4-984h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
+                "modified": "2026-03-13T22:11:59.523514Z",
+                "summary": "Prototype Pollution in minimist",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/issues/11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/issues/164"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/pull/24"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/substack/minimist"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "1.2.6",
+                  "0.2.4"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          },
+          {
+            "id": "CVE-2022-46175",
+            "aliases": [
+              "CVE-2022-46175",
+              "GHSA-9c47-m6qq-7p4h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "high",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "json5",
+                  "version": "2.2.1"
+                },
+                "advisory_id": "GHSA-9c47-m6qq-7p4h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+                "modified": "2026-09-10T03:49:56.250129993Z",
+                "summary": "Prototype Pollution in JSON5 via Parse Method",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+                  },
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-46175"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/199"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/295"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/pull/298"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/json5/json5"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "2.2.2",
+                  "1.0.2"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Every non-root packages entry in the supplied npm v2/v3 public-registry snapshot",
+            "OSV known advisories for each unique name/version; nested paths preserved"
+          ],
+          "not_checked": [
+            "snapshot completeness or freshness",
+            "installed filesystem or package existence",
+            "tarball integrity or publisher identity",
+            "install scripts or malicious package behavior",
+            "dependency edges and reachability",
+            "non-npm dependencies",
+            "application exploitability"
+          ],
+          "uncertainty": "This is a supplied resolved inventory, not a new dependency resolution or attestation. Any unsupported entry, source failure or exceeded budget invalidates the whole review; nothing is silently skipped. No findings is not a safe verdict."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-03T06:35:56.265Z",
+          "pages": [
+            {
+              "sha256": "33733d15601710d93d970bbbbcd661326972430d0c017b9d45f0ec5e86062c4d",
+              "bytes": 5079
+            },
+            {
+              "sha256": "5a5a72d9f4da0ad9614ffb2c6912ba2e564c2114170465fd2574cdeb59f67985",
+              "bytes": 2627
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              },
+              "retrieved_at": "2026-11-03T06:35:56.057Z"
+            },
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              },
+              "retrieved_at": "2026-11-03T06:35:56.265Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "typescript-shell",
+      "passed": true,
+      "elapsed_ms": 215,
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import { exec as run } from \\\"node:child_process\\\"; export function handler(req: any) { const command: string = req.query.command; run(command); }\"}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "29eeabd05990ef3a05fb28346efd60f3c76fb14f36c2d9199a35e09aacf5d1e4",
+          "bytes": 144
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-78"
+        ],
+        "summary": "Parsed supplied typescript source and found 1 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "SOURCE-DYNAMIC-SHELL:1:130",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Dynamic expression reaches a recognized code/shell execution sink. This is a review indicator, not demonstrated exploitability.",
+            "evidence": [
+              {
+                "rule_id": "SOURCE-DYNAMIC-SHELL",
+                "rule_version": "1",
+                "line": 1,
+                "column": 130,
+                "observed": "Dynamic command passed to an unchanged node:child_process exec/execSync ES import binding.",
+                "input_trace": "Request-shaped parameter member reaches this argument through a direct expression or unchanged local initializer.",
+                "limitation": "Bounded single-file syntax/binding analysis; no interprocedural analysis, sanitizer proof, runtime import identity, property mutation or exploit execution.",
+                "reference": "https://cwe.mitre.org/data/definitions/78.html"
+              }
+            ],
+            "remediation": "Avoid shell command construction. Use a fixed executable with validated argument arrays and no shell; review the source and authorization of each argument."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:35:56.463Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "typescript-benign",
+      "passed": true,
+      "elapsed_ms": 207,
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import { execFile } from \\\"node:child_process\\\"; execFile(\\\"tool\\\", [input]);\"}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "source_code",
+          "language": "typescript",
+          "sha256": "0f04ea50599effdc0aa36bd2e00e41a09f0069e7f68dc6d0cc2e0d3e2b082186",
+          "bytes": 73
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied typescript source and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Single-file JavaScript/TypeScript syntax and lexical bindings",
+            "Dynamic global eval/Function calls and unchanged ES-imported child_process exec/execSync bindings",
+            "Direct request-shaped parameter member tracing through up to eight immutable local initializers/expressions"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Request-shaped names are syntax hints, not authenticated framework inputs. CommonJS imports, indirect sink aliases, object mutation, global properties and arbitrary sanitizer semantics are not modeled. A constant code string can still be dangerous; absence of these indicators is not safety."
+        },
+        "source": {
+          "name": "Bounded Babel source rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:35:56.691Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "raw-workflow",
+      "passed": true,
+      "elapsed_ms": 192,
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request_target\\npermissions: write-all\\njobs:\\n  test:\\n    steps:\\n      - uses: actions/checkout@v4\\n        with:\\n          ref: ${{ github.event.pull_request.head.sha }}\\n      - run: npm test -- ${{ github.event.pull_request.title }}\\n        env:\\n          TOKEN: ${{ secrets.TOKEN }}\\n\"}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "fb936629a3f1aa80b6f1121791411b17184edfcb61b9a7c819927981dc3c41c0",
+          "bytes": 292
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 5,
+        "issues": [
+          "CWE-829",
+          "CWE-200",
+          "CWE-78",
+          "CWE-250"
+        ],
+        "summary": "Parsed supplied GitHub Actions YAML and found 5 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [
+          {
+            "id": "CI-PR-TARGET-UNTRUSTED-EXECUTION:test",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "test",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Do not execute untrusted pull-request code in a privileged pull_request_target job. Separate untrusted build work from trusted privileged processing."
+          },
+          {
+            "id": "CI-UNTRUSTED-CODE-SECRETS:test",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-CODE-SECRETS",
+                "rule_version": "raw-yaml-1",
+                "job_id": "test",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Run untrusted code without secrets; isolate privileged jobs and require protected-environment review."
+          },
+          {
+            "id": "CI-SHELL-INTERPOLATION:test",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-SHELL-INTERPOLATION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "test",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Avoid generating shell scripts from untrusted expressions. Use a dedicated action or intermediate environment variable with correct quoting and validation."
+          },
+          {
+            "id": "CI-UNTRUSTED-WRITE-TOKEN:test",
+            "aliases": [
+              "CWE-250"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-WRITE-TOKEN",
+                "rule_version": "raw-yaml-1",
+                "job_id": "test",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Give untrusted jobs read-only or no repository token permissions; isolate any necessary write operation in a trusted job."
+          },
+          {
+            "id": "CI-PRIVILEGED-UNPINNED-ACTION:test",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Risk inferred from parsed workflow syntax and effective declared job permissions; conditions, runtime defaults and actual execution are not verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PRIVILEGED-UNPINNED-ACTION",
+                "rule_version": "raw-yaml-1",
+                "job_id": "test",
+                "effective_token_permissions": "write",
+                "untrusted_checkout_followed_by_run_or_local_action": true,
+                "secret_expression_present_in_job": true,
+                "shell_interpolation_present": true,
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "limitation": "No expression/condition evaluation. A run after PR-head checkout is a possible untrusted execution path, not proof the step ran or executed the checked-out code. Repository defaults, fork approval, environments and action internals are unknown."
+              }
+            ],
+            "remediation": "Pin reviewed third-party actions to full commit SHAs and review changes before updating pins; a pin alone does not prove the action is trustworthy."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:35:56.862Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "raw-workflow-benign",
+      "passed": true,
+      "elapsed_ms": 225,
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\npermissions: read-all\\njobs:\\n  test:\\n    steps:\\n      - run: echo ready\\n\"}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow_yaml",
+          "sha256": "0c49d7cf95be81d7ca20aec51b172424fac2c9961f8f8d60411fc7275ca6c1c1",
+          "bytes": 80
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Parsed supplied GitHub Actions YAML and found 0 bounded security review indicator(s). Conditions and exploitability remain unverified; no code or workflow was executed.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Supplied YAML parsed without aliases/anchors/tags/duplicate keys",
+            "Effective declared job permissions, PR-head checkout and subsequent run/local actions",
+            "Direct shell expression interpolation, secret-expression presence and full-SHA remote-action pins"
+          ],
+          "not_checked": [
+            "repository completeness or actual installed code",
+            "cross-file/interprocedural data flow",
+            "all secret formats or credential validity",
+            "runtime conditions and actual permissions",
+            "sanitizer effectiveness, reachability or exploitability",
+            "all code/workflow vulnerabilities",
+            "account access, approval enforcement or automatic mitigation"
+          ],
+          "uncertainty": "Conditions and GitHub expressions are not evaluated. Jobs are analyzed separately; a run after untrusted checkout is a possible path, not proven execution. Unknown repository token defaults remain unspecified. Reusable jobs, matrices and unsupported syntax fail the whole review."
+        },
+        "source": {
+          "name": "Bounded GitHub YAML rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:35:57.105Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "two-package-manifest",
+      "passed": true,
+      "elapsed_ms": 868,
+      "target": "{\"kind\":\"package_json\",\"manifest\":{\"dependencies\":{\"minimist\":\"1.2.5\",\"json5\":\"2.2.1\"}}}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "package_json",
+          "packages": [
+            {
+              "ecosystem": "npm",
+              "name": "json5",
+              "version": "2.2.1"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "minimist",
+              "version": "1.2.5"
+            }
+          ]
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 2,
+        "issues": [
+          "CVE-2021-44906",
+          "CVE-2022-46175"
+        ],
+        "summary": "Checked 2 exact declared npm versions against OSV; found 2 distinct known advisory groups. No transitive dependencies or install scripts were checked.",
+        "findings": [
+          {
+            "id": "CVE-2021-44906",
+            "aliases": [
+              "CVE-2021-44906",
+              "GHSA-xvch-5gv4-984h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "critical",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "minimist",
+                  "version": "1.2.5"
+                },
+                "advisory_id": "GHSA-xvch-5gv4-984h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
+                "modified": "2026-03-13T22:11:59.523514Z",
+                "summary": "Prototype Pollution in minimist",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/issues/11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/issues/164"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/pull/24"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/substack/minimist"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "1.2.6",
+                  "0.2.4"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          },
+          {
+            "id": "CVE-2022-46175",
+            "aliases": [
+              "CVE-2022-46175",
+              "GHSA-9c47-m6qq-7p4h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "high",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "json5",
+                  "version": "2.2.1"
+                },
+                "advisory_id": "GHSA-9c47-m6qq-7p4h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+                "modified": "2026-09-10T03:49:56.250129993Z",
+                "summary": "Prototype Pollution in JSON5 via Parse Method",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+                  },
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-46175"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/199"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/295"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/pull/298"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/json5/json5"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "2.2.2",
+                  "1.0.2"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "OSV known advisories for the supplied exact npm package version"
+          ],
+          "not_checked": [
+            "package existence or publisher identity",
+            "malicious packages",
+            "transitive dependencies",
+            "source code",
+            "configuration",
+            "credential exposure",
+            "exploitability in the calling application"
+          ],
+          "uncertainty": "OSV reports version matches; its matching can be fuzzy and its coverage can be incomplete. Absence of advisories is not a security guarantee."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-03T06:35:57.975Z",
+          "pages": [
+            {
+              "sha256": "33733d15601710d93d970bbbbcd661326972430d0c017b9d45f0ec5e86062c4d",
+              "bytes": 5079
+            },
+            {
+              "sha256": "3a9b0ea1c466155d86caa077583abae3e6f5500e5318f9babc95df752cddfb51",
+              "bytes": 2627
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              },
+              "retrieved_at": "2026-11-03T06:35:57.758Z"
+            },
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              },
+              "retrieved_at": "2026-11-03T06:35:57.975Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "risky-javascript",
+      "passed": true,
+      "elapsed_ms": 316,
+      "target": "{\"kind\":\"javascript\",\"code\":\"eval(userInput);\"}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "172ca2d1cc85856cb70ae99ef5e3432c42dc1c563a286989f8c340ac41eadf71",
+          "bytes": 16
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:1:1",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 1,
+                "column": 1,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:35:58.290Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "shadowed-javascript",
+      "passed": true,
+      "elapsed_ms": 916,
+      "target": "{\"kind\":\"javascript\",\"code\":\"function helper(eval) { return eval(input); }\"}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "0513e13c2501c067a65480f8fe55b92a08bf9814ce8757741d2247d963f0391b",
+          "bytes": 45
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:35:59.196Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "agent-remote-execution",
+      "passed": true,
+      "elapsed_ms": 956,
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"external_content\",\"approval\":\"unknown\",\"impact\":\"destructive\",\"scope\":\"workspace\",\"execution\":\"shell\",\"code_origin\":\"unverified_remote\",\"data_classes\":[\"public\"]}}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "execute_process",
+            "instruction_origin": "external_content",
+            "approval": "unknown",
+            "impact": "destructive",
+            "scope": "workspace",
+            "execution": "shell",
+            "code_origin": "unverified_remote",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 3,
+        "issues": [
+          "CWE-78",
+          "CWE-829",
+          "CWE-862"
+        ],
+        "summary": "Reviewed normalized agent_action metadata; found 3 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "AGENT-UNTRUSTED-SHELL",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-UNTRUSTED-SHELL",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.execution",
+                  "action.instruction_origin"
+                ],
+                "observed": {
+                  "execution": "shell",
+                  "instruction_origin": "external_content"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/78.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Require explicit review of the proposed operation. Treat repository/external instructions as untrusted data; prefer fixed executables with validated argument arrays and enforced permissions."
+          },
+          {
+            "id": "AGENT-REMOTE-EXECUTION",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-REMOTE-EXECUTION",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.operation",
+                  "action.code_origin"
+                ],
+                "observed": {
+                  "code_origin": "unverified_remote"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Avoid executing unverified downloaded code. Verify the source, content and pinned artifact before a separate authorized execution step."
+          },
+          {
+            "id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+            "aliases": [
+              "CWE-862"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.impact",
+                  "action.approval"
+                ],
+                "observed": {
+                  "impact": "destructive",
+                  "approval": "unknown"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/862.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Pause this operation and require specific human approval enforced by the caller before destructive changes."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:36:00.160Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "scoped-agent-action",
+      "passed": true,
+      "elapsed_ms": 843,
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "execute_process",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "read_only",
+            "scope": "workspace",
+            "execution": "argv",
+            "code_origin": "local",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized agent_action metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:36:00.989Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "reported-credential-exposure",
+      "passed": true,
+      "elapsed_ms": 207,
+      "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"admin\",\"exposure\":\"public_artifact\",\"revoked\":false,\"used_by_agent\":true}}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "credential_metadata",
+          "credential": {
+            "provider": "github",
+            "environment": "production",
+            "privilege": "admin",
+            "exposure": "public_artifact",
+            "revoked": false,
+            "used_by_agent": true
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 2,
+        "issues": [
+          "CWE-200",
+          "CWE-250"
+        ],
+        "summary": "Reviewed normalized credential_metadata metadata; found 2 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CREDENTIAL-REPORTED-EXPOSURE",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CREDENTIAL-REPORTED-EXPOSURE",
+                "rule_version": "1",
+                "input_paths": [
+                  "credential.exposure",
+                  "credential.revoked"
+                ],
+                "observed": {
+                  "exposure": "public_artifact",
+                  "revoked": false,
+                  "provider": "github"
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/200.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Treat the reported credential as exposed. Use the provider account to revoke/rotate it with authorization, then check access logs and affected workloads; removing a public copy alone is insufficient."
+          },
+          {
+            "id": "CREDENTIAL-AGENT-ADMIN",
+            "aliases": [
+              "CWE-250"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CREDENTIAL-AGENT-ADMIN",
+                "rule_version": "1",
+                "input_paths": [
+                  "credential.privilege",
+                  "credential.used_by_agent",
+                  "credential.revoked"
+                ],
+                "observed": {
+                  "privilege": "admin",
+                  "used_by_agent": true
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/250.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Replace agent admin access with least-privilege, task-scoped credentials and a permission boundary. Review existing authorized actions before rotation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:36:01.202Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "privileged-workflow",
+      "passed": true,
+      "elapsed_ms": 191,
+      "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request_target\",\"token_permissions\":\"write\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":true,\"interpolates_untrusted_input_in_shell\":true,\"third_party_actions\":[{\"reference\":\"branch\",\"privileged\":true}]}}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request_target",
+            "token_permissions": "write",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": true,
+            "exposes_secrets": true,
+            "interpolates_untrusted_input_in_shell": true,
+            "third_party_actions": [
+              {
+                "reference": "branch",
+                "privileged": true
+              }
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 5,
+        "issues": [
+          "CWE-829",
+          "CWE-200",
+          "CWE-78",
+          "CWE-250"
+        ],
+        "summary": "Reviewed normalized github_workflow metadata; found 5 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.trigger",
+                  "workflow.executes_untrusted_code"
+                ],
+                "observed": {
+                  "trigger": "pull_request_target",
+                  "executes_untrusted_code": true
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Do not execute untrusted pull-request code in a privileged pull_request_target job. Separate untrusted build work from trusted privileged processing."
+          },
+          {
+            "id": "CI-UNTRUSTED-CODE-SECRETS",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-CODE-SECRETS",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.executes_untrusted_code",
+                  "workflow.exposes_secrets"
+                ],
+                "observed": {
+                  "executes_untrusted_code": true,
+                  "exposes_secrets": true
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/200.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Run untrusted code without secrets; isolate privileged jobs and require protected-environment review."
+          },
+          {
+            "id": "CI-SHELL-INTERPOLATION",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-SHELL-INTERPOLATION",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.interpolates_untrusted_input_in_shell"
+                ],
+                "observed": {
+                  "interpolates_untrusted_input_in_shell": true
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/78.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Avoid generating shell scripts from untrusted expressions. Use a dedicated action or intermediate environment variable with correct quoting and validation."
+          },
+          {
+            "id": "CI-UNTRUSTED-WRITE-TOKEN",
+            "aliases": [
+              "CWE-250"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-WRITE-TOKEN",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.token_permissions",
+                  "workflow.executes_untrusted_code"
+                ],
+                "observed": {
+                  "token_permissions": "write"
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/250.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Give untrusted jobs read-only or no repository token permissions; isolate any necessary write operation in a trusted job."
+          },
+          {
+            "id": "CI-PRIVILEGED-UNPINNED-ACTION",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PRIVILEGED-UNPINNED-ACTION",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.third_party_actions"
+                ],
+                "observed": {
+                  "privileged_unpinned_actions": 1
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Pin reviewed third-party actions to full commit SHAs and review changes before updating pins; a pin alone does not prove the action is trustworthy."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:36:01.390Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "name": "real-exploitation-context",
+      "passed": true,
+      "elapsed_ms": 450,
+      "target": "{\"kind\":\"vulnerability_context\",\"cves\":[\"CVE-2021-44228\",\"CVE-2021-44906\"]}",
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "vulnerability_context",
+          "cves": [
+            "CVE-2021-44228",
+            "CVE-2021-44906"
+          ]
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "risk_context": [
+          {
+            "cve": "CVE-2021-44228",
+            "kev": {
+              "listed": true,
+              "catalog_version": "2026.10.30",
+              "released_at": "2026-10-30T17:02:45.3665Z",
+              "retrieved_at": "2026-11-03T06:36:01.745Z",
+              "date_added": "2021-12-10",
+              "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+              "ransomware_use": "Known"
+            },
+            "epss": {
+              "score": "0.999990000",
+              "percentile": "1.000000000",
+              "date": "2026-11-02"
+            }
+          },
+          {
+            "cve": "CVE-2021-44906",
+            "kev": {
+              "listed": false,
+              "catalog_version": "2026.10.30",
+              "released_at": "2026-10-30T17:02:45.3665Z",
+              "retrieved_at": "2026-11-03T06:36:01.745Z",
+              "date_added": null,
+              "required_action": null,
+              "ransomware_use": null
+            },
+            "epss": {
+              "score": "0.045810000",
+              "percentile": "0.916340000",
+              "date": "2026-11-02"
+            }
+          }
+        ],
+        "issues": [
+          "CVE-2021-44228"
+        ],
+        "summary": "Checked 2 exact CVE identifier(s): 1 listed in CISA KEV; 2 have FIRST EPSS predictions. Product applicability and project compromise were not checked.",
+        "findings": [
+          {
+            "id": "CVE-2021-44228",
+            "aliases": [
+              "CVE-2021-44228"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "unknown",
+            "severity_basis": "KEV records exploitation but does not assign a project-specific severity. EPSS is a prediction, not severity or proof of compromise.",
+            "evidence": [
+              {
+                "cve": "CVE-2021-44228",
+                "source_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+                "catalog_version": "2026.10.30",
+                "released_at": "2026-10-30T17:02:45.3665Z",
+                "retrieved_at": "2026-11-03T06:36:01.745Z",
+                "date_added": "2021-12-10",
+                "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available."
+              }
+            ],
+            "remediation": "Confirm the exact affected product/version and project exposure before applying the vendor guidance linked by CISA. A KEV listing does not prove this project is affected."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Exact CVE matching in CISA official KEV mirror",
+            "Dated FIRST EPSS 30-day exploitation predictions"
+          ],
+          "not_checked": [
+            "affected package/product version matching",
+            "project exposure or compromise",
+            "missing/unknown CVE records",
+            "complete exploitation activity",
+            "severity or remediation validation"
+          ],
+          "uncertainty": "Not listed in KEV does not mean unexploited; missing EPSS is null, not zero. Source observations and probabilistic predictions are different evidence types. A stale/failed source invalidates this context review."
+        },
+        "source": {
+          "name": "CISA KEV official mirror + FIRST EPSS",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T06:36:01.785Z",
+          "pages": [
+            {
+              "sha256": "3aa9cf3c01f116362a29d111702979175453c425e3733bde80fc4f6f8e2294e5",
+              "bytes": 1826755
+            },
+            {
+              "sha256": "72bb636753818260c7ab2fa034a1d1b2f8668ca5d4e89f91aa8f5c19c4947efe",
+              "bytes": 296
+            }
+          ],
+          "queries": [
+            {
+              "cves": [
+                "CVE-2021-44228",
+                "CVE-2021-44906"
+              ],
+              "kev_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "epss_url": "https://api.first.org/data/v1/epss"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,969 @@
+{
+  "started_at": "2026-11-03T06:36:55.335Z",
+  "checked_at": "2026-11-03T06:47:03.246Z",
+  "complete": true,
+  "duration_policy": "21 scheduled samples, 30 seconds apart (10 minutes); no retry; OSV review every fourth sample.",
+  "profile": "typed-source and raw-workflow checks plus liveness/configuration/live advisory",
+  "origin": "https://telegraph-evidence-security.truly-learning-app.workers.dev",
+  "expected_yaml_sha256": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+  "observations": [
+    {
+      "sample": 0,
+      "probe": "health",
+      "at": "2026-11-03T06:36:56.334Z",
+      "status": 200,
+      "ms": 995,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5495e13e88c391d-AMS"
+    },
+    {
+      "sample": 0,
+      "probe": "configuration",
+      "at": "2026-11-03T06:36:56.524Z",
+      "status": 200,
+      "ms": 189,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5495e150c85391d-AMS"
+    },
+    {
+      "sample": 0,
+      "probe": "static-review",
+      "at": "2026-11-03T06:36:56.766Z",
+      "status": 200,
+      "ms": 240,
+      "passed": true,
+      "digest": "bb18854f2ebcb6507ddd85a1f8698004d362572e724b2539e8a71182c15b4015",
+      "ray": "a5495e16381a391d-AMS"
+    },
+    {
+      "sample": 0,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:36:56.983Z",
+      "status": 200,
+      "ms": 215,
+      "passed": true,
+      "digest": "5c6791f71edaaae7d4946ad71e65b718f4d67557a38abcc2f122ebc937615a2b",
+      "ray": "a5495e17bcf6391d-AMS"
+    },
+    {
+      "sample": 0,
+      "probe": "live-advisory",
+      "at": "2026-11-03T06:36:57.502Z",
+      "status": 200,
+      "ms": 517,
+      "passed": true,
+      "digest": "b42fa163c778c85228487f51fb232e7dc2ae2f0013a01de57e5ff2d03b0df848",
+      "ray": "a5495e1918fe391d-AMS"
+    },
+    {
+      "sample": 1,
+      "probe": "health",
+      "at": "2026-11-03T06:37:26.381Z",
+      "status": 200,
+      "ms": 1041,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5495eced92ad592-AMS"
+    },
+    {
+      "sample": 1,
+      "probe": "configuration",
+      "at": "2026-11-03T06:37:26.600Z",
+      "status": 200,
+      "ms": 218,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5495ed0ec93d592-AMS"
+    },
+    {
+      "sample": 1,
+      "probe": "static-review",
+      "at": "2026-11-03T06:37:26.809Z",
+      "status": 200,
+      "ms": 207,
+      "passed": true,
+      "digest": "8cc77434485dd11c8c1b5475cb03af37908acdcd3907696092317f12c2c741bf",
+      "ray": "a5495ed23e77d592-AMS"
+    },
+    {
+      "sample": 1,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:37:27.064Z",
+      "status": 200,
+      "ms": 253,
+      "passed": true,
+      "digest": "588498c928977f28c2c12aeee56dd5f80c0cb6612fb7ff19052ef55ebb6d24b6",
+      "ray": "a5495ed398b2d592-AMS"
+    },
+    {
+      "sample": 2,
+      "probe": "health",
+      "at": "2026-11-03T06:37:56.703Z",
+      "status": 200,
+      "ms": 1363,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5495f8c5a29553a-AMS"
+    },
+    {
+      "sample": 2,
+      "probe": "configuration",
+      "at": "2026-11-03T06:37:56.904Z",
+      "status": 200,
+      "ms": 200,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5495f8e6818553a-AMS"
+    },
+    {
+      "sample": 2,
+      "probe": "static-review",
+      "at": "2026-11-03T06:37:57.120Z",
+      "status": 200,
+      "ms": 215,
+      "passed": true,
+      "digest": "69ce03e0537daf083dddebc308644a66c455d90feebfdfe460a3d664e72b1d76",
+      "ray": "a5495f8f9b67553a-AMS"
+    },
+    {
+      "sample": 2,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:37:57.321Z",
+      "status": 200,
+      "ms": 201,
+      "passed": true,
+      "digest": "988bea4fb967bf4ed5a782adb3de533e4f31de83a5e450d952b58478f9f0ba64",
+      "ray": "a5495f90ff47553a-AMS"
+    },
+    {
+      "sample": 3,
+      "probe": "health",
+      "at": "2026-11-03T06:38:26.355Z",
+      "status": 200,
+      "ms": 1016,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496045feea14bd-AMS"
+    },
+    {
+      "sample": 3,
+      "probe": "configuration",
+      "at": "2026-11-03T06:38:26.548Z",
+      "status": 200,
+      "ms": 191,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5496047ae8314bd-AMS"
+    },
+    {
+      "sample": 3,
+      "probe": "static-review",
+      "at": "2026-11-03T06:38:26.795Z",
+      "status": 200,
+      "ms": 244,
+      "passed": true,
+      "digest": "66373cd2afc30a1412d5f062beb758b906d17d934a766847b0028390660ad4c6",
+      "ray": "a5496048eb7214bd-AMS"
+    },
+    {
+      "sample": 3,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:38:27.028Z",
+      "status": 200,
+      "ms": 232,
+      "passed": true,
+      "digest": "6c3244dce83232b967bc72ef23bc72d24af6df78fe52c6822047c6ae88fde887",
+      "ray": "a549604a79ce14bd-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "health",
+      "at": "2026-11-03T06:38:56.261Z",
+      "status": 200,
+      "ms": 921,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a54961015d338ade-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "configuration",
+      "at": "2026-11-03T06:38:56.442Z",
+      "status": 200,
+      "ms": 180,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a54961029a988ade-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "static-review",
+      "at": "2026-11-03T06:38:56.630Z",
+      "status": 200,
+      "ms": 186,
+      "passed": true,
+      "digest": "0ef4cb89b9b9c95c08d863bb38563fed19c4bcdf853e6d66fb9d33949bd0c20f",
+      "ray": "a5496103bee38ade-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:38:56.824Z",
+      "status": 200,
+      "ms": 192,
+      "passed": true,
+      "digest": "ebed6e070604b8f844eba553f84bc9e83ecbfcb527f7b439491640c5945850ad",
+      "ray": "a5496104eb448ade-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "live-advisory",
+      "at": "2026-11-03T06:38:57.301Z",
+      "status": 200,
+      "ms": 476,
+      "passed": true,
+      "digest": "2dc8dd5aa278108981908fa9bbf2a4547224ed45daac0e17af4e88d861f25b8d",
+      "ray": "a54961061fbd8ade-AMS"
+    },
+    {
+      "sample": 5,
+      "probe": "health",
+      "at": "2026-11-03T06:39:26.304Z",
+      "status": 200,
+      "ms": 964,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a54961bd2cd0f5bf-AMS"
+    },
+    {
+      "sample": 5,
+      "probe": "configuration",
+      "at": "2026-11-03T06:39:26.509Z",
+      "status": 200,
+      "ms": 203,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a54961be6873f5bf-AMS"
+    },
+    {
+      "sample": 5,
+      "probe": "static-review",
+      "at": "2026-11-03T06:39:26.723Z",
+      "status": 200,
+      "ms": 212,
+      "passed": true,
+      "digest": "eeaf4617164ce8130cb32e3d215d624b46c82312b8bff30c2d7e516b601ae760",
+      "ray": "a54961bfac6bf5bf-AMS"
+    },
+    {
+      "sample": 5,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:39:26.937Z",
+      "status": 200,
+      "ms": 212,
+      "passed": true,
+      "digest": "42a55e8ffafeb2e7e9c1ebc9f9d0596f5827ea6e429a4c3e8eb12be9a260c504",
+      "ray": "a54961c11828f5bf-AMS"
+    },
+    {
+      "sample": 6,
+      "probe": "health",
+      "at": "2026-11-03T06:39:56.145Z",
+      "status": 200,
+      "ms": 805,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496277a9465d56-AMS"
+    },
+    {
+      "sample": 6,
+      "probe": "configuration",
+      "at": "2026-11-03T06:39:56.327Z",
+      "status": 200,
+      "ms": 180,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5496278cc7d5d56-AMS"
+    },
+    {
+      "sample": 6,
+      "probe": "static-review",
+      "at": "2026-11-03T06:39:56.513Z",
+      "status": 200,
+      "ms": 184,
+      "passed": true,
+      "digest": "7ca71b65e8bdf1eb4d0fe9f8c1274613692c999d16767ead522fedfd0b10e5d2",
+      "ray": "a5496279fff45d56-AMS"
+    },
+    {
+      "sample": 6,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:39:56.721Z",
+      "status": 200,
+      "ms": 206,
+      "passed": true,
+      "digest": "e4aee7f9f2379eb5fe15b70ec9dc1f97692fb9a94de576e433b50cb4b280a9fd",
+      "ray": "a549627b3bc25d56-AMS"
+    },
+    {
+      "sample": 7,
+      "probe": "health",
+      "at": "2026-11-03T06:40:26.825Z",
+      "status": 200,
+      "ms": 1485,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a54963377a9bf6ad-AMS"
+    },
+    {
+      "sample": 7,
+      "probe": "configuration",
+      "at": "2026-11-03T06:40:27.011Z",
+      "status": 200,
+      "ms": 185,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5496338adc9f6ad-AMS"
+    },
+    {
+      "sample": 7,
+      "probe": "static-review",
+      "at": "2026-11-03T06:40:27.171Z",
+      "status": 200,
+      "ms": 159,
+      "passed": true,
+      "digest": "647868f9d5240261b695a462b170acd1b85317fdf37b66e868b0e9781fbf6a2b",
+      "ray": "a5496339b905f6ad-AMS"
+    },
+    {
+      "sample": 7,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:40:27.352Z",
+      "status": 200,
+      "ms": 180,
+      "passed": true,
+      "digest": "9840ed511a70b7c2a6c403fc0ed7aa88f5a39e4998de3b0959eaa4467e0f6277",
+      "ray": "a549633abc73f6ad-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "health",
+      "at": "2026-11-03T06:40:56.379Z",
+      "status": 200,
+      "ms": 1038,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a54963efde7b34f3-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "configuration",
+      "at": "2026-11-03T06:40:56.649Z",
+      "status": 200,
+      "ms": 270,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a54963f15d4134f3-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "static-review",
+      "at": "2026-11-03T06:40:56.896Z",
+      "status": 200,
+      "ms": 245,
+      "passed": true,
+      "digest": "05d4b86879c1f46ad6157ac9734898070781c59bab12c8efdafe8dbca20431fe",
+      "ray": "a54963f32d9334f3-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:40:57.126Z",
+      "status": 200,
+      "ms": 229,
+      "passed": true,
+      "digest": "7f252eb812a5bb4d74f01ce917f0cd7e80ad8fd9c740235430db0fcc9696789c",
+      "ray": "a54963f47b2234f3-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "live-advisory",
+      "at": "2026-11-03T06:40:57.763Z",
+      "status": 200,
+      "ms": 636,
+      "passed": true,
+      "digest": "52b7015f52e0a93e89e128897829365c5e3c6f5cd3cbdca8405c9f9b28382f64",
+      "ray": "a54963f6094034f3-AMS"
+    },
+    {
+      "sample": 9,
+      "probe": "health",
+      "at": "2026-11-03T06:41:26.319Z",
+      "status": 200,
+      "ms": 979,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a54964ab288afc46-AMS"
+    },
+    {
+      "sample": 9,
+      "probe": "configuration",
+      "at": "2026-11-03T06:41:26.486Z",
+      "status": 200,
+      "ms": 166,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a54964ac6e07fc46-AMS"
+    },
+    {
+      "sample": 9,
+      "probe": "static-review",
+      "at": "2026-11-03T06:41:26.678Z",
+      "status": 200,
+      "ms": 189,
+      "passed": true,
+      "digest": "2941160b36d9eed33e92c2d1b0e82bbf27790fe40ec6dbc7d2bdf253c6004ba6",
+      "ray": "a54964ad7a5efc46-AMS"
+    },
+    {
+      "sample": 9,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:41:26.888Z",
+      "status": 200,
+      "ms": 208,
+      "passed": true,
+      "digest": "fab77f32c07a6b6159f5a925d4bec48554c7d9a67962b76c34873518da3b69a4",
+      "ray": "a54964aeb803fc46-AMS"
+    },
+    {
+      "sample": 10,
+      "probe": "health",
+      "at": "2026-11-03T06:41:56.585Z",
+      "status": 200,
+      "ms": 1246,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496566c90c66a9-AMS"
+    },
+    {
+      "sample": 10,
+      "probe": "configuration",
+      "at": "2026-11-03T06:41:56.834Z",
+      "status": 200,
+      "ms": 248,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5496569abb466a9-AMS"
+    },
+    {
+      "sample": 10,
+      "probe": "static-review",
+      "at": "2026-11-03T06:41:57.076Z",
+      "status": 200,
+      "ms": 241,
+      "passed": true,
+      "digest": "549d0051e64e6b021532434d74cd877865bd2741431be001e89c27570735f5a5",
+      "ray": "a549656b2d4b66a9-AMS"
+    },
+    {
+      "sample": 10,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:41:57.318Z",
+      "status": 200,
+      "ms": 240,
+      "passed": true,
+      "digest": "975a8af93f3c90bf18f66634a8e50abfeeebf44115466812a309a5dfdb342a95",
+      "ray": "a549656caeb766a9-AMS"
+    },
+    {
+      "sample": 11,
+      "probe": "health",
+      "at": "2026-11-03T06:42:26.458Z",
+      "status": 200,
+      "ms": 1119,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a54966231d4efeb5-AMS"
+    },
+    {
+      "sample": 11,
+      "probe": "configuration",
+      "at": "2026-11-03T06:42:26.692Z",
+      "status": 200,
+      "ms": 233,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a54966245a9cfeb5-AMS"
+    },
+    {
+      "sample": 11,
+      "probe": "static-review",
+      "at": "2026-11-03T06:42:26.875Z",
+      "status": 200,
+      "ms": 181,
+      "passed": true,
+      "digest": "025882c3ad6cb36a76ad135b0c1e756fc48b97928f3d87af8751962da2f1e667",
+      "ray": "a5496625d8f8feb5-AMS"
+    },
+    {
+      "sample": 11,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:42:27.072Z",
+      "status": 200,
+      "ms": 196,
+      "passed": true,
+      "digest": "056857530182a0891c1226cff3ff156334f9bdb01670c4dd75e174806afd77d2",
+      "ray": "a5496626fdabfeb5-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "health",
+      "at": "2026-11-03T06:42:56.415Z",
+      "status": 200,
+      "ms": 1074,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a54966dd798cf5e0-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "configuration",
+      "at": "2026-11-03T06:42:56.600Z",
+      "status": 200,
+      "ms": 184,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a54966df8e53f5e0-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "static-review",
+      "at": "2026-11-03T06:42:56.806Z",
+      "status": 200,
+      "ms": 205,
+      "passed": true,
+      "digest": "4ceb97f7d7d4fe67a51f1418a9cf7c59d9e8e2cf5f43a43b4e60534cf36c4c3f",
+      "ray": "a54966e0b90cf5e0-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:42:57.009Z",
+      "status": 200,
+      "ms": 201,
+      "passed": true,
+      "digest": "7564012b9bea90374e5a759a932e51002895f59f6eb81e68394b64702b477244",
+      "ray": "a54966e20bf8f5e0-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "live-advisory",
+      "at": "2026-11-03T06:42:57.505Z",
+      "status": 200,
+      "ms": 495,
+      "passed": true,
+      "digest": "efb5ff30e256e95c7e82516ab4c1413b7e1f86e5c60a566c9fa65f3ad607e545",
+      "ray": "a54966e34ebdf5e0-AMS"
+    },
+    {
+      "sample": 13,
+      "probe": "health",
+      "at": "2026-11-03T06:43:26.314Z",
+      "status": 200,
+      "ms": 973,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496798ee20b89a-AMS"
+    },
+    {
+      "sample": 13,
+      "probe": "configuration",
+      "at": "2026-11-03T06:43:26.506Z",
+      "status": 200,
+      "ms": 191,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a549679a6fdfb89a-AMS"
+    },
+    {
+      "sample": 13,
+      "probe": "static-review",
+      "at": "2026-11-03T06:43:26.736Z",
+      "status": 200,
+      "ms": 227,
+      "passed": true,
+      "digest": "ee367035500c72c4e40e722b351855c31ace899323dc2a2b54cb383b135cec39",
+      "ray": "a549679ba937b89a-AMS"
+    },
+    {
+      "sample": 13,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:43:26.914Z",
+      "status": 200,
+      "ms": 177,
+      "passed": true,
+      "digest": "c3c8de350f7e418bf690b9f743226a80043d060d77b0fd54c28a2b5ad9ba5c5b",
+      "ray": "a549679d0abcb89a-AMS"
+    },
+    {
+      "sample": 14,
+      "probe": "health",
+      "at": "2026-11-03T06:43:56.309Z",
+      "status": 200,
+      "ms": 968,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496854b9601307-AMS"
+    },
+    {
+      "sample": 14,
+      "probe": "configuration",
+      "at": "2026-11-03T06:43:56.558Z",
+      "status": 200,
+      "ms": 246,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a549685638411307-AMS"
+    },
+    {
+      "sample": 14,
+      "probe": "static-review",
+      "at": "2026-11-03T06:43:56.747Z",
+      "status": 200,
+      "ms": 188,
+      "passed": true,
+      "digest": "5765d72b2984abfbd5fcc5ec8ce125fa9323645a65fe47cdbb435f5861fb8b3e",
+      "ray": "a54968576d561307-AMS"
+    },
+    {
+      "sample": 14,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:43:56.942Z",
+      "status": 200,
+      "ms": 194,
+      "passed": true,
+      "digest": "40761dd3d791b97975405cb58f514121e67deb78bed6d6cd405209fef9935022",
+      "ray": "a54968589a4f1307-AMS"
+    },
+    {
+      "sample": 15,
+      "probe": "health",
+      "at": "2026-11-03T06:44:26.264Z",
+      "status": 200,
+      "ms": 925,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a549690ff92ffffa-AMS"
+    },
+    {
+      "sample": 15,
+      "probe": "configuration",
+      "at": "2026-11-03T06:44:26.448Z",
+      "status": 200,
+      "ms": 182,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a54969111e98fffa-AMS"
+    },
+    {
+      "sample": 15,
+      "probe": "static-review",
+      "at": "2026-11-03T06:44:26.625Z",
+      "status": 200,
+      "ms": 176,
+      "passed": true,
+      "digest": "9fa057fec186e6287d059a8440e224c3e0f0058f7244e0953feeb5103b35d690",
+      "ray": "a54969124bd9fffa-AMS"
+    },
+    {
+      "sample": 15,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:44:26.806Z",
+      "status": 200,
+      "ms": 179,
+      "passed": true,
+      "digest": "553208f728b1087e96fe9d133fa405d4779090ba732b460b261aefb05fee06cc",
+      "ray": "a549691368c0fffa-AMS"
+    },
+    {
+      "sample": 16,
+      "probe": "health",
+      "at": "2026-11-03T06:44:56.327Z",
+      "status": 200,
+      "ms": 987,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a54969cbab422162-AMS"
+    },
+    {
+      "sample": 16,
+      "probe": "configuration",
+      "at": "2026-11-03T06:44:56.498Z",
+      "status": 200,
+      "ms": 170,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a54969cd09392162-AMS"
+    },
+    {
+      "sample": 16,
+      "probe": "static-review",
+      "at": "2026-11-03T06:44:56.703Z",
+      "status": 200,
+      "ms": 204,
+      "passed": true,
+      "digest": "416e6b2adc966e8da65cda72f7d43e584126b91950115d53f6bdc2e6f059efad",
+      "ray": "a54969ce0d9d2162-AMS"
+    },
+    {
+      "sample": 16,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:44:56.895Z",
+      "status": 200,
+      "ms": 191,
+      "passed": true,
+      "digest": "caf6eda9464abae4900347e3cdfeb8ec367a15643ea42179f943c21f049e9a16",
+      "ray": "a54969cf5be62162-AMS"
+    },
+    {
+      "sample": 16,
+      "probe": "live-advisory",
+      "at": "2026-11-03T06:44:57.534Z",
+      "status": 200,
+      "ms": 638,
+      "passed": true,
+      "digest": "db1a848cbdb8221171dfeeb50ab0015b79bd8152e1633312fad6f556595d7280",
+      "ray": "a54969d0a9e42162-AMS"
+    },
+    {
+      "sample": 17,
+      "probe": "health",
+      "at": "2026-11-03T06:45:26.357Z",
+      "status": 200,
+      "ms": 1017,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496a872f47b121-AMS"
+    },
+    {
+      "sample": 17,
+      "probe": "configuration",
+      "at": "2026-11-03T06:45:26.574Z",
+      "status": 200,
+      "ms": 214,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5496a88ada0b121-AMS"
+    },
+    {
+      "sample": 17,
+      "probe": "static-review",
+      "at": "2026-11-03T06:45:26.808Z",
+      "status": 200,
+      "ms": 232,
+      "passed": true,
+      "digest": "d08b1148d54beb66f1119119517c776a36e90cccaf01cd7b81940f45cb267a8d",
+      "ray": "a5496a8a0ad3b121-AMS"
+    },
+    {
+      "sample": 17,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:45:27.040Z",
+      "status": 200,
+      "ms": 231,
+      "passed": true,
+      "digest": "d2be7e0108fbe9317ea2d92a4bc9f5a9b86c357226f3af703cfb0038888113de",
+      "ray": "a5496a8b78ccb121-AMS"
+    },
+    {
+      "sample": 18,
+      "probe": "health",
+      "at": "2026-11-03T06:45:56.725Z",
+      "status": 200,
+      "ms": 1384,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496b44dd236723-AMS"
+    },
+    {
+      "sample": 18,
+      "probe": "configuration",
+      "at": "2026-11-03T06:45:56.930Z",
+      "status": 200,
+      "ms": 203,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5496b467f886723-AMS"
+    },
+    {
+      "sample": 18,
+      "probe": "static-review",
+      "at": "2026-11-03T06:45:57.135Z",
+      "status": 200,
+      "ms": 203,
+      "passed": true,
+      "digest": "429e59e9c0c333236674564aa7ece1292fc6f8b23450d05b331462c2e7183e63",
+      "ray": "a5496b47d9d16723-AMS"
+    },
+    {
+      "sample": 18,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:45:57.367Z",
+      "status": 200,
+      "ms": 231,
+      "passed": true,
+      "digest": "3d664bc98a9ddd479a6278b68ced50f22ac35118bae3fff4f5172f63955d27b3",
+      "ray": "a5496b492bad6723-AMS"
+    },
+    {
+      "sample": 19,
+      "probe": "health",
+      "at": "2026-11-03T06:46:26.297Z",
+      "status": 200,
+      "ms": 956,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496bfdff00cf10-AMS"
+    },
+    {
+      "sample": 19,
+      "probe": "configuration",
+      "at": "2026-11-03T06:46:26.580Z",
+      "status": 200,
+      "ms": 283,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5496bffffabcf10-AMS"
+    },
+    {
+      "sample": 19,
+      "probe": "static-review",
+      "at": "2026-11-03T06:46:26.817Z",
+      "status": 200,
+      "ms": 236,
+      "passed": true,
+      "digest": "fa38383e67e93e128bd29961727cf25952149b8c0cd70f6d37a949334101fb02",
+      "ray": "a5496c014dd4cf10-AMS"
+    },
+    {
+      "sample": 19,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:46:27.167Z",
+      "status": 200,
+      "ms": 348,
+      "passed": true,
+      "digest": "1621fbc4513434d5f902e657c10af6a79309432a241330bf2b55d1578c9301d0",
+      "ray": "a5496c038fa9cf10-AMS"
+    },
+    {
+      "sample": 20,
+      "probe": "health",
+      "at": "2026-11-03T06:47:01.917Z",
+      "status": 200,
+      "ms": 6576,
+      "passed": true,
+      "digest": "458ec9ddae680eb31e5feca2a7c572d45f615088e5dbc54be6934125bd59295b",
+      "ray": "a5496cdc9a8528af-AMS"
+    },
+    {
+      "sample": 20,
+      "probe": "configuration",
+      "at": "2026-11-03T06:47:02.135Z",
+      "status": 200,
+      "ms": 217,
+      "passed": true,
+      "digest": "8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+      "ray": "a5496cddebd428af-AMS"
+    },
+    {
+      "sample": 20,
+      "probe": "static-review",
+      "at": "2026-11-03T06:47:02.379Z",
+      "status": 200,
+      "ms": 243,
+      "passed": true,
+      "digest": "17ec21f24eb8348e902077ed580ecf694c2615328f2c1faecc2b0a54ea2c320b",
+      "ray": "a5496cdf6d7a28af-AMS"
+    },
+    {
+      "sample": 20,
+      "probe": "workflow-review",
+      "at": "2026-11-03T06:47:02.599Z",
+      "status": 200,
+      "ms": 219,
+      "passed": true,
+      "digest": "ab844d18758861108458c757d41608ddc387477eb8f6b2d2a46f98b866b2ff2c",
+      "ray": "a5496ce0df2e28af-AMS"
+    },
+    {
+      "sample": 20,
+      "probe": "live-advisory",
+      "at": "2026-11-03T06:47:03.245Z",
+      "status": 200,
+      "ms": 645,
+      "passed": true,
+      "digest": "4a03d544932bb358da5e54e93c5a05a48f8c678cf0114bf33f655454034a0d1a",
+      "ray": "a5496ce248d328af-AMS"
+    }
+  ],
+  "summary": {
+    "health": {
+      "observations": 21,
+      "passed": 21,
+      "latency_ms": {
+        "samples": 21,
+        "p50": 1016,
+        "p95": 1485,
+        "max": 6576
+      }
+    },
+    "configuration": {
+      "observations": 21,
+      "passed": 21,
+      "latency_ms": {
+        "samples": 21,
+        "p50": 200,
+        "p95": 270,
+        "max": 283
+      }
+    },
+    "static-review": {
+      "observations": 21,
+      "passed": 21,
+      "latency_ms": {
+        "samples": 21,
+        "p50": 207,
+        "p95": 244,
+        "max": 245
+      }
+    },
+    "workflow-review": {
+      "observations": 21,
+      "passed": 21,
+      "latency_ms": {
+        "samples": 21,
+        "p50": 208,
+        "p95": 253,
+        "max": 348
+      }
+    },
+    "live-advisory": {
+      "observations": 6,
+      "passed": 6,
+      "latency_ms": {
+        "samples": 6,
+        "p50": 517,
+        "p95": 645,
+        "max": 645
+      }
+    }
+  },
+  "limitations": [
+    "Single client and short observation window; not a production uptime SLO or independent adoption.",
+    "Results include client network connectivity and opt-in DNS workaround; never hide failed probes with retries.",
+    "Direct Worker checks do not purchase through Telegraph or establish ranked routing.",
+    "Health is liveness only; static review and live advisory review are measured separately."
+  ]
+}

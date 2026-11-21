@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-11-20T23:28:41.201Z",
+  "local_date": "2026-11-21",
+  "source": "https://anjoman.ai/docs/protocol/addresses-and-params",
+  "diamond": "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
+  "chain_id": 11155111,
+  "registration_id": 4938,
+  "routing_id": 905227,
+  "node_activation": "active",
+  "onchain_raw_registration_contains_expected_owner_yaml_hash_url_and_intent": true,
+  "hosted_yaml_matches_node_commitment": true,
+  "bond_token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+  "machina_token": "0x0000000000000000000000000000000000000000",
+  "miner_bond_params": [
+    "1000000",
+    "100000",
+    "70000",
+    "9",
+    "172800"
+  ],
+  "node_and_chain_agreement_guard_verified": true,
+  "latest_observed_score": {
+    "epoch": 27,
+    "rank": 13,
+    "score": 0,
+    "meaning": "Node catalogue observation only; no root cause or independent quality claim."
+  },
+  "exact_sepolia_payment_available": false,
+  "escrow_client_implemented": false,
+  "legacy_registration_writes_enabled": false,
+  "transactions_submitted": false,
+  "engineering_checks": {
+    "tests": 92,
+    "passed": 92,
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "evidence": [
+    "docs/evidence/migration-node-audit-2026-11-21.json",
+    "docs/evidence/migration-chain-audit-2026-11-21.json",
+    "docs/evidence/migration-unpaid-quote-2026-11-21.json",
+    "docs/evidence/migration-network-policy-2026-11-21.json"
+  ],
+  "changed_code_sha256": {
+    "src/telegraph/testnet.ts": "f7077dbd2c0579965344aa8c1fb6194e91a5af1264047affc709986717ffa30a",
+    "src/telegraph/challenge.ts": "4d7faab14c0fac54bf485fa00967775ecf1fc7f632e6e4c39f67f4df6aa98193",
+    "scripts/test-wallet.ts": "4e128c7a0531eaba1cb7ac874d5a1f24a536ec21e4aa1c744d049ebeb2557f26",
+    "scripts/miner-registration.ts": "4764a034b4cdc339cff0c2beb31b4ab8b41596a8003706cbba8b35f0bb973b4f",
+    "test/registration.test.ts": "e7ec31d9c63a3ad84b029c9bbaa7c4dc3b36d2d1f49e98d37ad114656ffae5c7",
+    "test/telegraph.test.ts": "62552d98cf07e57433420ad6cb12d854629e4f532c2ef4c8423381756e457a9b"
+  },
+  "limitations": [
+    "getMiner was inspected as raw ABI bytes against exact known identity/commitment strings; no undocumented tuple schema was assumed.",
+    "The wallet yamls endpoint returned count 0 despite the direct registration and catalogue showing active; do not use that endpoint alone to infer absence.",
+    "No new paid end-to-end test or transaction was performed. November 3 settlement evidence and source archives are historical snapshots.",
+    "Current Miner quality needs investigation: latest node score is zero; active status is not proof of competitive quality."
+  ]
+}

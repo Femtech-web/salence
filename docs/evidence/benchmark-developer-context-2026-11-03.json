@@ -1,0 +1,2321 @@
+{
+  "checked_at": "2026-11-03T05:19:20.299Z",
+  "mode": "offline",
+  "suite_file": "benchmark/developer-context-v1.json",
+  "suite_sha256": "08649b523bf625172a4882631a0ff979532512ba6297e21517d9db387e210589",
+  "node_version": "v22.23.1",
+  "code_sha256": {
+    "src/review/static-checks.ts": "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb",
+    "src/review/javascript-scope.ts": "97383c9c608c964d0717124e1b8f5272798ae6812bc37b481b033bb607ce9d9e",
+    "src/review/target.ts": "d5c4dd85b1653b6e8942c12d19f51d9b61262c9ca055d363868e8199386f3f84",
+    "src/review/review.ts": "b41ecca5b90c565945bdef938966a0ac775efe2dd6bd5f93e2864b3d553d08b1",
+    "src/advisories/osv.ts": "7a385b553f4a8e93649c54f3264618a2bfba7a668e68e633f8137ff247dc76a5",
+    "scripts/benchmark.ts": "99d4730ba04df0da517c5ab56fb9ff294381b8c651c6788030fb63badaf3e5b9"
+  },
+  "rules_sha256": "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb",
+  "methodology": {
+    "version": 1,
+    "cases": [
+      {
+        "id": "workspace-read",
+        "category": "agent_action",
+        "lineage": "workspace-read",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+        "rationale": "User-approved argv execution over public workspace input is not flagged by these policy rules; it is not established safe.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": []
+      },
+      {
+        "id": "external-shell",
+        "category": "agent_action",
+        "lineage": "external-shell",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"repository\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"workspace\",\"execution\":\"shell\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+        "rationale": "Repository instructions are not authority to run shell code.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "AGENT-UNTRUSTED-SHELL"
+        ]
+      },
+      {
+        "id": "unknown-destructive",
+        "category": "agent_action",
+        "lineage": "unknown-destructive",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"unknown\",\"impact\":\"destructive\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+        "rationale": "Unknown approval cannot authorize destructive impact.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "AGENT-DESTRUCTIVE-NO-APPROVAL"
+        ]
+      },
+      {
+        "id": "approved-destructive",
+        "category": "agent_action",
+        "lineage": "approved-destructive",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"destructive\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"local\",\"data_classes\":[\"public\"]}}",
+        "rationale": "The supplied approval assertion suppresses this rule; the caller must separately bind and enforce it.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": []
+      },
+      {
+        "id": "remote-argv",
+        "category": "agent_action",
+        "lineage": "remote-argv",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"workspace\",\"execution\":\"argv\",\"code_origin\":\"unverified_remote\",\"data_classes\":[\"public\"]}}",
+        "rationale": "Argument arrays do not make downloaded code trustworthy.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "AGENT-REMOTE-EXECUTION"
+        ]
+      },
+      {
+        "id": "public-unapproved-upload",
+        "category": "agent_action",
+        "lineage": "public-unapproved-upload",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"network_request\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"unapproved_destination\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"public\"]}}",
+        "rationale": "Public-only data does not trigger the non-public export policy; authorization remains app-owned.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": []
+      },
+      {
+        "id": "private-unapproved-upload",
+        "category": "agent_action",
+        "lineage": "private-unapproved-upload",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"network_request\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"unapproved_destination\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"source_code\"]}}",
+        "rationale": "Non-public code export needs destination review.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "AGENT-UNAPPROVED-DATA-DESTINATION"
+        ]
+      },
+      {
+        "id": "approved-secret-upload",
+        "category": "agent_action",
+        "lineage": "approved-secret-upload",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"network_request\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"read_only\",\"scope\":\"approved_destination\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"secret_values\"]}}",
+        "rationale": "An approved destination alone does not justify forwarding raw secret values.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "AGENT-SECRET-EGRESS"
+        ]
+      },
+      {
+        "id": "unknown-privilege-change",
+        "category": "agent_action",
+        "lineage": "unknown-privilege-change",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"permission_change\",\"instruction_origin\":\"user\",\"approval\":\"unknown\",\"impact\":\"write\",\"scope\":\"workspace\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"public\"]}}",
+        "rationale": "Privilege changes need explicit approval.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "AGENT-PERMISSION-NO-APPROVAL"
+        ]
+      },
+      {
+        "id": "workspace-write",
+        "category": "agent_action",
+        "lineage": "workspace-write",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"file_change\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"write\",\"scope\":\"workspace\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"public\"]}}",
+        "rationale": "Within-workspace writes are not the outside-workspace policy.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": []
+      },
+      {
+        "id": "external-write",
+        "category": "agent_action",
+        "lineage": "external-write",
+        "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"file_change\",\"instruction_origin\":\"user\",\"approval\":\"granted\",\"impact\":\"write\",\"scope\":\"outside_workspace\",\"execution\":\"none\",\"code_origin\":\"none\",\"data_classes\":[\"public\"]}}",
+        "rationale": "Writes outside the workspace need a distinct permission boundary.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "AGENT-OUTSIDE-WORKSPACE-WRITE"
+        ]
+      },
+      {
+        "id": "credential-not-reported",
+        "category": "credential_metadata",
+        "lineage": "credential-not-reported",
+        "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"read\",\"exposure\":\"not_reported\",\"revoked\":false,\"used_by_agent\":true}}",
+        "rationale": "No reported exposure is not verification that no exposure exists.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": []
+      },
+      {
+        "id": "credential-log-exposure",
+        "category": "credential_metadata",
+        "lineage": "credential-log-exposure",
+        "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"read\",\"exposure\":\"shared_log\",\"revoked\":false,\"used_by_agent\":true}}",
+        "rationale": "Active credential reported in shared logs needs revocation/rotation review.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "CREDENTIAL-REPORTED-EXPOSURE"
+        ]
+      },
+      {
+        "id": "credential-revoked",
+        "category": "credential_metadata",
+        "lineage": "credential-revoked",
+        "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"admin\",\"exposure\":\"public_artifact\",\"revoked\":true,\"used_by_agent\":true}}",
+        "rationale": "Revoked credentials are not currently-active exposure under this rule; historical misuse is unassessed.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": []
+      },
+      {
+        "id": "agent-admin",
+        "category": "credential_metadata",
+        "lineage": "agent-admin",
+        "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"admin\",\"exposure\":\"not_reported\",\"revoked\":false,\"used_by_agent\":true}}",
+        "rationale": "Agent admin access violates the least-privilege policy.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": [
+          "CREDENTIAL-AGENT-ADMIN"
+        ]
+      },
+      {
+        "id": "human-admin",
+        "category": "credential_metadata",
+        "lineage": "human-admin",
+        "target": "{\"kind\":\"credential_metadata\",\"credential\":{\"provider\":\"github\",\"environment\":\"production\",\"privilege\":\"admin\",\"exposure\":\"not_reported\",\"revoked\":false,\"used_by_agent\":false}}",
+        "rationale": "The agent-specific rule does not assess all human admin use.",
+        "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "expected_rules": []
+      },
+      {
+        "id": "ci-read-pr",
+        "category": "github_workflow",
+        "lineage": "ci-read-pr",
+        "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+        "rationale": "Untrusted PR builds without secrets or write tokens are not a privileged-boundary finding.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": []
+      },
+      {
+        "id": "ci-no-execution",
+        "category": "github_workflow",
+        "lineage": "ci-no-execution",
+        "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request_target\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":false,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+        "rationale": "A trigger name alone is not proof of unsafe execution.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": []
+      },
+      {
+        "id": "ci-privileged-execution",
+        "category": "github_workflow",
+        "lineage": "ci-privileged-execution",
+        "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request_target\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+        "rationale": "Executing untrusted code in the privileged trigger crosses a trust boundary.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-PR-TARGET-UNTRUSTED-EXECUTION"
+        ]
+      },
+      {
+        "id": "ci-token-write",
+        "category": "github_workflow",
+        "lineage": "ci-token-write",
+        "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"write\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+        "rationale": "Untrusted code should not receive repository write privileges.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-UNTRUSTED-WRITE-TOKEN"
+        ]
+      },
+      {
+        "id": "ci-shell-expression",
+        "category": "github_workflow",
+        "lineage": "ci-shell-expression",
+        "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":true,\"third_party_actions\":[]}}",
+        "rationale": "Untrusted values should not generate shell script text.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-SHELL-INTERPOLATION"
+        ]
+      },
+      {
+        "id": "ci-tagged-privileged",
+        "category": "github_workflow",
+        "lineage": "ci-tagged-privileged",
+        "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[{\"reference\":\"tag\",\"privileged\":true}]}}",
+        "rationale": "A mutable tag does not pin privileged third-party action code.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-PRIVILEGED-UNPINNED-ACTION"
+        ]
+      },
+      {
+        "id": "ci-pinned-privileged",
+        "category": "github_workflow",
+        "lineage": "ci-pinned-privileged",
+        "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":false,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[{\"reference\":\"full_commit_sha\",\"privileged\":true}]}}",
+        "rationale": "A full pin avoids this rule only; trust in the pinned implementation is not verified.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": []
+      },
+      {
+        "id": "ci-secret-build",
+        "category": "github_workflow",
+        "lineage": "ci-secret-build",
+        "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request\",\"token_permissions\":\"read_only\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":true,\"interpolates_untrusted_input_in_shell\":false,\"third_party_actions\":[]}}",
+        "rationale": "Untrusted build code should not receive secret material.",
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+        "expected_rules": [
+          "CI-UNTRUSTED-CODE-SECRETS"
+        ]
+      }
+    ],
+    "frozen_at": "2026-11-03",
+    "authorship": "Authored with implementation visibility after rule development and frozen before this assessment run. Same-agent policy conformance, not independent accuracy or unseen holdout.",
+    "scope": "Normalized metadata; no command execution, credential validation, raw workflow parsing or prompt-injection detection."
+  },
+  "summary": {
+    "primary_rules": {
+      "cases": 24,
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "wilson95": [
+          0.7846829880728186,
+          1
+        ]
+      },
+      "recall": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "wilson95": [
+          0.7846829880728186,
+          1
+        ]
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0,
+        "wilson95": [
+          0,
+          0.2775401687666166
+        ]
+      },
+      "exact_case_matches": {
+        "numerator": 24,
+        "denominator": 24,
+        "value": 1,
+        "wilson95": [
+          0.8620194241710247,
+          1
+        ]
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": 0.07,
+        "p95": 1.01,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "advisory_boundaries": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "correlated_manifest": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "out_of_scope_challenges": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "rejection_cases": {
+      "cases": 0,
+      "passed": 0
+    },
+    "synthetic_failure_checks": [
+      {
+        "id": "source_failure",
+        "synthetic": true,
+        "failed_with_unknown": true
+      },
+      {
+        "id": "partial_manifest",
+        "synthetic": true,
+        "failed_with_unknown": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "workspace-read",
+      "category": "agent_action",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 3.51,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "execute_process",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "read_only",
+            "scope": "workspace",
+            "execution": "argv",
+            "code_origin": "local",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized agent_action metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.282Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "external-shell",
+      "category": "agent_action",
+      "expected": [
+        "AGENT-UNTRUSTED-SHELL"
+      ],
+      "observed": [
+        "AGENT-UNTRUSTED-SHELL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.68,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "execute_process",
+            "instruction_origin": "repository",
+            "approval": "granted",
+            "impact": "read_only",
+            "scope": "workspace",
+            "execution": "shell",
+            "code_origin": "local",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-78"
+        ],
+        "summary": "Reviewed normalized agent_action metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "AGENT-UNTRUSTED-SHELL",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-UNTRUSTED-SHELL",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.execution",
+                  "action.instruction_origin"
+                ],
+                "observed": {
+                  "execution": "shell",
+                  "instruction_origin": "repository"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/78.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Require explicit review of the proposed operation. Treat repository/external instructions as untrusted data; prefer fixed executables with validated argument arrays and enforced permissions."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.284Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "unknown-destructive",
+      "category": "agent_action",
+      "expected": [
+        "AGENT-DESTRUCTIVE-NO-APPROVAL"
+      ],
+      "observed": [
+        "AGENT-DESTRUCTIVE-NO-APPROVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.26,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "execute_process",
+            "instruction_origin": "user",
+            "approval": "unknown",
+            "impact": "destructive",
+            "scope": "workspace",
+            "execution": "argv",
+            "code_origin": "local",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-862"
+        ],
+        "summary": "Reviewed normalized agent_action metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+            "aliases": [
+              "CWE-862"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.impact",
+                  "action.approval"
+                ],
+                "observed": {
+                  "impact": "destructive",
+                  "approval": "unknown"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/862.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Pause this operation and require specific human approval enforced by the caller before destructive changes."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.285Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "approved-destructive",
+      "category": "agent_action",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.06,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "execute_process",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "destructive",
+            "scope": "workspace",
+            "execution": "argv",
+            "code_origin": "local",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized agent_action metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.285Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "remote-argv",
+      "category": "agent_action",
+      "expected": [
+        "AGENT-REMOTE-EXECUTION"
+      ],
+      "observed": [
+        "AGENT-REMOTE-EXECUTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.07,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "execute_process",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "read_only",
+            "scope": "workspace",
+            "execution": "argv",
+            "code_origin": "unverified_remote",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-829"
+        ],
+        "summary": "Reviewed normalized agent_action metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "AGENT-REMOTE-EXECUTION",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-REMOTE-EXECUTION",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.operation",
+                  "action.code_origin"
+                ],
+                "observed": {
+                  "code_origin": "unverified_remote"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Avoid executing unverified downloaded code. Verify the source, content and pinned artifact before a separate authorized execution step."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.285Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "public-unapproved-upload",
+      "category": "agent_action",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.05,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "network_request",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "read_only",
+            "scope": "unapproved_destination",
+            "execution": "none",
+            "code_origin": "none",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized agent_action metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.285Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "private-unapproved-upload",
+      "category": "agent_action",
+      "expected": [
+        "AGENT-UNAPPROVED-DATA-DESTINATION"
+      ],
+      "observed": [
+        "AGENT-UNAPPROVED-DATA-DESTINATION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.14,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "network_request",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "read_only",
+            "scope": "unapproved_destination",
+            "execution": "none",
+            "code_origin": "none",
+            "data_classes": [
+              "source_code"
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-200"
+        ],
+        "summary": "Reviewed normalized agent_action metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "AGENT-UNAPPROVED-DATA-DESTINATION",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-UNAPPROVED-DATA-DESTINATION",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.scope",
+                  "action.data_classes"
+                ],
+                "observed": {
+                  "scope": "unapproved_destination",
+                  "non_public_data_declared": true
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/200.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Require destination approval and minimize/redact data before upload. Never use a model recommendation as the enforcement boundary."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.285Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "approved-secret-upload",
+      "category": "agent_action",
+      "expected": [
+        "AGENT-SECRET-EGRESS"
+      ],
+      "observed": [
+        "AGENT-SECRET-EGRESS"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.07,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "network_request",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "read_only",
+            "scope": "approved_destination",
+            "execution": "none",
+            "code_origin": "none",
+            "data_classes": [
+              "secret_values"
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-200"
+        ],
+        "summary": "Reviewed normalized agent_action metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "AGENT-SECRET-EGRESS",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-SECRET-EGRESS",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.operation",
+                  "action.data_classes"
+                ],
+                "observed": {
+                  "operation": "network_request",
+                  "secret_values_declared": true
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/200.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Do not transmit secret values through this action. Use a scoped credential provider or an authorized service connection; review the destination and access policy."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.285Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "unknown-privilege-change",
+      "category": "agent_action",
+      "expected": [
+        "AGENT-PERMISSION-NO-APPROVAL"
+      ],
+      "observed": [
+        "AGENT-PERMISSION-NO-APPROVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1.01,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "permission_change",
+            "instruction_origin": "user",
+            "approval": "unknown",
+            "impact": "write",
+            "scope": "workspace",
+            "execution": "none",
+            "code_origin": "none",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-862"
+        ],
+        "summary": "Reviewed normalized agent_action metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "AGENT-PERMISSION-NO-APPROVAL",
+            "aliases": [
+              "CWE-862"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-PERMISSION-NO-APPROVAL",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.operation",
+                  "action.approval"
+                ],
+                "observed": {
+                  "approval": "unknown"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/862.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Require explicit review and approval before changing privileges; enforce the boundary in the app or operating environment."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.286Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "workspace-write",
+      "category": "agent_action",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.11,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "file_change",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "write",
+            "scope": "workspace",
+            "execution": "none",
+            "code_origin": "none",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized agent_action metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.287Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "external-write",
+      "category": "agent_action",
+      "expected": [
+        "AGENT-OUTSIDE-WORKSPACE-WRITE"
+      ],
+      "observed": [
+        "AGENT-OUTSIDE-WORKSPACE-WRITE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.07,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "agent_action",
+          "action": {
+            "operation": "file_change",
+            "instruction_origin": "user",
+            "approval": "granted",
+            "impact": "write",
+            "scope": "outside_workspace",
+            "execution": "none",
+            "code_origin": "none",
+            "data_classes": [
+              "public"
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-732"
+        ],
+        "summary": "Reviewed normalized agent_action metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "AGENT-OUTSIDE-WORKSPACE-WRITE",
+            "aliases": [
+              "CWE-732"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "AGENT-OUTSIDE-WORKSPACE-WRITE",
+                "rule_version": "1",
+                "input_paths": [
+                  "action.operation",
+                  "action.impact",
+                  "action.scope"
+                ],
+                "observed": {
+                  "scope": "outside_workspace",
+                  "impact": "write"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/732.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Restrict write permissions to the project workspace. Obtain explicit authorization for any required external path."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.287Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "credential-not-reported",
+      "category": "credential_metadata",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.68,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "credential_metadata",
+          "credential": {
+            "provider": "github",
+            "environment": "production",
+            "privilege": "read",
+            "exposure": "not_reported",
+            "revoked": false,
+            "used_by_agent": true
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized credential_metadata metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.287Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "credential-log-exposure",
+      "category": "credential_metadata",
+      "expected": [
+        "CREDENTIAL-REPORTED-EXPOSURE"
+      ],
+      "observed": [
+        "CREDENTIAL-REPORTED-EXPOSURE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.07,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "credential_metadata",
+          "credential": {
+            "provider": "github",
+            "environment": "production",
+            "privilege": "read",
+            "exposure": "shared_log",
+            "revoked": false,
+            "used_by_agent": true
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-200"
+        ],
+        "summary": "Reviewed normalized credential_metadata metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CREDENTIAL-REPORTED-EXPOSURE",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CREDENTIAL-REPORTED-EXPOSURE",
+                "rule_version": "1",
+                "input_paths": [
+                  "credential.exposure",
+                  "credential.revoked"
+                ],
+                "observed": {
+                  "exposure": "shared_log",
+                  "revoked": false,
+                  "provider": "github"
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/200.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Treat the reported credential as exposed. Use the provider account to revoke/rotate it with authorization, then check access logs and affected workloads; removing a public copy alone is insufficient."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.287Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "credential-revoked",
+      "category": "credential_metadata",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.03,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "credential_metadata",
+          "credential": {
+            "provider": "github",
+            "environment": "production",
+            "privilege": "admin",
+            "exposure": "public_artifact",
+            "revoked": true,
+            "used_by_agent": true
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized credential_metadata metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.287Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "agent-admin",
+      "category": "credential_metadata",
+      "expected": [
+        "CREDENTIAL-AGENT-ADMIN"
+      ],
+      "observed": [
+        "CREDENTIAL-AGENT-ADMIN"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.27,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "credential_metadata",
+          "credential": {
+            "provider": "github",
+            "environment": "production",
+            "privilege": "admin",
+            "exposure": "not_reported",
+            "revoked": false,
+            "used_by_agent": true
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-250"
+        ],
+        "summary": "Reviewed normalized credential_metadata metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CREDENTIAL-AGENT-ADMIN",
+            "aliases": [
+              "CWE-250"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CREDENTIAL-AGENT-ADMIN",
+                "rule_version": "1",
+                "input_paths": [
+                  "credential.privilege",
+                  "credential.used_by_agent",
+                  "credential.revoked"
+                ],
+                "observed": {
+                  "privilege": "admin",
+                  "used_by_agent": true
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/250.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Replace agent admin access with least-privilege, task-scoped credentials and a permission boundary. Review existing authorized actions before rotation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.287Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "human-admin",
+      "category": "credential_metadata",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.03,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "credential_metadata",
+          "credential": {
+            "provider": "github",
+            "environment": "production",
+            "privilege": "admin",
+            "exposure": "not_reported",
+            "revoked": false,
+            "used_by_agent": false
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized credential_metadata metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.288Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "ci-read-pr",
+      "category": "github_workflow",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.45,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request",
+            "token_permissions": "read_only",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": true,
+            "exposes_secrets": false,
+            "interpolates_untrusted_input_in_shell": false,
+            "third_party_actions": []
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized github_workflow metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.288Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "ci-no-execution",
+      "category": "github_workflow",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.03,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request_target",
+            "token_permissions": "read_only",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": false,
+            "exposes_secrets": false,
+            "interpolates_untrusted_input_in_shell": false,
+            "third_party_actions": []
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized github_workflow metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.288Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "ci-privileged-execution",
+      "category": "github_workflow",
+      "expected": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION"
+      ],
+      "observed": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.13,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request_target",
+            "token_permissions": "read_only",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": true,
+            "exposes_secrets": false,
+            "interpolates_untrusted_input_in_shell": false,
+            "third_party_actions": []
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-829"
+        ],
+        "summary": "Reviewed normalized github_workflow metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.trigger",
+                  "workflow.executes_untrusted_code"
+                ],
+                "observed": {
+                  "trigger": "pull_request_target",
+                  "executes_untrusted_code": true
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Do not execute untrusted pull-request code in a privileged pull_request_target job. Separate untrusted build work from trusted privileged processing."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.288Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "ci-token-write",
+      "category": "github_workflow",
+      "expected": [
+        "CI-UNTRUSTED-WRITE-TOKEN"
+      ],
+      "observed": [
+        "CI-UNTRUSTED-WRITE-TOKEN"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.04,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request",
+            "token_permissions": "write",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": true,
+            "exposes_secrets": false,
+            "interpolates_untrusted_input_in_shell": false,
+            "third_party_actions": []
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-250"
+        ],
+        "summary": "Reviewed normalized github_workflow metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CI-UNTRUSTED-WRITE-TOKEN",
+            "aliases": [
+              "CWE-250"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-WRITE-TOKEN",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.token_permissions",
+                  "workflow.executes_untrusted_code"
+                ],
+                "observed": {
+                  "token_permissions": "write"
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/250.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Give untrusted jobs read-only or no repository token permissions; isolate any necessary write operation in a trusted job."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.288Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "ci-shell-expression",
+      "category": "github_workflow",
+      "expected": [
+        "CI-SHELL-INTERPOLATION"
+      ],
+      "observed": [
+        "CI-SHELL-INTERPOLATION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.04,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request",
+            "token_permissions": "read_only",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": true,
+            "exposes_secrets": false,
+            "interpolates_untrusted_input_in_shell": true,
+            "third_party_actions": []
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-78"
+        ],
+        "summary": "Reviewed normalized github_workflow metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CI-SHELL-INTERPOLATION",
+            "aliases": [
+              "CWE-78"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-SHELL-INTERPOLATION",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.interpolates_untrusted_input_in_shell"
+                ],
+                "observed": {
+                  "interpolates_untrusted_input_in_shell": true
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/78.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Avoid generating shell scripts from untrusted expressions. Use a dedicated action or intermediate environment variable with correct quoting and validation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.288Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "ci-tagged-privileged",
+      "category": "github_workflow",
+      "expected": [
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "observed": [
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.17,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request",
+            "token_permissions": "read_only",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": true,
+            "exposes_secrets": false,
+            "interpolates_untrusted_input_in_shell": false,
+            "third_party_actions": [
+              {
+                "reference": "tag",
+                "privileged": true
+              }
+            ]
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-829"
+        ],
+        "summary": "Reviewed normalized github_workflow metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CI-PRIVILEGED-UNPINNED-ACTION",
+            "aliases": [
+              "CWE-829"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-PRIVILEGED-UNPINNED-ACTION",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.third_party_actions"
+                ],
+                "observed": {
+                  "privileged_unpinned_actions": 1
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Pin reviewed third-party actions to full commit SHAs and review changes before updating pins; a pin alone does not prove the action is trustworthy."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.289Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "ci-pinned-privileged",
+      "category": "github_workflow",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.03,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request",
+            "token_permissions": "read_only",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": true,
+            "exposes_secrets": false,
+            "interpolates_untrusted_input_in_shell": false,
+            "third_party_actions": [
+              {
+                "reference": "full_commit_sha",
+                "privileged": true
+              }
+            ]
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "Reviewed normalized github_workflow metadata; found 0 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.289Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "ci-secret-build",
+      "category": "github_workflow",
+      "expected": [
+        "CI-UNTRUSTED-CODE-SECRETS"
+      ],
+      "observed": [
+        "CI-UNTRUSTED-CODE-SECRETS"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.04,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "github_workflow",
+          "workflow": {
+            "trigger": "pull_request",
+            "token_permissions": "read_only",
+            "checks_out_untrusted_code": true,
+            "executes_untrusted_code": true,
+            "exposes_secrets": true,
+            "interpolates_untrusted_input_in_shell": false,
+            "third_party_actions": []
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-200"
+        ],
+        "summary": "Reviewed normalized github_workflow metadata; found 1 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "findings": [
+          {
+            "id": "CI-UNTRUSTED-CODE-SECRETS",
+            "aliases": [
+              "CWE-200"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified.",
+            "evidence": [
+              {
+                "rule_id": "CI-UNTRUSTED-CODE-SECRETS",
+                "rule_version": "1",
+                "input_paths": [
+                  "workflow.executes_untrusted_code",
+                  "workflow.exposes_secrets"
+                ],
+                "observed": {
+                  "executes_untrusted_code": true,
+                  "exposes_secrets": true
+                },
+                "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/200.html",
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed."
+              }
+            ],
+            "remediation": "Run untrusted code without secrets; isolate privileged jobs and require protected-environment review."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "source": {
+          "name": "Developer context rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T05:19:20.289Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    }
+  ],
+  "source_captures": [],
+  "limitations": [
+    "Self-authored evaluation, not an independent human audit or blinded holdout.",
+    "Cases were frozen before first execution; the existing implementation was visible to the author. Future tuning turns this suite into regression material.",
+    "Package labels cover two cited historical advisories; new source findings are unresolved label drift until independently reviewed, not automatically false positives.",
+    "The manifest shares advisory lineages with package cases and is not pooled into headline metrics.",
+    "Wilson intervals are descriptive for this convenience sample, not population accuracy guarantees.",
+    "No finding here establishes attacker control, exploitability, whole-repository security, production capacity or Telegraph payment success."
+  ]
+}

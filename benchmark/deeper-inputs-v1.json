@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "methodology": "Self-authored rule-conformance cases frozen before execution; implementation visible. Not independent accuracy, all cases become regression material after measurement.",
+  "cases": [
+    {
+      "id": "alias-shell",
+      "category": "source_code",
+      "lineage": "alias-shell",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {exec as start} from \\\"child_process\\\"; function f(request: any) {const value = request.body.command; start(value)}\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": [
+        "SOURCE-DYNAMIC-SHELL"
+      ]
+    },
+    {
+      "id": "namespace-shell",
+      "category": "source_code",
+      "lineage": "namespace-shell",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import * as process from \\\"node:child_process\\\"; process.execSync(command)\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": [
+        "SOURCE-DYNAMIC-SHELL"
+      ]
+    },
+    {
+      "id": "default-shell",
+      "category": "source_code",
+      "lineage": "default-shell",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import cp from \\\"node:child_process\\\"; cp.exec(command)\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": [
+        "SOURCE-DYNAMIC-SHELL"
+      ]
+    },
+    {
+      "id": "typescript-eval",
+      "category": "source_code",
+      "lineage": "typescript-eval",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"eval(command as string)\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": [
+        "SOURCE-DYNAMIC-EVAL"
+      ]
+    },
+    {
+      "id": "typescript-function",
+      "category": "source_code",
+      "lineage": "typescript-function",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"new Function(command!)\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": [
+        "SOURCE-DYNAMIC-FUNCTION"
+      ]
+    },
+    {
+      "id": "constant-shell",
+      "category": "source_code",
+      "lineage": "constant-shell",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {exec} from \\\"child_process\\\"; const c = \\\"tool --version\\\"; exec(c)\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": []
+    },
+    {
+      "id": "shadowed-exec",
+      "category": "source_code",
+      "lineage": "shadowed-exec",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"function exec(x: string){}; exec(command)\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": []
+    },
+    {
+      "id": "unrelated-import",
+      "category": "source_code",
+      "lineage": "unrelated-import",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {exec} from \\\"my-app\\\"; exec(command)\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": []
+    },
+    {
+      "id": "argument-array",
+      "category": "source_code",
+      "lineage": "argument-array",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {execFile} from \\\"child_process\\\"; execFile(\\\"tool\\\", [command])\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": []
+    },
+    {
+      "id": "eval-shadow",
+      "category": "source_code",
+      "lineage": "eval-shadow",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"function f(eval: any){ eval(command) }\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": []
+    },
+    {
+      "id": "comment-only",
+      "category": "source_code",
+      "lineage": "comment-only",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"// eval(command)\\nconst c = \\\"exec(command)\\\";\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": []
+    },
+    {
+      "id": "mutable-command",
+      "category": "source_code",
+      "lineage": "mutable-command",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"import {exec} from \\\"child_process\\\"; let c = \\\"tool\\\"; c = input; exec(c)\"}",
+      "rationale": "Check recognized execution sinks with lexical binding and constant-expression boundaries.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_rules": [
+        "SOURCE-DYNAMIC-SHELL"
+      ]
+    },
+    {
+      "id": "jsx-refusal",
+      "category": "rejection",
+      "lineage": "jsx-refusal",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"const x = <View/>\"}",
+      "rationale": "Unsupported source must be refused rather than returned clean.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_http": 422
+    },
+    {
+      "id": "syntax-refusal",
+      "category": "rejection",
+      "lineage": "syntax-refusal",
+      "target": "{\"kind\":\"source_code\",\"language\":\"typescript\",\"code\":\"const x: = ;\"}",
+      "rationale": "Unsupported source must be refused rather than returned clean.",
+      "reference": "https://babeljs.io/docs/babel-traverse",
+      "expected_http": 422
+    },
+    {
+      "id": "privileged-pr-head",
+      "category": "raw_workflow",
+      "lineage": "privileged-pr-head",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request_target\\npermissions: write-all\\njobs:\\n  build:\\n    steps:\\n      - uses: actions/checkout@v4\\n        with:\\n          ref: ${{ github.event.pull_request.head.sha }}\\n      - run: npm test -- ${{ github.event.pull_request.title }}\\n        env:\\n          TOKEN: ${{ secrets.TOKEN }}\\n\"}",
+      "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_rules": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+        "CI-UNTRUSTED-CODE-SECRETS",
+        "CI-SHELL-INTERPOLATION",
+        "CI-UNTRUSTED-WRITE-TOKEN",
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ]
+    },
+    {
+      "id": "permission-override",
+      "category": "raw_workflow",
+      "lineage": "permission-override",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request_target\\npermissions: write-all\\njobs:\\n  build:\\n    permissions: {}\\n    steps:\\n      - uses: actions/checkout@v4\\n        with:\\n          ref: ${{ github.event.pull_request.head.sha }}\\n      - run: npm test -- ${{ github.event.pull_request.title }}\\n        env:\\n          TOKEN: ${{ secrets.TOKEN }}\\n\"}",
+      "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_rules": [
+        "CI-PR-TARGET-UNTRUSTED-EXECUTION",
+        "CI-UNTRUSTED-CODE-SECRETS",
+        "CI-SHELL-INTERPOLATION",
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ]
+    },
+    {
+      "id": "base-checkout",
+      "category": "raw_workflow",
+      "lineage": "base-checkout",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request_target\\npermissions: read-all\\njobs:\\n  build:\\n    steps:\\n      - uses: actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n      - run: npm test\\n\"}",
+      "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_rules": []
+    },
+    {
+      "id": "direct-shell-expression",
+      "category": "raw_workflow",
+      "lineage": "direct-shell-expression",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\njobs:\\n  build:\\n    steps:\\n      - run: echo ${{ github.event.issue.title }}\\n\"}",
+      "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_rules": [
+        "CI-SHELL-INTERPOLATION"
+      ]
+    },
+    {
+      "id": "privileged-tag",
+      "category": "raw_workflow",
+      "lineage": "privileged-tag",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\npermissions: write-all\\njobs:\\n  build:\\n    steps:\\n      - uses: owner/tool@v1\\n\"}",
+      "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_rules": [
+        "CI-PRIVILEGED-UNPINNED-ACTION"
+      ]
+    },
+    {
+      "id": "privileged-pin",
+      "category": "raw_workflow",
+      "lineage": "privileged-pin",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\npermissions: write-all\\njobs:\\n  build:\\n    steps:\\n      - uses: owner/tool@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n\"}",
+      "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_rules": []
+    },
+    {
+      "id": "job-isolation",
+      "category": "raw_workflow",
+      "lineage": "job-isolation",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: pull_request\\npermissions: read-all\\njobs:\\n  build:\\n    steps:\\n      - uses: actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n      - run: npm test\\n  other:\\n    steps:\\n      - run: echo ready\\n        env:\\n          TOKEN: ${{ secrets.TOKEN }}\\n\"}",
+      "rationale": "Derive risk from workflow syntax; conditions and actual permissions remain unknown.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_rules": []
+    },
+    {
+      "id": "alias-refusal",
+      "category": "rejection",
+      "lineage": "alias-refusal",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: &trigger push\\njobs: {}\"}",
+      "rationale": "Unsupported workflow shape must fail as a whole.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_http": 422
+    },
+    {
+      "id": "matrix-refusal",
+      "category": "rejection",
+      "lineage": "matrix-refusal",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\njobs: {build: {strategy: {matrix: {os: [linux]}}, steps: [{run: echo}]}}\"}",
+      "rationale": "Unsupported workflow shape must fail as a whole.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_http": 422
+    },
+    {
+      "id": "reusable-refusal",
+      "category": "rejection",
+      "lineage": "reusable-refusal",
+      "target": "{\"kind\":\"github_workflow_yaml\",\"yaml\":\"on: push\\njobs: {build: {uses: owner/repo/.github/workflows/build.yml@main}}\"}",
+      "rationale": "Unsupported workflow shape must fail as a whole.",
+      "reference": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "expected_http": 422
+    }
+  ]
+}

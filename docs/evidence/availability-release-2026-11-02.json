@@ -1,0 +1,729 @@
+{
+  "started_at": "2026-11-02T20:42:36.894Z",
+  "checked_at": "2026-11-02T20:52:38.717Z",
+  "complete": true,
+  "duration_policy": "21 scheduled samples, 30 seconds apart (10 minutes); no retry; OSV review every fourth sample.",
+  "origin": "https://telegraph-evidence-security.truly-learning-app.workers.dev",
+  "observations": [
+    {
+      "sample": 0,
+      "probe": "health",
+      "at": "2026-11-02T20:42:37.852Z",
+      "status": 200,
+      "ms": 945,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545f7826f99fea2-AMS"
+    },
+    {
+      "sample": 0,
+      "probe": "configuration",
+      "at": "2026-11-02T20:42:38.041Z",
+      "status": 200,
+      "ms": 188,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545f7837c7cfea2-AMS"
+    },
+    {
+      "sample": 0,
+      "probe": "static-review",
+      "at": "2026-11-02T20:42:38.248Z",
+      "status": 200,
+      "ms": 207,
+      "passed": true,
+      "digest": "cda7844b7f0bef3c419092ca5d3896c17af338fa1ce4bf8e4a99790ff19afa2a",
+      "ray": "a545f784ba0afea2-AMS"
+    },
+    {
+      "sample": 0,
+      "probe": "live-advisory",
+      "at": "2026-11-02T20:42:38.749Z",
+      "status": 200,
+      "ms": 499,
+      "passed": true,
+      "digest": "b8ce0815300845a4fb9e51812cbe9fcc40d014978e07e0a3d45710acfc813b5d",
+      "ray": "a545f785ffaefea2-AMS"
+    },
+    {
+      "sample": 1,
+      "probe": "health",
+      "at": "2026-11-02T20:43:07.812Z",
+      "status": 200,
+      "ms": 904,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545f83dbe35fffe-AMS"
+    },
+    {
+      "sample": 1,
+      "probe": "configuration",
+      "at": "2026-11-02T20:43:07.995Z",
+      "status": 200,
+      "ms": 182,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545f83eba52fffe-AMS"
+    },
+    {
+      "sample": 1,
+      "probe": "static-review",
+      "at": "2026-11-02T20:43:08.194Z",
+      "status": 200,
+      "ms": 199,
+      "passed": true,
+      "digest": "439265ff58810cf622d86598c4b8fa9544d50820562952650225a38d467bd8dc",
+      "ray": "a545f8400f95fffe-AMS"
+    },
+    {
+      "sample": 2,
+      "probe": "health",
+      "at": "2026-11-02T20:43:37.875Z",
+      "status": 200,
+      "ms": 968,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545f8f949a83751-AMS"
+    },
+    {
+      "sample": 2,
+      "probe": "configuration",
+      "at": "2026-11-02T20:43:38.067Z",
+      "status": 200,
+      "ms": 190,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545f8faae6a3751-AMS"
+    },
+    {
+      "sample": 2,
+      "probe": "static-review",
+      "at": "2026-11-02T20:43:38.277Z",
+      "status": 200,
+      "ms": 209,
+      "passed": true,
+      "digest": "337c9ec305e08b91d076e4489ccfc592b531a9fd95e4eb9bc5c7904385d3ecd6",
+      "ray": "a545f8fbdae03751-AMS"
+    },
+    {
+      "sample": 3,
+      "probe": "health",
+      "at": "2026-11-02T20:44:07.853Z",
+      "status": 200,
+      "ms": 944,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545f9b49a062409-AMS"
+    },
+    {
+      "sample": 3,
+      "probe": "configuration",
+      "at": "2026-11-02T20:44:08.059Z",
+      "status": 200,
+      "ms": 204,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545f9b60fe72409-AMS"
+    },
+    {
+      "sample": 3,
+      "probe": "static-review",
+      "at": "2026-11-02T20:44:08.272Z",
+      "status": 200,
+      "ms": 211,
+      "passed": true,
+      "digest": "88c75cc7b0d8fab88713525895d80bb42d235545f2a1c793382978b0f120697c",
+      "ray": "a545f9b75d982409-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "health",
+      "at": "2026-11-02T20:44:38.123Z",
+      "status": 200,
+      "ms": 1214,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545fa71df6686dc-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "configuration",
+      "at": "2026-11-02T20:44:38.312Z",
+      "status": 200,
+      "ms": 188,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545fa732bed86dc-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "static-review",
+      "at": "2026-11-02T20:44:38.507Z",
+      "status": 200,
+      "ms": 194,
+      "passed": true,
+      "digest": "9a3b2e7058a5155c08a0738ac3b93f29028eb38d42124584b9a7e173b1b084d1",
+      "ray": "a545fa745ff586dc-AMS"
+    },
+    {
+      "sample": 4,
+      "probe": "live-advisory",
+      "at": "2026-11-02T20:44:39.049Z",
+      "status": 200,
+      "ms": 542,
+      "passed": true,
+      "digest": "d6cdd55d9fd5d4f0d5b037e7e187a9bd3d2ced21f0bf818b291f4719fc8cf53b",
+      "ray": "a545fa759be686dc-AMS"
+    },
+    {
+      "sample": 5,
+      "probe": "health",
+      "at": "2026-11-02T20:45:07.908Z",
+      "status": 200,
+      "ms": 999,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545fb2c08f8a2a9-LHR"
+    },
+    {
+      "sample": 5,
+      "probe": "configuration",
+      "at": "2026-11-02T20:45:08.099Z",
+      "status": 200,
+      "ms": 189,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545fb2d5d92a2a9-LHR"
+    },
+    {
+      "sample": 5,
+      "probe": "static-review",
+      "at": "2026-11-02T20:45:08.312Z",
+      "status": 200,
+      "ms": 212,
+      "passed": true,
+      "digest": "c71970d919993228f0274198c8c0a7f4ff568e4aed13f5058d3d365055f1ab0f",
+      "ray": "a545fb2e8992a2a9-LHR"
+    },
+    {
+      "sample": 6,
+      "probe": "health",
+      "at": "2026-11-02T20:45:39.146Z",
+      "status": 200,
+      "ms": 2237,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545fbee4f298c7a-AMS"
+    },
+    {
+      "sample": 6,
+      "probe": "configuration",
+      "at": "2026-11-02T20:45:39.369Z",
+      "status": 200,
+      "ms": 222,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545fbf088f58c7a-AMS"
+    },
+    {
+      "sample": 6,
+      "probe": "static-review",
+      "at": "2026-11-02T20:45:39.563Z",
+      "status": 200,
+      "ms": 194,
+      "passed": true,
+      "digest": "7762dbbe9e5bf664db172498fc5d7687f97fcc00ac946035811ecde1d2f886e5",
+      "ray": "a545fbf1efac8c7a-AMS"
+    },
+    {
+      "sample": 7,
+      "probe": "health",
+      "at": "2026-11-02T20:46:07.833Z",
+      "status": 200,
+      "ms": 925,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545fca2af4806dc-AMS"
+    },
+    {
+      "sample": 7,
+      "probe": "configuration",
+      "at": "2026-11-02T20:46:07.995Z",
+      "status": 200,
+      "ms": 160,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545fca3e8bf06dc-AMS"
+    },
+    {
+      "sample": 7,
+      "probe": "static-review",
+      "at": "2026-11-02T20:46:08.244Z",
+      "status": 200,
+      "ms": 248,
+      "passed": true,
+      "digest": "7c94280f5d437bd902d7e2cba9587e2a3eedafb7708c902dffe2f52f9c2a5829",
+      "ray": "a545fca50a1406dc-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "health",
+      "at": "2026-11-02T20:46:38.479Z",
+      "status": 200,
+      "ms": 1570,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545fd622cf39fbe-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "configuration",
+      "at": "2026-11-02T20:46:38.693Z",
+      "status": 200,
+      "ms": 213,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545fd637e149fbe-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "static-review",
+      "at": "2026-11-02T20:46:38.965Z",
+      "status": 200,
+      "ms": 272,
+      "passed": true,
+      "digest": "dee559c1fe785179af0ef54cbd85f27b718b959339935eefe884e832126abfb2",
+      "ray": "a545fd64bf429fbe-AMS"
+    },
+    {
+      "sample": 8,
+      "probe": "live-advisory",
+      "at": "2026-11-02T20:46:39.560Z",
+      "status": 200,
+      "ms": 594,
+      "passed": true,
+      "digest": "e6dba5304e54c39e8ec47c3b65512d554419d6bfa75f57130faab9841336e31d",
+      "ray": "a545fd6678e09fbe-AMS"
+    },
+    {
+      "sample": 9,
+      "probe": "health",
+      "at": "2026-11-02T20:47:10.278Z",
+      "status": 200,
+      "ms": 3370,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545fe28ffe69a38-AMS"
+    },
+    {
+      "sample": 9,
+      "probe": "configuration",
+      "at": "2026-11-02T20:47:10.444Z",
+      "status": 200,
+      "ms": 164,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545fe2a2d4d9a38-AMS"
+    },
+    {
+      "sample": 9,
+      "probe": "static-review",
+      "at": "2026-11-02T20:47:10.651Z",
+      "status": 200,
+      "ms": 205,
+      "passed": true,
+      "digest": "35a77b6f7d428b775e75314b7986a338ab23c082e244face97ba34ab918c1031",
+      "ray": "a545fe2b39689a38-AMS"
+    },
+    {
+      "sample": 10,
+      "probe": "health",
+      "at": "2026-11-02T20:47:37.834Z",
+      "status": 200,
+      "ms": 925,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545fed50c5d9702-AMS"
+    },
+    {
+      "sample": 10,
+      "probe": "configuration",
+      "at": "2026-11-02T20:47:38.066Z",
+      "status": 200,
+      "ms": 230,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545fed66d929702-AMS"
+    },
+    {
+      "sample": 10,
+      "probe": "static-review",
+      "at": "2026-11-02T20:47:38.273Z",
+      "status": 200,
+      "ms": 205,
+      "passed": true,
+      "digest": "c52b488467936e97963c2f4d4cd04b2c4d04ebf8225cb83f2b1f59aa6df23a34",
+      "ray": "a545fed7de839702-AMS"
+    },
+    {
+      "sample": 11,
+      "probe": "health",
+      "at": "2026-11-02T20:48:07.946Z",
+      "status": 200,
+      "ms": 1037,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a545ff914b33d5d8-AMS"
+    },
+    {
+      "sample": 11,
+      "probe": "configuration",
+      "at": "2026-11-02T20:48:08.231Z",
+      "status": 200,
+      "ms": 283,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a545ff929f5ad5d8-AMS"
+    },
+    {
+      "sample": 11,
+      "probe": "static-review",
+      "at": "2026-11-02T20:48:08.446Z",
+      "status": 200,
+      "ms": 214,
+      "passed": true,
+      "digest": "85e0e3adb19cb98952448a7853ff5a4d21c02d5d7889cc7e0a88c9942f7be04e",
+      "ray": "a545ff946d97d5d8-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "health",
+      "at": "2026-11-02T20:48:37.854Z",
+      "status": 200,
+      "ms": 944,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a546004c2a7938ee-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "configuration",
+      "at": "2026-11-02T20:48:38.063Z",
+      "status": 200,
+      "ms": 206,
+      "passed": true,
+      "digest": "38d079e3b3834e5e53e1a3922e829510bb3d3669aa4a601eebd5063d85f06691",
+      "ray": "a546004d9fa138ee-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "static-review",
+      "at": "2026-11-02T20:48:38.280Z",
+      "status": 200,
+      "ms": 217,
+      "passed": true,
+      "digest": "24a3eaff5e208aefb9aca8c239fc669ff36564a27d023168529654e732f1e722",
+      "ray": "a546004edc6238ee-AMS"
+    },
+    {
+      "sample": 12,
+      "probe": "live-advisory",
+      "at": "2026-11-02T20:48:38.850Z",
+      "status": 200,
+      "ms": 569,
+      "passed": true,
+      "digest": "70602c3fba2a716dd8dcc7460996f9d1dbdd377ce6e20eb69cb6bd9b770eacf8",
+      "ray": "a5460050298838ee-AMS"
+    },
+    {
+      "sample": 13,
+      "probe": "health",
+      "at": "2026-11-02T20:49:08.510Z",
+      "status": 200,
+      "ms": 1600,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a546010bcaec53a0-LHR"
+    },
+    {
+      "sample": 13,
+      "probe": "configuration",
+      "at": "2026-11-02T20:49:09.111Z",
+      "status": 200,
+      "ms": 599,
+      "passed": false,
+      "digest": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+      "ray": "a546010e0df553a0-LHR"
+    },
+    {
+      "sample": 13,
+      "probe": "static-review",
+      "at": "2026-11-02T20:49:09.900Z",
+      "status": 200,
+      "ms": 788,
+      "passed": true,
+      "digest": "d611e3a25bac9022c8125b6da47f01cf1eb30dcff70ca7da790e46fafbc5ddb6",
+      "ray": "a5460110e9f653a0-LHR"
+    },
+    {
+      "sample": 14,
+      "probe": "health",
+      "at": "2026-11-02T20:49:37.874Z",
+      "status": 200,
+      "ms": 964,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a54601c34a56796e-AMS"
+    },
+    {
+      "sample": 14,
+      "probe": "configuration",
+      "at": "2026-11-02T20:49:38.126Z",
+      "status": 200,
+      "ms": 251,
+      "passed": false,
+      "digest": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+      "ray": "a54601c49d49796e-AMS"
+    },
+    {
+      "sample": 14,
+      "probe": "static-review",
+      "at": "2026-11-02T20:49:38.340Z",
+      "status": null,
+      "ms": 212,
+      "passed": false
+    },
+    {
+      "sample": 15,
+      "probe": "health",
+      "at": "2026-11-02T20:50:08.203Z",
+      "status": 200,
+      "ms": 1294,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a5460280aa50c875-AMS"
+    },
+    {
+      "sample": 15,
+      "probe": "configuration",
+      "at": "2026-11-02T20:50:08.434Z",
+      "status": 200,
+      "ms": 230,
+      "passed": false,
+      "digest": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+      "ray": "a54602823fdfc875-AMS"
+    },
+    {
+      "sample": 15,
+      "probe": "static-review",
+      "at": "2026-11-02T20:50:08.618Z",
+      "status": null,
+      "ms": 183,
+      "passed": false
+    },
+    {
+      "sample": 16,
+      "probe": "health",
+      "at": "2026-11-02T20:50:37.851Z",
+      "status": 200,
+      "ms": 942,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a546033a3f4a9404-LHR"
+    },
+    {
+      "sample": 16,
+      "probe": "configuration",
+      "at": "2026-11-02T20:50:38.042Z",
+      "status": 200,
+      "ms": 189,
+      "passed": false,
+      "digest": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+      "ray": "a546033ba8869404-LHR"
+    },
+    {
+      "sample": 16,
+      "probe": "static-review",
+      "at": "2026-11-02T20:50:38.291Z",
+      "status": null,
+      "ms": 246,
+      "passed": false
+    },
+    {
+      "sample": 16,
+      "probe": "live-advisory",
+      "at": "2026-11-02T20:50:38.884Z",
+      "status": null,
+      "ms": 591,
+      "passed": false
+    },
+    {
+      "sample": 17,
+      "probe": "health",
+      "at": "2026-11-02T20:51:07.836Z",
+      "status": 200,
+      "ms": 928,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a54603f5ac3c29d3-AMS"
+    },
+    {
+      "sample": 17,
+      "probe": "configuration",
+      "at": "2026-11-02T20:51:08.080Z",
+      "status": 200,
+      "ms": 242,
+      "passed": false,
+      "digest": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+      "ray": "a54603f7299b29d3-AMS"
+    },
+    {
+      "sample": 17,
+      "probe": "static-review",
+      "at": "2026-11-02T20:51:08.303Z",
+      "status": null,
+      "ms": 220,
+      "passed": false
+    },
+    {
+      "sample": 18,
+      "probe": "health",
+      "at": "2026-11-02T20:51:37.892Z",
+      "status": 200,
+      "ms": 982,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a54604b16f16956e-LHR"
+    },
+    {
+      "sample": 18,
+      "probe": "configuration",
+      "at": "2026-11-02T20:51:38.099Z",
+      "status": 200,
+      "ms": 207,
+      "passed": false,
+      "digest": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+      "ray": "a54604b2d8bd956e-LHR"
+    },
+    {
+      "sample": 18,
+      "probe": "static-review",
+      "at": "2026-11-02T20:51:38.333Z",
+      "status": null,
+      "ms": 233,
+      "passed": false
+    },
+    {
+      "sample": 19,
+      "probe": "health",
+      "at": "2026-11-02T20:52:11.397Z",
+      "status": 200,
+      "ms": 4484,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a5460582deac9fcf-AMS"
+    },
+    {
+      "sample": 19,
+      "probe": "configuration",
+      "at": "2026-11-02T20:52:11.806Z",
+      "status": 200,
+      "ms": 408,
+      "passed": false,
+      "digest": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+      "ray": "a546058568bd9fcf-AMS"
+    },
+    {
+      "sample": 19,
+      "probe": "static-review",
+      "at": "2026-11-02T20:52:12.129Z",
+      "status": null,
+      "ms": 321,
+      "passed": false
+    },
+    {
+      "sample": 20,
+      "probe": "health",
+      "at": "2026-11-02T20:52:37.821Z",
+      "status": 200,
+      "ms": 911,
+      "passed": true,
+      "digest": "367cb48171485678985640f6862f77721fb956343d743eaca5bb5caef9fb9109",
+      "ray": "a54606280d9425b4-AMS"
+    },
+    {
+      "sample": 20,
+      "probe": "configuration",
+      "at": "2026-11-02T20:52:38.006Z",
+      "status": 200,
+      "ms": 182,
+      "passed": false,
+      "digest": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+      "ray": "a54606294b7925b4-AMS"
+    },
+    {
+      "sample": 20,
+      "probe": "static-review",
+      "at": "2026-11-02T20:52:38.197Z",
+      "status": null,
+      "ms": 189,
+      "passed": false
+    },
+    {
+      "sample": 20,
+      "probe": "live-advisory",
+      "at": "2026-11-02T20:52:38.716Z",
+      "status": null,
+      "ms": 518,
+      "passed": false
+    }
+  ],
+  "summary": {
+    "health": {
+      "observations": 21,
+      "passed": 21,
+      "latency_ms": {
+        "samples": 21,
+        "p50": 968,
+        "p95": 3370,
+        "max": 4484
+      }
+    },
+    "configuration": {
+      "observations": 21,
+      "passed": 13,
+      "latency_ms": {
+        "samples": 21,
+        "p50": 206,
+        "p95": 408,
+        "max": 599
+      }
+    },
+    "static-review": {
+      "observations": 21,
+      "passed": 14,
+      "latency_ms": {
+        "samples": 21,
+        "p50": 212,
+        "p95": 321,
+        "max": 788
+      }
+    },
+    "live-advisory": {
+      "observations": 6,
+      "passed": 4,
+      "latency_ms": {
+        "samples": 6,
+        "p50": 542,
+        "p95": 594,
+        "max": 594
+      }
+    }
+  },
+  "limitations": [
+    "Single client and short observation window; not a production uptime SLO or independent adoption.",
+    "Results include client network connectivity and opt-in DNS workaround; never hide failed probes with retries.",
+    "Direct Worker checks do not purchase through Telegraph or establish ranked routing.",
+    "Health is liveness only; static review and live advisory review are measured separately."
+  ]
+}

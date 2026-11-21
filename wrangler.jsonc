@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "telegraph-evidence-security",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-02",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": false
+  },
+  "ratelimits": [
+    {
+      "name": "REVIEW_RATE_LIMITER",
+      "namespace_id": "905227",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "MINER_PUBLIC_URL": "https://telegraph-evidence-security.truly-learning-app.workers.dev",
+    "MINER_REGISTRATION_ID": "4938"
+  },
+  "limits": {
+    "cpu_ms": 1000
+  }
+}

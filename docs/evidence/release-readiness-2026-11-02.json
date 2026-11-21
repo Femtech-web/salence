@@ -1,0 +1,437 @@
+{
+  "checked_at": "2026-11-02T21:15:33.164240+00:00",
+  "release_status": "functional_and_reproducible_checks_passed_free_cpu_headroom_unresolved",
+  "miner_fully_finished": false,
+  "scope": {
+    "hosted": [
+      "one exact npm version",
+      "normalized deployment_config"
+    ],
+    "local_only": [
+      "JavaScript",
+      "dependency manifests"
+    ],
+    "target_chars": 1024,
+    "source_pages": 1,
+    "source_bytes": 16384,
+    "advisory_records": 8
+  },
+  "registration": {
+    "id": "4892",
+    "state": "active",
+    "routing_id": 905227,
+    "yaml_sha256": "0xf95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7"
+  },
+  "engineering": {
+    "tests_passed": 57,
+    "typecheck_passed": true,
+    "build_passed": true,
+    "source_manifest_sha256": "bb7d40b32a5bc08b7180c757bfb24bb51f4ba27297f54a738bcbd2220fc30fa4",
+    "source_files": [
+      [
+        ".env.example",
+        "bd9e8fb1d95d20350a35dc7cbf04f15ed3781ee35836168cc57768ea2ee5e68d"
+      ],
+      [
+        ".nvmrc",
+        "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56"
+      ],
+      [
+        "benchmark/assessment-v2.json",
+        "ea4337d99f0832d36a0d4722a6ecb6b757e8d7f510f40f282d490b94c9b98acc"
+      ],
+      [
+        "benchmark/cases.json",
+        "a4cc2a0eee206cd2038ab5fc8a07b995f5ba0a31bf7850920891d24c0f51a8da"
+      ],
+      [
+        "examples/deployment-config.json",
+        "e87318610760ce279423d11b9e7c8d8dcfe7ab032b0f6c2ef3ac973c89468f5e"
+      ],
+      [
+        "examples/javascript-risk.json",
+        "bf9e38751233ec1ca176a20ef1763cd6780de382c6f693a3713c21df54943308"
+      ],
+      [
+        "examples/npm-package.json",
+        "e920e865405e0e9854e6119fe6ae80bc9c6a10f36d4954d63163e42b7663cd31"
+      ],
+      [
+        "examples/pinned-manifest.json",
+        "8857f501c7c2b2dd2f26c727c6d08af0521c65278cfa40789efe8da55a0ce1ec"
+      ],
+      [
+        "package-lock.json",
+        "37aefad32d0268ddbd509fc6dd3950d73b3a32b7561d3018fa4987bccfcc75b1"
+      ],
+      [
+        "package.json",
+        "53e8219ece0d153a2fb7321ce08320b742b89fd0ba20efe89e3550ead57fb527"
+      ],
+      [
+        "scripts/benchmark.ts",
+        "4304b0e2ee8bf4c82304e984874b73f2a91a1ae204e96076b09f91536654668f"
+      ],
+      [
+        "scripts/cli-network.ts",
+        "ed1ba084a36215d9fc2e363d52f7c0f793d552ee592a2c3c34871e355e90a91d"
+      ],
+      [
+        "scripts/cloudflare-metrics.ts",
+        "adb0d9d15e13b06b575c529c7462a5504bfdca10be3da4d8a0cd345a0a6ecd4b"
+      ],
+      [
+        "scripts/cloudflare-tail-summary.ts",
+        "7359cd66cc48eba691a9cde1b0cb735bc729d5a2096509817b7ed65f2bb8a790"
+      ],
+      [
+        "scripts/miner-registration.ts",
+        "5ef4bb84278f029617b0129809e87fd8a6b8e01b3eb1630994cb763a33eea26b"
+      ],
+      [
+        "scripts/review-live.ts",
+        "ec5419e98fe9f1ee039fd467a9f65608b0213a04ad168dc3328ca4c1b333bb7e"
+      ],
+      [
+        "scripts/reviewer-check.ts",
+        "8351071e074487517d905a7f78874482515e3f3b020f33b5191fe4fe1a6284df"
+      ],
+      [
+        "scripts/signal-evidence.ts",
+        "ca5496fa962d3bda0ddd81b1be2f621a70936c7251fd1f4c6c8f2c2cd99ce4df"
+      ],
+      [
+        "scripts/telegraph-preflight.ts",
+        "291fb99cdc20838b6bc91ad6ae644ecf15883d9e6bd01f2190516c8e7912f0a8"
+      ],
+      [
+        "scripts/test-wallet.ts",
+        "234b2c442323f69ce18d36742dab1245f663103a1d5690b4e8526cecbef3771d"
+      ],
+      [
+        "scripts/worker-availability.ts",
+        "38e2bc0bf07cc07ffc07b2f230bd4266dbece5a58a020f26908d634de42a4790"
+      ],
+      [
+        "scripts/worker-load.ts",
+        "25511f313be1e842cd7aa530cd780e8ea028b3e484c8d3d095b0392ecd01cbbf"
+      ],
+      [
+        "scripts/worker-smoke.ts",
+        "50005ad1a0333ccc8bdf487b39efe2bd117ee6ec5ce5497f3e0f8a78567288d9"
+      ],
+      [
+        "src/advisories/osv.ts",
+        "7a385b553f4a8e93649c54f3264618a2bfba7a668e68e633f8137ff247dc76a5"
+      ],
+      [
+        "src/errors.ts",
+        "3d14dda1d83df41639778a5042270bfc88a2c213b91b82970ba98df2748b7f9c"
+      ],
+      [
+        "src/http/app.ts",
+        "aa7678e41ae2a98381350b8950e41a51de85680669851c3c4b51cf69f50549c6"
+      ],
+      [
+        "src/index.ts",
+        "4e3e3b251a72cb81db990c2917daf3b055aa0d94c69bf8c61be5faeca3926d20"
+      ],
+      [
+        "src/review/contracts.ts",
+        "20cb87aad56a66abbe8755ae36255dec659b7300ecc04191a3d21c447479b81e"
+      ],
+      [
+        "src/review/free-profile.ts",
+        "b0f155c41bf0503e518617f01122736994c13873e5fe1053d7a409a599023c08"
+      ],
+      [
+        "src/review/javascript-scope.ts",
+        "97383c9c608c964d0717124e1b8f5272798ae6812bc37b481b033bb607ce9d9e"
+      ],
+      [
+        "src/review/review.ts",
+        "a56f3082364b1a65422691ade41e1dd5b37317d67c0dc815e5c387abf017871c"
+      ],
+      [
+        "src/review/static-checks.ts",
+        "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb"
+      ],
+      [
+        "src/review/target.ts",
+        "49268f2cdea5b059ede8c6acb95f0f212f00bcf0f6abc450143317c827435e43"
+      ],
+      [
+        "src/telegraph/challenge.ts",
+        "61d9b869027ceb36788e40bf7f5a334792ea3157a42a07ee8b5b099c7b0d54bc"
+      ],
+      [
+        "src/telegraph/miner-config.ts",
+        "8e421cfa7e266cad7d63a82975d973f07faccdf0de5d4d8ffc2fadb6fb8ec5a9"
+      ],
+      [
+        "src/telegraph/testnet.ts",
+        "c27fda120ca73d9056fab9fa75535e6505a8a8fc04e4446e72da54a8300592b3"
+      ],
+      [
+        "src/worker-validation.ts",
+        "5d9a042024d4433c099dff17857ce9a127f4a70f68ba2feea6c5279d9c5b5e8e"
+      ],
+      [
+        "src/worker.ts",
+        "f3893c9ba425090752ea8f2e163cae69119e8804473d1b5e2498eb892a02b0f0"
+      ],
+      [
+        "test/app.test.ts",
+        "1ebcf401db2e6a10664c1d63820f464c29a04b2b2c1d71d79935ce15280a09b9"
+      ],
+      [
+        "test/benchmark.test.ts",
+        "fb906afb75a07df52cf57b3f6ca40cb64c7047088e636f1cf7e1bb4b36a974b9"
+      ],
+      [
+        "test/coverage.test.ts",
+        "487e8d14f7a724fe6cce2c9d934de0177f41fcb659e2035a903f4f48fb330235"
+      ],
+      [
+        "test/free-profile.test.ts",
+        "647ff3cb6273fe5095e749cdced70fa606bb8db52fd2bdf911382bddbc4241b7"
+      ],
+      [
+        "test/javascript-scope.test.ts",
+        "0efd1874680215e96063e4435f1009072204cac673b573fa983dcffb464607e1"
+      ],
+      [
+        "test/load-evidence.test.ts",
+        "6f1978fb1d7d7b7ea2c7a780e438cbcd99732dea4c167ee81ba51434db67a0c0"
+      ],
+      [
+        "test/registration.test.ts",
+        "ecd779d8a3238c88c5bb37b82f524ff396b86f5cb27c1963bf15aa6096d512cf"
+      ],
+      [
+        "test/review.test.ts",
+        "5ba42a6c63a8cfdff14730d4c384ff486bfe6ef653da56561729983059f3f792"
+      ],
+      [
+        "test/signal-evidence.test.ts",
+        "4111a9b98e1dbb71b95e0ec6a3b6ec6869709323e1528bf341b776631e2b126d"
+      ],
+      [
+        "test/telegraph.test.ts",
+        "264080813e094e9c0620f082f0f5c51711ac28252e0738c45f8628cbdae29ceb"
+      ],
+      [
+        "test/worker.test.ts",
+        "152f308faa29454a2575a553536076d6c4dc4722f237739b63f97186c2370e21"
+      ],
+      [
+        "tsconfig.json",
+        "5c88b9966d3d0f345f6ae4850c7cb63da0bbfd7ed340457a5b41bf4210cad22b"
+      ],
+      [
+        "wrangler.jsonc",
+        "b8965d51d924aea1fd63d4a4d97075f39befc3a48bda23fefa9cf2a946fa076b"
+      ]
+    ]
+  },
+  "reviewer": {
+    "operator_run_passed": true,
+    "independent_external_review_performed": false,
+    "clean_export_excluded_private_data": true
+  },
+  "availability": {
+    "complete": true,
+    "started_at": "2026-11-02T20:54:37.532Z",
+    "checked_at": "2026-11-02T21:04:40.831Z",
+    "probes": 69,
+    "passed": 69,
+    "matched_cpu_traces": 69
+  },
+  "untraced_load": {
+    "total_requests": 69,
+    "normal_requests": 49,
+    "normal_expectation_matches": 49,
+    "by_scenario": {
+      "small-benign": {
+        "requests": 10,
+        "matched_expectation": 10,
+        "http_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "round_trip_ms": {
+          "samples": 10,
+          "p50": 212,
+          "p95": 1297,
+          "max": 1297
+        }
+      },
+      "tls-risk": {
+        "requests": 9,
+        "matched_expectation": 9,
+        "http_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "round_trip_ms": {
+          "samples": 9,
+          "p50": 205,
+          "p95": 730,
+          "max": 730
+        }
+      },
+      "two-indicators": {
+        "requests": 9,
+        "matched_expectation": 9,
+        "http_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "round_trip_ms": {
+          "samples": 9,
+          "p50": 237,
+          "p95": 972,
+          "max": 972
+        }
+      },
+      "max-target-config": {
+        "requests": 9,
+        "matched_expectation": 9,
+        "http_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "round_trip_ms": {
+          "samples": 9,
+          "p50": 195,
+          "p95": 990,
+          "max": 990
+        }
+      },
+      "javascript-refusal": {
+        "requests": 3,
+        "matched_expectation": 3,
+        "http_statuses": [
+          422,
+          422,
+          422
+        ],
+        "round_trip_ms": {
+          "samples": 3,
+          "p50": 181,
+          "p95": 230,
+          "max": 230
+        }
+      },
+      "manifest-refusal": {
+        "requests": 3,
+        "matched_expectation": 3,
+        "http_statuses": [
+          422,
+          422,
+          422
+        ],
+        "round_trip_ms": {
+          "samples": 3,
+          "p50": 171,
+          "p95": 214,
+          "max": 214
+        }
+      },
+      "osv-minimist": {
+        "requests": 3,
+        "matched_expectation": 3,
+        "http_statuses": [
+          200,
+          200,
+          200
+        ],
+        "round_trip_ms": {
+          "samples": 3,
+          "p50": 443,
+          "p95": 523,
+          "max": 523
+        }
+      },
+      "osv-json5": {
+        "requests": 3,
+        "matched_expectation": 3,
+        "http_statuses": [
+          200,
+          200,
+          200
+        ],
+        "round_trip_ms": {
+          "samples": 3,
+          "p50": 392,
+          "p95": 641,
+          "max": 641
+        }
+      }
+    }
+  },
+  "untraced_cpu": {
+    "quantiles_microseconds": {
+      "cpuTimeP50": 1388,
+      "cpuTimeP95": 8968,
+      "cpuTimeP99": 19220
+    },
+    "quantiles_ms": {
+      "cpuTimeP50": 1.388,
+      "cpuTimeP95": 8.968,
+      "cpuTimeP99": 19.22
+    },
+    "adaptive_reported_runtime_errors": 0,
+    "adaptive_reported_requests": 67,
+    "free_documented_cpu_ms": 10,
+    "p99_exceeds_allowance": true,
+    "hard_worst_case_cpu_headroom_proven": false
+  },
+  "paid": {
+    "delivered": true,
+    "canonical_fields_valid": true,
+    "amount_uusdc": "10000",
+    "receipt_registration": "4892",
+    "onchain_transfer_verified": true,
+    "settlement_tx": "0x06dee36d288952980c28f481cc5c711486b1a7686d760bc89d724a62ae6eee51",
+    "signal_hash": "0x5947718c2f740018a600776f02ebd36cc3962112dd7feb7ec1a0851702c3f3db",
+    "signal_commitment_verified": true,
+    "canonical_differences": []
+  },
+  "limitations": [
+    "Free CPU overages persist with diagnostic tracing disabled; no guaranteed headroom or sustained-availability claim.",
+    "Ten-minute operator-run observation is not a production uptime SLO or independent external review.",
+    "Actual edge 429 transition remains unverified.",
+    "Canonical empty-result semantics remain partial; native evidence and null verdict stay honest.",
+    "No hosting subscription change or outreach was made."
+  ]
+}

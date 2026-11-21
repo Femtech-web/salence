@@ -1,0 +1,427 @@
+{
+  "checked_at": "2026-11-03T06:07:51.691Z",
+  "source_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x88c290868dc3b270991fa883a87d012442563f0bacae50996dfb7b44e2c141ab",
+  "purchase_evidence": "docs/evidence/telegraph-security-preflight-own-context-2026-11-03.json",
+  "verification": {
+    "signal_hash": "0x88c290868dc3b270991fa883a87d012442563f0bacae50996dfb7b44e2c141ab",
+    "commitment_verified": true,
+    "purchase_identity_and_request_matched": true,
+    "settlement_hash_matched": true,
+    "canonical_differences": [],
+    "raw_report": {
+      "status": "complete_for_supported_scope",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "intent_schema_version": 3,
+      "target": {
+        "cves": [
+          "CVE-2021-44228",
+          "CVE-2021-44906"
+        ],
+        "kind": "vulnerability_context"
+      },
+      "verdict": "Needs changes",
+      "vulnerability_count": 1,
+      "risk_context": [
+        {
+          "cve": "CVE-2021-44228",
+          "kev": {
+            "listed": true,
+            "catalog_version": "2026.10.30",
+            "released_at": "2026-10-30T17:02:45.3665Z",
+            "retrieved_at": "2026-11-03T06:06:29.212Z",
+            "date_added": "2021-12-10",
+            "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+            "ransomware_use": "Known"
+          },
+          "epss": {
+            "score": "0.999990000",
+            "percentile": "1.000000000",
+            "date": "2026-11-02"
+          }
+        },
+        {
+          "cve": "CVE-2021-44906",
+          "kev": {
+            "listed": false,
+            "catalog_version": "2026.10.30",
+            "released_at": "2026-10-30T17:02:45.3665Z",
+            "retrieved_at": "2026-11-03T06:06:29.212Z",
+            "date_added": null,
+            "required_action": null,
+            "ransomware_use": null
+          },
+          "epss": {
+            "score": "0.045810000",
+            "percentile": "0.916340000",
+            "date": "2026-11-02"
+          }
+        }
+      ],
+      "issues": [
+        "CVE-2021-44228"
+      ],
+      "summary": "Checked 2 exact CVE identifier(s): 1 listed in CISA KEV; 2 have FIRST EPSS predictions. Product applicability and project compromise were not checked.",
+      "findings": [
+        {
+          "id": "CVE-2021-44228",
+          "aliases": [
+            "CVE-2021-44228"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "unknown",
+          "severity_basis": "KEV records exploitation but does not assign a project-specific severity. EPSS is a prediction, not severity or proof of compromise.",
+          "evidence": [
+            {
+              "catalog_version": "2026.10.30",
+              "cve": "CVE-2021-44228",
+              "date_added": "2021-12-10",
+              "released_at": "2026-10-30T17:02:45.3665Z",
+              "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+              "retrieved_at": "2026-11-03T06:06:29.212Z",
+              "source_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "remediation": "Confirm the exact affected product/version and project exposure before applying the vendor guidance linked by CISA. A KEV listing does not prove this project is affected."
+        }
+      ],
+      "coverage": {
+        "checked": [
+          "Exact CVE matching in CISA official KEV mirror",
+          "Dated FIRST EPSS 30-day exploitation predictions"
+        ],
+        "not_checked": [
+          "affected package/product version matching",
+          "project exposure or compromise",
+          "missing/unknown CVE records",
+          "complete exploitation activity",
+          "severity or remediation validation"
+        ],
+        "uncertainty": "Not listed in KEV does not mean unexploited; missing EPSS is null, not zero. Source observations and probabilistic predictions are different evidence types. A stale/failed source invalidates this context review."
+      },
+      "source": {
+        "name": "CISA KEV official mirror + FIRST EPSS",
+        "endpoint": null,
+        "retrieved_at": "2026-11-03T06:06:30.051Z",
+        "pages": [
+          {
+            "sha256": "3aa9cf3c01f116362a29d111702979175453c425e3733bde80fc4f6f8e2294e5",
+            "bytes": 1826755
+          },
+          {
+            "sha256": "72bb636753818260c7ab2fa034a1d1b2f8668ca5d4e89f91aa8f5c19c4947efe",
+            "bytes": 296
+          }
+        ],
+        "queries": [
+          {
+            "cves": [
+              "CVE-2021-44228",
+              "CVE-2021-44906"
+            ],
+            "epss_url": "https://api.first.org/data/v1/epss",
+            "kev_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+          }
+        ]
+      }
+    },
+    "limitations": [
+      "Hash verification checks the saved response commitment, not advisory truth or exploitability.",
+      "Receipt validation and chain settlement verification are separate checks in the purchase evidence.",
+      "Unknown commitments containing non-integer/unsafe numbers are rejected rather than approximately serialized."
+    ]
+  },
+  "envelope": {
+    "signal_hash": "0x88c290868dc3b270991fa883a87d012442563f0bacae50996dfb7b44e2c141ab",
+    "kind": "direct_result",
+    "signal": {
+      "id": "c68b0bb9-fb6b-47e2-a95e-c068946d417e",
+      "signal_hash": "0x88c290868dc3b270991fa883a87d012442563f0bacae50996dfb7b44e2c141ab",
+      "kind": "direct_result",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "tx_hash": "0x35f4e07d1c2eb73c7e88520dcaeef06171c4f6a8bbf326a5627ca5c10e368a5e",
+      "result_id": "5212b68a-c9bd-49c1-ad81-a60ef92b70b5",
+      "created_at": "2026-11-03T06:06:30.117343Z"
+    },
+    "payload": {
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "request": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"vulnerability_context\\\",\\\"cves\\\":[\\\"CVE-2021-44228\\\",\\\"CVE-2021-44906\\\"]}\"}",
+      "response": {
+        "coverage": {
+          "checked": [
+            "Exact CVE matching in CISA official KEV mirror",
+            "Dated FIRST EPSS 30-day exploitation predictions"
+          ],
+          "not_checked": [
+            "affected package/product version matching",
+            "project exposure or compromise",
+            "missing/unknown CVE records",
+            "complete exploitation activity",
+            "severity or remediation validation"
+          ],
+          "uncertainty": "Not listed in KEV does not mean unexploited; missing EPSS is null, not zero. Source observations and probabilistic predictions are different evidence types. A stale/failed source invalidates this context review."
+        },
+        "findings": [
+          {
+            "aliases": [
+              "CVE-2021-44228"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "catalog_version": "2026.10.30",
+                "cve": "CVE-2021-44228",
+                "date_added": "2021-12-10",
+                "released_at": "2026-10-30T17:02:45.3665Z",
+                "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+                "retrieved_at": "2026-11-03T06:06:29.212Z",
+                "source_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+              }
+            ],
+            "id": "CVE-2021-44228",
+            "kind": "advisory",
+            "remediation": "Confirm the exact affected product/version and project exposure before applying the vendor guidance linked by CISA. A KEV listing does not prove this project is affected.",
+            "severity": "unknown",
+            "severity_basis": "KEV records exploitation but does not assign a project-specific severity. EPSS is a prediction, not severity or proof of compromise."
+          }
+        ],
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "issues": [
+          "CVE-2021-44228"
+        ],
+        "risk_context": [
+          {
+            "cve": "CVE-2021-44228",
+            "epss": {
+              "date": "2026-11-02",
+              "percentile": "1.000000000",
+              "score": "0.999990000"
+            },
+            "kev": {
+              "catalog_version": "2026.10.30",
+              "date_added": "2021-12-10",
+              "listed": true,
+              "ransomware_use": "Known",
+              "released_at": "2026-10-30T17:02:45.3665Z",
+              "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+              "retrieved_at": "2026-11-03T06:06:29.212Z"
+            }
+          },
+          {
+            "cve": "CVE-2021-44906",
+            "epss": {
+              "date": "2026-11-02",
+              "percentile": "0.916340000",
+              "score": "0.045810000"
+            },
+            "kev": {
+              "catalog_version": "2026.10.30",
+              "date_added": null,
+              "listed": false,
+              "ransomware_use": null,
+              "released_at": "2026-10-30T17:02:45.3665Z",
+              "required_action": null,
+              "retrieved_at": "2026-11-03T06:06:29.212Z"
+            }
+          }
+        ],
+        "source": {
+          "endpoint": null,
+          "name": "CISA KEV official mirror + FIRST EPSS",
+          "pages": [
+            {
+              "bytes": 1826755,
+              "sha256": "3aa9cf3c01f116362a29d111702979175453c425e3733bde80fc4f6f8e2294e5"
+            },
+            {
+              "bytes": 296,
+              "sha256": "72bb636753818260c7ab2fa034a1d1b2f8668ca5d4e89f91aa8f5c19c4947efe"
+            }
+          ],
+          "queries": [
+            {
+              "cves": [
+                "CVE-2021-44228",
+                "CVE-2021-44906"
+              ],
+              "epss_url": "https://api.first.org/data/v1/epss",
+              "kev_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "retrieved_at": "2026-11-03T06:06:30.051Z"
+        },
+        "status": "complete_for_supported_scope",
+        "summary": "Checked 2 exact CVE identifier(s): 1 listed in CISA KEV; 2 have FIRST EPSS predictions. Product applicability and project compromise were not checked.",
+        "target": {
+          "cves": [
+            "CVE-2021-44228",
+            "CVE-2021-44906"
+          ],
+          "kind": "vulnerability_context"
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1
+      },
+      "timestamp": "2026-11-03T06:06:30.111361722Z"
+    },
+    "result": {
+      "id": "5212b68a-c9bd-49c1-ad81-a60ef92b70b5",
+      "type": "direct",
+      "source": "user",
+      "status": "success",
+      "created_at": "2026-11-03T06:06:30.111663Z",
+      "signal_hash": "0x88c290868dc3b270991fa883a87d012442563f0bacae50996dfb7b44e2c141ab",
+      "routing_mode": "auto",
+      "question": {
+        "hash": "02c8513aa00c62e135cb27e957cdaab4754b97fc8134a5954aeba5319b738b08",
+        "text": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"vulnerability_context\\\",\\\"cves\\\":[\\\"CVE-2021-44228\\\",\\\"CVE-2021-44906\\\"]}\"}",
+        "category": "",
+        "interest_score": 0,
+        "affected_pct": 0,
+        "audience_pct": 0,
+        "source_url": ""
+      },
+      "routing": {
+        "subnet_id": "905227",
+        "subnet_name": "Evidence Security Review",
+        "miner_slug": "evidence-security-review",
+        "reasoning": "Intent: miner evidence-security-review given by the caller\nMiner: input schema v3 mapped in code to POST /review",
+        "intent": "SECURITY_REVIEW_GENERAL"
+      },
+      "execution": {
+        "result": {
+          "coverage": {
+            "checked": [
+              "Exact CVE matching in CISA official KEV mirror",
+              "Dated FIRST EPSS 30-day exploitation predictions"
+            ],
+            "not_checked": [
+              "affected package/product version matching",
+              "project exposure or compromise",
+              "missing/unknown CVE records",
+              "complete exploitation activity",
+              "severity or remediation validation"
+            ],
+            "uncertainty": "Not listed in KEV does not mean unexploited; missing EPSS is null, not zero. Source observations and probabilistic predictions are different evidence types. A stale/failed source invalidates this context review."
+          },
+          "findings": [
+            {
+              "aliases": [
+                "CVE-2021-44228"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "catalog_version": "2026.10.30",
+                  "cve": "CVE-2021-44228",
+                  "date_added": "2021-12-10",
+                  "released_at": "2026-10-30T17:02:45.3665Z",
+                  "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+                  "retrieved_at": "2026-11-03T06:06:29.212Z",
+                  "source_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+                }
+              ],
+              "id": "CVE-2021-44228",
+              "kind": "advisory",
+              "remediation": "Confirm the exact affected product/version and project exposure before applying the vendor guidance linked by CISA. A KEV listing does not prove this project is affected.",
+              "severity": "unknown",
+              "severity_basis": "KEV records exploitation but does not assign a project-specific severity. EPSS is a prediction, not severity or proof of compromise."
+            }
+          ],
+          "intent": "SECURITY_REVIEW_GENERAL",
+          "intent_schema_version": 3,
+          "issues": [
+            "CVE-2021-44228"
+          ],
+          "risk_context": [
+            {
+              "cve": "CVE-2021-44228",
+              "epss": {
+                "date": "2026-11-02",
+                "percentile": "1.000000000",
+                "score": "0.999990000"
+              },
+              "kev": {
+                "catalog_version": "2026.10.30",
+                "date_added": "2021-12-10",
+                "listed": true,
+                "ransomware_use": "Known",
+                "released_at": "2026-10-30T17:02:45.3665Z",
+                "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+                "retrieved_at": "2026-11-03T06:06:29.212Z"
+              }
+            },
+            {
+              "cve": "CVE-2021-44906",
+              "epss": {
+                "date": "2026-11-02",
+                "percentile": "0.916340000",
+                "score": "0.045810000"
+              },
+              "kev": {
+                "catalog_version": "2026.10.30",
+                "date_added": null,
+                "listed": false,
+                "ransomware_use": null,
+                "released_at": "2026-10-30T17:02:45.3665Z",
+                "required_action": null,
+                "retrieved_at": "2026-11-03T06:06:29.212Z"
+              }
+            }
+          ],
+          "source": {
+            "endpoint": null,
+            "name": "CISA KEV official mirror + FIRST EPSS",
+            "pages": [
+              {
+                "bytes": 1826755,
+                "sha256": "3aa9cf3c01f116362a29d111702979175453c425e3733bde80fc4f6f8e2294e5"
+              },
+              {
+                "bytes": 296,
+                "sha256": "72bb636753818260c7ab2fa034a1d1b2f8668ca5d4e89f91aa8f5c19c4947efe"
+              }
+            ],
+            "queries": [
+              {
+                "cves": [
+                  "CVE-2021-44228",
+                  "CVE-2021-44906"
+                ],
+                "epss_url": "https://api.first.org/data/v1/epss",
+                "kev_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+              }
+            ],
+            "retrieved_at": "2026-11-03T06:06:30.051Z"
+          },
+          "status": "complete_for_supported_scope",
+          "summary": "Checked 2 exact CVE identifier(s): 1 listed in CISA KEV; 2 have FIRST EPSS predictions. Product applicability and project compromise were not checked.",
+          "target": {
+            "cves": [
+              "CVE-2021-44228",
+              "CVE-2021-44906"
+            ],
+            "kind": "vulnerability_context"
+          },
+          "verdict": "Needs changes",
+          "vulnerability_count": 1
+        },
+        "cost_usd": 0.01,
+        "duration_ms": 3118,
+        "timestamp": "2026-11-03T06:06:30.111361722Z"
+      }
+    },
+    "verification": {
+      "algorithm": "keccak256",
+      "commitment": "payload",
+      "verified": true
+    }
+  }
+}

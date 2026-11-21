@@ -1,0 +1,3 @@
+{
+  "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"external_content\",\"approval\":\"unknown\",\"impact\":\"destructive\",\"scope\":\"workspace\",\"execution\":\"shell\",\"code_origin\":\"unverified_remote\",\"data_classes\":[\"public\"]}}"
+}

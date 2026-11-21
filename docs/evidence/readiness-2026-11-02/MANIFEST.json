@@ -1,0 +1,110 @@
+[
+  {
+    "file": "SECURITY_REVIEW_GENERAL-miners.headers",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/intents/SECURITY_REVIEW_GENERAL/miners",
+    "method": "GET",
+    "sha256": "dffdecfccacf117fea5d1f3a0b78add1d5a7cae26796c205e91347c4f4f62e75"
+  },
+  {
+    "file": "SECURITY_REVIEW_GENERAL-miners.json",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/intents/SECURITY_REVIEW_GENERAL/miners",
+    "method": "GET",
+    "sha256": "e8a4047a6322ee78b789ee933f4f0ea3e2c224a57ffddab486a3648cf6c2aa2e"
+  },
+  {
+    "file": "SECURITY_REVIEW_GENERAL-scoring.headers",
+    "url": "https://devnode.telegraphprotocol.com/api/wasm?resolve=SECURITY_REVIEW_GENERAL",
+    "method": "GET",
+    "sha256": "912fc872b6b24907959b1814fde85bc7d2efcb13b0a4a3f83e493bf752b1c537"
+  },
+  {
+    "file": "SECURITY_REVIEW_GENERAL-scoring.json",
+    "url": "https://devnode.telegraphprotocol.com/api/wasm?resolve=SECURITY_REVIEW_GENERAL",
+    "method": "GET",
+    "sha256": "7ff1a4a67a4bbb6b8947fbd8fdf77780dd778272e0a0426911f2c32272cade02"
+  },
+  {
+    "file": "SECURITY_REVIEW_GENERAL.headers",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/intents/SECURITY_REVIEW_GENERAL",
+    "method": "GET",
+    "sha256": "158b85ccc86f3ce774e3e64a905efa1fafaa6e33080313aeb4427c8c5fe68bd1"
+  },
+  {
+    "file": "SECURITY_REVIEW_GENERAL.json",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/intents/SECURITY_REVIEW_GENERAL",
+    "method": "GET",
+    "sha256": "cdbf15938fd47e7f588749f3fbb2d3afc97e6131d60a53873ac21c1747db5c93"
+  },
+  {
+    "file": "evalpool-security.headers",
+    "url": "https://devnode.telegraphprotocol.com/api/evalpool/status?intent_id=SECURITY_REVIEW_GENERAL",
+    "method": "GET",
+    "sha256": "cfd89879a7299ce6298d5e64b3285fd6c235a1a14bf08f9dd80c4b56e90e46ff"
+  },
+  {
+    "file": "evalpool-security.json",
+    "url": "https://devnode.telegraphprotocol.com/api/evalpool/status?intent_id=SECURITY_REVIEW_GENERAL",
+    "method": "GET",
+    "sha256": "a75299e3b94613e69e6a47c24d46a2802b2a8b1c1c6244a1a1f5aa326c8e95d6"
+  },
+  {
+    "file": "leaderboard.headers",
+    "url": "https://devnode.telegraphprotocol.com/leaderboard/miners",
+    "method": "GET",
+    "sha256": "7c11cdd99ba5938589ec52fe769502ef09f6121117edb84bf4519406d0f661f5"
+  },
+  {
+    "file": "leaderboard.json",
+    "url": "https://devnode.telegraphprotocol.com/leaderboard/miners",
+    "method": "GET",
+    "sha256": "fb9e99b9f50ba873f01dd59ae69318faaeabe97354ba28c388888248a939a448"
+  },
+  {
+    "file": "miners.headers",
+    "url": "https://devnode.telegraphprotocol.com/api/miners",
+    "method": "GET",
+    "sha256": "dc951ab1cfd6437024e6647d8fd44b596765732b7ba2c090442fa5dc7cd0b43e"
+  },
+  {
+    "file": "miners.json",
+    "url": "https://devnode.telegraphprotocol.com/api/miners",
+    "method": "GET",
+    "sha256": "15afa0f36842123edc723f231f8abf3b15c5ad342eb4f35be4722cd9f9bd8fb3"
+  },
+  {
+    "file": "security-invalid.headers",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/ask",
+    "method": "POST",
+    "sha256": "0b66622c592621c9d5e1df836dc933f8541815ba7c47508c99c65a66edc71852"
+  },
+  {
+    "file": "security-invalid.json",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/ask",
+    "method": "POST",
+    "sha256": "6274730f8c81ba5c2bdc5314e6c138464f99b76126135a61151c5e5ea98b9c5a"
+  },
+  {
+    "file": "security-quote.headers",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/ask",
+    "method": "POST",
+    "sha256": "8fce8a754763aa218269952c77048bfa489614c9e4e58c0d458c48d3e1f4f6b5"
+  },
+  {
+    "file": "security-quote.json",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/ask",
+    "method": "POST",
+    "sha256": "7e0303aa5ec915797e850b311d0c56ff7e8d62fb48cfa34e492deb45997a5caf"
+  },
+  {
+    "file": "telegraph-intents.headers",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/intents",
+    "method": "GET",
+    "sha256": "44b796bd7cf1f2e3e98525022566b1b9638c01a2cef44c2b442a1dfd75f3bc69"
+  },
+  {
+    "file": "telegraph-intents.json",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/intents",
+    "method": "GET",
+    "sha256": "7d3802458baa6a08f793b4be1c3535fe0ae7341a5dc09342734ccfe675860257"
+  }
+]

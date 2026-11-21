@@ -1,0 +1,203 @@
+{
+  "checked_at": "2026-11-03T07:19:16.224Z",
+  "node": "v22.23.1",
+  "passed": true,
+  "method": "Compiled Node HTTP server on ephemeral localhost port; real OSV request; offline recomputation of two historical paid commitments. No wallet, API key or payment.",
+  "observations": [
+    {
+      "name": "resolved-lockfile",
+      "http_status": 200,
+      "expected_count": 2,
+      "actual_count": 2,
+      "passed": true
+    },
+    {
+      "name": "typescript-shell",
+      "http_status": 200,
+      "expected_count": 1,
+      "actual_count": 1,
+      "passed": true
+    },
+    {
+      "name": "typescript-benign",
+      "http_status": 200,
+      "expected_count": 0,
+      "actual_count": 0,
+      "passed": true
+    },
+    {
+      "name": "raw-workflow",
+      "http_status": 200,
+      "expected_count": 5,
+      "actual_count": 5,
+      "passed": true
+    },
+    {
+      "name": "raw-workflow-benign",
+      "http_status": 200,
+      "expected_count": 0,
+      "actual_count": 0,
+      "passed": true
+    },
+    {
+      "name": "vulnerable-package",
+      "http_status": 200,
+      "expected_count": 1,
+      "actual_count": 1,
+      "passed": true
+    },
+    {
+      "name": "tls-risk",
+      "http_status": 200,
+      "expected_count": 1,
+      "actual_count": 1,
+      "passed": true
+    },
+    {
+      "name": "benign-config",
+      "http_status": 200,
+      "expected_count": 0,
+      "actual_count": 0,
+      "passed": true
+    },
+    {
+      "name": "unsupported-target",
+      "http_status": 422,
+      "expected_count": null,
+      "actual_count": null,
+      "passed": true
+    },
+    {
+      "name": "project-triage",
+      "http_status": 200,
+      "passed": true,
+      "canonical_finding_count": 21,
+      "priorities": [
+        {
+          "asset_id": "public-api",
+          "priority": "urgent_review",
+          "finding_id": "CVE-2021-44228"
+        },
+        {
+          "asset_id": "public-api",
+          "priority": "high_review",
+          "finding_id": "CVE-2021-45046"
+        },
+        {
+          "asset_id": "public-api",
+          "priority": "high_review",
+          "finding_id": "CVE-2021-45105"
+        },
+        {
+          "asset_id": "public-api",
+          "priority": "review",
+          "finding_id": "CVE-2021-44832"
+        },
+        {
+          "asset_id": "public-api",
+          "priority": "review",
+          "finding_id": "CVE-2025-68161"
+        },
+        {
+          "asset_id": "public-api",
+          "priority": "review",
+          "finding_id": "CVE-2026-34477"
+        },
+        {
+          "asset_id": "public-api",
+          "priority": "review",
+          "finding_id": "CVE-2026-34479"
+        },
+        {
+          "asset_id": "public-api",
+          "priority": "review",
+          "finding_id": "CVE-2026-34480"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2022-29248"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2022-31042"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2022-31090"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2022-31091"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-55568"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-55767"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-59883"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-67339"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-67353"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-67354"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-67355"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-69245"
+        },
+        {
+          "asset_id": "php-client",
+          "priority": "needs_context",
+          "finding_id": "CVE-2026-69246"
+        }
+      ]
+    },
+    {
+      "name": "historical-paid-own-integrity",
+      "passed": true,
+      "signal_hash": "0xebd13d8f5331daa04219d1386eccaab002933b3399d17c5ef317178d2c7232a5",
+      "canonical_differences": []
+    },
+    {
+      "name": "historical-paid-own-benign-integrity",
+      "passed": true,
+      "signal_hash": "0x056a7b9ebcd09e287199800bddeb7f69556045e86c974307cfa4619e6e414213",
+      "canonical_differences": [
+        "issues"
+      ]
+    }
+  ],
+  "limitations": [
+    "Operator-run reproducibility check, not independent external assessment.",
+    "Historical commitments prove integrity of saved reports, not current hosted scope or a new purchase.",
+    "The Node engine retains extended offline coverage; public Worker admission is separately verified with worker:smoke."
+  ]
+}

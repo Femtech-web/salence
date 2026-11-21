@@ -1,0 +1,88 @@
+{
+  "checked_at": "2026-11-03T00:14:02.737848+00:00",
+  "release_status": "ready_for_reviewer_use_within_current_bounded_scope",
+  "hosting_blocker_resolved": true,
+  "configured_cpu_ms": 1000,
+  "deployment_version": "767fe5c5-4551-48eb-89af-b48c2d6fef51",
+  "scope": {
+    "hosted": [
+      "one exact npm version",
+      "normalized deployment_config"
+    ],
+    "local_only": [
+      "JavaScript",
+      "dependency manifests"
+    ],
+    "target_chars": 1024,
+    "source_pages": 1,
+    "source_bytes": 16384,
+    "advisory_records": 8
+  },
+  "registration": {
+    "id": 4892,
+    "routing_id": 905227,
+    "activation_verified": true,
+    "yaml_sha256": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+    "yaml_unchanged": true
+  },
+  "validation": {
+    "engineering_tests_passed": 57,
+    "typecheck_passed": true,
+    "build_passed": true,
+    "public_smoke_passed": true,
+    "public_smoke_probes": 9,
+    "load_total_requests": 69,
+    "load_normal_requests": 49,
+    "load_normal_expectations_matched": 49,
+    "recovery_passed": true,
+    "cpu_quantiles_by_group": [
+      {
+        "status": "success",
+        "cpu_ms": {
+          "cpuTimeP50": 1.386,
+          "cpuTimeP95": 8.725,
+          "cpuTimeP99": 12.796
+        }
+      }
+    ],
+    "adaptive_runtime_errors": 0,
+    "adaptive_request_count": 78
+  },
+  "prior_validation": {
+    "evidence": "docs/evidence/release-readiness-2026-11-02.json",
+    "stable_ten_minute_probes": 69,
+    "stable_ten_minute_passed": 69,
+    "paid_delivery": {
+      "delivered": true,
+      "canonical_fields_valid": true,
+      "amount_uusdc": "10000",
+      "receipt_registration": "4892",
+      "onchain_transfer_verified": true,
+      "settlement_tx": "0x06dee36d288952980c28f481cc5c711486b1a7686d760bc89d724a62ae6eee51",
+      "signal_hash": "0x5947718c2f740018a600776f02ebd36cc3962112dd7feb7ec1a0851702c3f3db",
+      "signal_commitment_verified": true,
+      "canonical_differences": []
+    },
+    "clean_operator_reviewer_acceptance": {
+      "operator_run_passed": true,
+      "independent_external_review_performed": false,
+      "clean_export_excluded_private_data": true
+    }
+  },
+  "evidence_files": [
+    "docs/evidence/cloudflare-hosting-settings-paid-2026-11-03.json",
+    "docs/evidence/cloudflare-load-paid-2026-11-03.json",
+    "docs/evidence/cloudflare-metrics-paid-2026-11-03.json",
+    "docs/evidence/telegraph-activation-paid-2026-11-03.json",
+    "docs/evidence/cloudflare-smoke-2026-11-03.json"
+  ],
+  "limitations": [
+    "Ready for the current exact-package/configuration scope only; JavaScript/manifests remain local-only.",
+    "Sampled CPU percentiles demonstrate measured headroom, not a worst-case guarantee.",
+    "Adaptive totals may be sampled/delayed and include smoke/configuration traffic; exact load count is 69.",
+    "No new paid request was made for this CPU-only change; previous genuine paid delivery and commitment evidence is retained.",
+    "Canonical empty-result conversion remains partial; original report access preserves honest null/empty semantics.",
+    "No long-term uptime SLO, independent human audit, third-party adoption or monthly billing cap is claimed.",
+    "A live edge 429 transition remains unverified."
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "checked_at": "2026-11-02T15:22:44.673Z",
+  "source_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x056a7b9ebcd09e287199800bddeb7f69556045e86c974307cfa4619e6e414213",
+  "purchase_evidence": "docs/evidence/telegraph-security-preflight-own-benign-2026-11-02.json",
+  "verification": {
+    "signal_hash": "0x056a7b9ebcd09e287199800bddeb7f69556045e86c974307cfa4619e6e414213",
+    "commitment_verified": true,
+    "purchase_identity_and_request_matched": true,
+    "settlement_hash_matched": true,
+    "canonical_differences": [
+      "issues"
+    ],
+    "raw_report": {
+      "status": "complete_for_supported_scope",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "intent_schema_version": 3,
+      "target": {
+        "bytes": 16,
+        "kind": "javascript",
+        "sha256": "6118d2677ebc259474c94251df9d152ac9b368a20833f90eb3c95219c91f04c5"
+      },
+      "verdict": null,
+      "vulnerability_count": 0,
+      "issues": [],
+      "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+      "findings": [],
+      "coverage": {
+        "checked": [
+          "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+        ],
+        "not_checked": [
+          "full data-flow or exploitability analysis",
+          "credential scanning",
+          "dependency advisories",
+          "repository-wide analysis",
+          "execution or runtime verification"
+        ],
+        "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+      },
+      "source": {
+        "name": "Built-in deterministic rules v1",
+        "endpoint": null,
+        "retrieved_at": "2026-11-02T15:09:15.748Z",
+        "pages": [],
+        "queries": []
+      }
+    },
+    "limitations": [
+      "Hash verification checks the saved response commitment, not advisory truth or exploitability.",
+      "Receipt validation and chain settlement verification are separate checks in the purchase evidence.",
+      "Unknown commitments containing non-integer/unsafe numbers are rejected rather than approximately serialized."
+    ]
+  },
+  "envelope": {
+    "signal_hash": "0x056a7b9ebcd09e287199800bddeb7f69556045e86c974307cfa4619e6e414213",
+    "kind": "direct_result",
+    "signal": {
+      "id": "d0af0d84-b65f-41ed-b9ce-6848c45d5101",
+      "signal_hash": "0x056a7b9ebcd09e287199800bddeb7f69556045e86c974307cfa4619e6e414213",
+      "kind": "direct_result",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "tx_hash": "0x3752f78253fe672ffabfd8df6e52082d9643dac5c1e4758dea8657998185d550",
+      "result_id": "4faed967-54ea-4bec-9752-3d872ccbf963",
+      "created_at": "2026-11-02T15:09:15.768256Z"
+    },
+    "payload": {
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "request": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"javascript\\\",\\\"code\\\":\\\"const value = 1;\\\"}\"}",
+      "response": {
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "findings": [],
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "issues": [],
+        "source": {
+          "endpoint": null,
+          "name": "Built-in deterministic rules v1",
+          "pages": [],
+          "queries": [],
+          "retrieved_at": "2026-11-02T15:09:15.748Z"
+        },
+        "status": "complete_for_supported_scope",
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "target": {
+          "bytes": 16,
+          "kind": "javascript",
+          "sha256": "6118d2677ebc259474c94251df9d152ac9b368a20833f90eb3c95219c91f04c5"
+        },
+        "verdict": null,
+        "vulnerability_count": 0
+      },
+      "timestamp": "2026-11-02T15:09:15.763909763Z"
+    },
+    "result": {
+      "id": "4faed967-54ea-4bec-9752-3d872ccbf963",
+      "type": "direct",
+      "source": "user",
+      "status": "success",
+      "created_at": "2026-11-02T15:09:15.7641Z",
+      "signal_hash": "0x056a7b9ebcd09e287199800bddeb7f69556045e86c974307cfa4619e6e414213",
+      "routing_mode": "auto",
+      "question": {
+        "hash": "382fbf4807bdd6f25f142f32159a7306e3cd433989e0adced8606c92520f3ae0",
+        "text": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"javascript\\\",\\\"code\\\":\\\"const value = 1;\\\"}\"}",
+        "category": "",
+        "interest_score": 0,
+        "affected_pct": 0,
+        "audience_pct": 0,
+        "source_url": ""
+      },
+      "routing": {
+        "subnet_id": "905227",
+        "subnet_name": "Evidence Security Review",
+        "miner_slug": "evidence-security-review",
+        "reasoning": "Intent: miner evidence-security-review given by the caller\nMiner: input schema v3 mapped in code to POST /review",
+        "intent": "SECURITY_REVIEW_GENERAL"
+      },
+      "execution": {
+        "result": {
+          "coverage": {
+            "checked": [
+              "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+            ],
+            "not_checked": [
+              "full data-flow or exploitability analysis",
+              "credential scanning",
+              "dependency advisories",
+              "repository-wide analysis",
+              "execution or runtime verification"
+            ],
+            "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+          },
+          "findings": [],
+          "intent": "SECURITY_REVIEW_GENERAL",
+          "intent_schema_version": 3,
+          "issues": [],
+          "source": {
+            "endpoint": null,
+            "name": "Built-in deterministic rules v1",
+            "pages": [],
+            "queries": [],
+            "retrieved_at": "2026-11-02T15:09:15.748Z"
+          },
+          "status": "complete_for_supported_scope",
+          "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+          "target": {
+            "bytes": 16,
+            "kind": "javascript",
+            "sha256": "6118d2677ebc259474c94251df9d152ac9b368a20833f90eb3c95219c91f04c5"
+          },
+          "verdict": null,
+          "vulnerability_count": 0
+        },
+        "cost_usd": 0.01,
+        "duration_ms": 158,
+        "timestamp": "2026-11-02T15:09:15.763909763Z"
+      }
+    },
+    "verification": {
+      "algorithm": "keccak256",
+      "commitment": "payload",
+      "verified": true
+    }
+  }
+}

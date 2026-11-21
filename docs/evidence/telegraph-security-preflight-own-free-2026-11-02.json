@@ -1,0 +1,753 @@
+{
+  "state": "delivered_with_receipt",
+  "live_activation": {
+    "checked_at": "2026-11-02T21:04:24.523Z",
+    "registration_id": 4892,
+    "activation_status": "active",
+    "yaml_hash": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7"
+  },
+  "checked_at": "2026-11-02T21:04:25.966Z",
+  "chain_id": 11155111,
+  "request_url": "https://devnode.telegraphprotocol.com/engine/v1/ask/905227",
+  "requested_miner_id": 905227,
+  "request": {
+    "intent": "SECURITY_REVIEW_GENERAL",
+    "params": {
+      "target": "npm:minimist@1.2.5"
+    }
+  },
+  "request_sha256": "f7dd8cafc984b9b10a0f140411018ed509bfb10c7da39c0b64ec0f2c5cd3a958",
+  "schema": {
+    "class": "judgment",
+    "intent_id": "SECURITY_REVIEW_GENERAL",
+    "intent_name": "SECURITY_REVIEW_GENERAL",
+    "miner_count": 24,
+    "miners": [
+      {
+        "id": "190050",
+        "name": "Secrev Osv Ghsa",
+        "slug": "secrev-osv-ghsa",
+        "description": "Semantic V2 miner for SECURITY_REVIEW. Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations. Capture pin answers: Must list known security vulnerabilities for the package/version asked.",
+        "base_url": "https://api.osv.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "190052",
+        "name": "Secrev Pypi",
+        "slug": "secrev-pypi",
+        "description": "Semantic V2 miner for SECURITY_REVIEW. Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations. Capture pin answers: Must list known security vulnerabilities for the package/version asked.",
+        "base_url": "https://pypi.org",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77010",
+        "name": "deps.dev Package Review",
+        "slug": "secrev-deps",
+        "description": "deps.dev package version metadata for review. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://deps.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "731001",
+        "name": "PR Guard Sentinel (code and dependency security review)",
+        "slug": "pr-guard-sentinel",
+        "description": "Deterministic security review for code, diffs and package versions. /review scans code or a unified diff with rule families for SQL and OS command injection, eval, unsafe deserialization, disabled TLS verification, path traversal, SSRF, XSS, weak hashes, debug mode and hardcoded secrets, and reports each finding with line, CWE, severity and fix. Any package@version named in the request is checked against OSV. /package returns the known vulnerabilities of one package version (npm, PyPI, Go, crates.io, Maven, RubyGems, NuGet, Packagist) with severity, CVSS and fixed versions. No model in the loop: the same input always gets the same answer.\n",
+        "base_url": "https://pr-guard-sentinel.pr-guard.workers.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "302",
+        "name": "ChainSight — On-Chain Intelligence Hub",
+        "slug": "chainsight-oracle",
+        "description": "A single authoritative oracle for real-time on-chain and market intelligence: crypto prices, market cap and volume, DeFi TVL, fiat exchange rates, network gas prices, wallet balances and transaction lookups across Ethereum and Base. Every answer is number-first, canonical and independently reproducible — sourced from professional public feeds (CoinGecko, DefiLlama, public RPC, exchange-rate feeds) and recorded on Telegraph as a hashed, verifiable signal. Purpose-built for trading, risk and analytics agents that need one reliable endpoint for the full on-chain data surface. Accepts explicit params or a plain-language question and returns the exact figure with a concise statement.\n",
+        "base_url": "https://hub.shadrakbessanh.me",
+        "capabilities": [
+          "ACADEMIC_SEARCH_GENERAL",
+          "AGENT_TASK_GENERAL",
+          "AIR_QUALITY_INDEX_GENERAL",
+          "AI_TEXT_DETECTION_GENERAL",
+          "API_HEALTH_CHECK_GENERAL",
+          "ASSET_RESERVE_ATTESTATION_GENERAL",
+          "B2B_IDENTITY_ENRICHMENT_GENERAL",
+          "CARRIER_SERVICEABILITY_GENERAL",
+          "CHATBOT_CONVERSATION_GENERAL",
+          "CHAT_COMPLETION_GENERAL",
+          "CLOUD_RESOURCE_USAGE_GENERAL",
+          "CODE_GENERATION_GENERAL",
+          "CODE_PATCH_VERIFY_GENERAL",
+          "CODE_REVIEW_GENERAL",
+          "COMMERCE_PURCHASE_VERIFY_GENERAL",
+          "CONTENT_EXTRACTION_GENERAL",
+          "CONTENT_MODERATION_GENERAL",
+          "CONTENT_VERIFICATION_GENERAL",
+          "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+          "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+          "CRYPTO_PRICE_USD",
+          "CRYPTO_TRANSFER_VERIFY_GENERAL",
+          "CRYPTO_YIELD_RATE_GENERAL",
+          "CURRENCY_EXCHANGE_CONVERT",
+          "CUSTOMER_TICKET_RESOLUTION_GENERAL",
+          "CVE_LOOKUP_CVSS",
+          "DATACENTER_TELEMETRY_VERIFY_GENERAL",
+          "DEEPFAKE_DETECTION_GENERAL",
+          "DNS_RECORD_LOOKUP_GENERAL",
+          "DOCUMENT_AUTHENTICITY_GENERAL",
+          "EMAIL_SECURITY_GENERAL",
+          "ENTITY_EXTRACTION_GENERAL",
+          "EVENT_OUTCOME_RESOLUTION_GENERAL",
+          "FACT_CHECK_GENERAL",
+          "FINANCIAL_DATA_GENERAL",
+          "FRAUD_DETECTION_GENERAL",
+          "FRAUD_RISK_GENERAL",
+          "FX_NOW_CAD",
+          "FX_NOW_EUR",
+          "FX_NOW_SEK",
+          "GAS_PRICE_GENERAL",
+          "GRAMMAR_SPELL_CHECK_GENERAL",
+          "GRID_POWER_PRICE_GENERAL",
+          "IMAGE_CAPTIONING_GENERAL",
+          "IMAGE_VERIFICATION_GENERAL",
+          "IP_GEOLOCATION_GENERAL",
+          "KEYWORD_EXTRACTION_GENERAL",
+          "LANGUAGE_GENERATION_GENERAL",
+          "LANGUAGE_TRANSLATION_GENERAL",
+          "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "LIVE_PORT_CONGESTION_GENERAL",
+          "LIVE_SHELF_PRICE_GENERAL",
+          "LLM_OUTPUT_EVALUATION_GENERAL",
+          "LOAN_INTEREST_RATE_QUOTE_GENERAL",
+          "MACRO_ECONOMIC_INDICATOR_GENERAL",
+          "MEDIA_AUTHENTICITY_CHECK_GENERAL",
+          "MEDIA_FORENSIC_VERIFY_GENERAL",
+          "MINING_HASHPRICE_VERIFY_GENERAL",
+          "NEWS_HEADLINES_GENERAL",
+          "NEWS_SEARCH_GENERAL",
+          "ONCHAIN_METRIC_VERIFY_GENERAL",
+          "ONCHAIN_TX_LOOKUP_GENERAL",
+          "PACKAGE_STATUS_GENERAL",
+          "PAYMENT_METHOD_VERIFY_GENERAL",
+          "PRODUCT_AUTHENTICITY_GENERAL",
+          "QUESTION_ANSWERING_GENERAL",
+          "REGRESSION_VERIFY_GENERAL",
+          "REGULATORY_FILING_MONITOR_GENERAL",
+          "RESEARCH_QUERY_GENERAL",
+          "RESEARCH_SYNTHESIS_GENERAL",
+          "ROUTE_ETA_GENERAL",
+          "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
+          "SECURITY_REVIEW_GENERAL",
+          "SEMANTIC_SIMILARITY_GENERAL",
+          "SENSOR_TELEMETRY_VERIFY_GENERAL",
+          "SENTIMENT_ANALYSIS_GENERAL",
+          "SERVER_UPTIME_MONITOR_GENERAL",
+          "SHIPMENT_DELAY_RISK_GENERAL",
+          "SHIP_RATE_ETA_GENERAL",
+          "SKU_IN_STOCK_GENERAL",
+          "SLA_COMPLIANCE_GENERAL",
+          "SMART_CONTRACT_AUDIT_GENERAL",
+          "SOCIAL_BOT_DETECTION_GENERAL",
+          "SSL_VERIFICATION_CERT",
+          "STOCK_PRICE_US_EQUITY",
+          "STORM_ALERT_GENERAL",
+          "TASK_EXECUTION_QUALITY_GENERAL",
+          "TELEGRAPH_KNOWLEDGE_GENERAL",
+          "TEXT_AUTHENTICITY_CHECK_GENERAL",
+          "TEXT_CLASSIFICATION_GENERAL",
+          "TEXT_GENERATION_GENERAL",
+          "TEXT_SUMMARIZATION_GENERAL",
+          "THREAT_INTELLIGENCE_INDICATOR",
+          "THREAT_IP_REPUTATION_GENERAL",
+          "TOKEN_HOLDER_COUNT_GENERAL",
+          "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "TRANSACTION_RISK_GENERAL",
+          "TRAVEL_DISRUPTION_GENERAL",
+          "TVL_LOOKUP_GENERAL",
+          "URL_SAFE_GENERAL",
+          "URL_SCAN_VERDICT",
+          "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+          "VENDOR_VERIFY_GENERAL",
+          "VESSEL_TELEMETRY_VERIFY_GENERAL",
+          "VIDEO_VERIFICATION_GENERAL",
+          "VULNERABILITY_TRIAGE_GENERAL",
+          "WALLET_BALANCE_CHECK_GENERAL",
+          "WAREHOUSE_INVENTORY_GENERAL",
+          "WASH_TRADING_DETECTION_GENERAL",
+          "WEATHER_CHECK_TEMPERATURE",
+          "WEATHER_FORECAST_GENERAL",
+          "WEATHER_FORECAST_VERIFY_GENERAL",
+          "WEB_SEARCH_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77001",
+        "name": "OSV Security Review by ID",
+        "slug": "secrev-osv-id",
+        "description": "OSV vulnerability by id for security review. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://api.osv.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "190049",
+        "name": "Secrev Osv Cve",
+        "slug": "secrev-osv-cve",
+        "description": "Semantic V2 miner for SECURITY_REVIEW. Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations. Capture pin answers: Must list known security vulnerabilities for the package/version asked.",
+        "base_url": "https://api.osv.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "5530",
+        "name": "Telegraph Verity Intelligence",
+        "slug": "telegraph-verity-intelligence",
+        "description": "Evidence-grounded intelligence provider for research, content verification, media authenticity, and cybersecurity analysis.\n",
+        "base_url": "https://telegraph-verity-intelligence-api.onrender.com",
+        "capabilities": [
+          "FACT_CHECK_GENERAL",
+          "RESEARCH_QUERY_GENERAL",
+          "RESEARCH_SYNTHESIS_GENERAL",
+          "NEWS_HEADLINES_GENERAL",
+          "NEWS_SEARCH_GENERAL",
+          "WEB_SEARCH_GENERAL",
+          "TWITTER_SEARCH_GENERAL",
+          "SENTIMENT_ANALYSIS_GENERAL",
+          "ONCHAIN_METRIC_VERIFY_GENERAL",
+          "SLA_COMPLIANCE_GENERAL",
+          "ACADEMIC_SEARCH_GENERAL",
+          "CONTENT_EXTRACTION_GENERAL",
+          "CONTENT_VERIFICATION_GENERAL",
+          "TEXT_AUTHENTICITY_CHECK_GENERAL",
+          "AI_TEXT_DETECTION_GENERAL",
+          "DEEPFAKE_DETECTION_GENERAL",
+          "MEDIA_AUTHENTICITY_CHECK_GENERAL",
+          "IMAGE_VERIFICATION_GENERAL",
+          "VIDEO_VERIFICATION_GENERAL",
+          "CONTENT_MODERATION_GENERAL",
+          "URL_SCAN_VERDICT",
+          "EMAIL_SECURITY_GENERAL",
+          "MALWARE_DETECTION_HASH",
+          "CVE_LOOKUP_CVSS",
+          "SSL_VERIFICATION_CERT",
+          "DNS_RECORD_LOOKUP_GENERAL",
+          "CODE_REVIEW_GENERAL",
+          "URL_SAFE_GENERAL",
+          "THREAT_IP_REPUTATION_GENERAL",
+          "THREAT_INTELLIGENCE_INDICATOR",
+          "PLAGIARISM_DETECTION_GENERAL",
+          "SECURITY_REVIEW_GENERAL",
+          "REGRESSION_VERIFY_GENERAL",
+          "CODE_PATCH_VERIFY_GENERAL",
+          "VULNERABILITY_TRIAGE_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "9002",
+        "name": "TxLens",
+        "slug": "txlens",
+        "description": "TxLens provides live, verifiable answers to on-chain and market questions from authoritative sources. Covering 72 intents across blockchain, finance, weather, content, security, and general intelligence domains—each answer includes source attribution and fetch timestamps for transparency.\n",
+        "base_url": "https://telegraph-onchain-tx-lookup-miner.onrender.com",
+        "capabilities": [
+          "ONCHAIN_TX_LOOKUP_GENERAL",
+          "GAS_PRICE_GENERAL",
+          "WALLET_BALANCE_CHECK_GENERAL",
+          "TOKEN_HOLDER_COUNT_GENERAL",
+          "TVL_LOOKUP_GENERAL",
+          "CRYPTO_PRICE_USD",
+          "STOCK_PRICE_US_EQUITY",
+          "SSL_VERIFICATION_CERT",
+          "WEATHER_FORECAST_GENERAL",
+          "STORM_ALERT_GENERAL",
+          "IP_GEOLOCATION_GENERAL",
+          "ACADEMIC_SEARCH_GENERAL",
+          "FRAUD_DETECTION_GENERAL",
+          "WEB_SEARCH_GENERAL",
+          "CONTENT_EXTRACTION_GENERAL",
+          "TEXT_CLASSIFICATION_GENERAL",
+          "TEXT_GENERATION_GENERAL",
+          "LANGUAGE_GENERATION_GENERAL",
+          "RESEARCH_SYNTHESIS_GENERAL",
+          "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+          "EVENT_OUTCOME_RESOLUTION_GENERAL",
+          "WEATHER_CHECK_TEMPERATURE",
+          "LANGUAGE_TRANSLATION_GENERAL",
+          "CHAT_COMPLETION_GENERAL",
+          "NEWS_SEARCH_GENERAL",
+          "NEWS_HEADLINES_GENERAL",
+          "FACT_CHECK_GENERAL",
+          "SENTIMENT_ANALYSIS_GENERAL",
+          "CONTENT_MODERATION_GENERAL",
+          "CVE_LOOKUP_CVSS",
+          "TELEGRAPH_KNOWLEDGE_GENERAL",
+          "TEXT_SUMMARIZATION_GENERAL",
+          "CHATBOT_CONVERSATION_GENERAL",
+          "SEMANTIC_SIMILARITY_GENERAL",
+          "GRAMMAR_SPELL_CHECK_GENERAL",
+          "AI_TEXT_DETECTION_GENERAL",
+          "RESEARCH_QUERY_GENERAL",
+          "THREAT_INTELLIGENCE_INDICATOR",
+          "PACKAGE_STATUS_GENERAL",
+          "URL_SCAN_VERDICT",
+          "CURRENCY_EXCHANGE_CONVERT",
+          "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "VULNERABILITY_TRIAGE_GENERAL",
+          "SPORTS_SCORE_GENERAL",
+          "GAME_RESULT_GENERAL",
+          "ROUTE_ETA_GENERAL",
+          "REGULATORY_FILING_MONITOR_GENERAL",
+          "CREDIT_SCORE_VERIFY_GENERAL",
+          "MACRO_ECONOMIC_INDICATOR_GENERAL",
+          "WEATHER_FORECAST_VERIFY_GENERAL",
+          "CUSTOMER_TICKET_RESOLUTION_GENERAL",
+          "RETURN_POLICY_VERIFY_GENERAL",
+          "TASK_EXECUTION_QUALITY_GENERAL",
+          "CARRIER_SERVICEABILITY_GENERAL",
+          "DELIVERY_WINDOW_VERIFY_GENERAL",
+          "PAYMENT_METHOD_VERIFY_GENERAL",
+          "INVOICE_LEDGER_RECONCILE_GENERAL",
+          "URL_SAFE_GENERAL",
+          "MALWARE_DETECTION_HASH",
+          "DNS_RECORD_LOOKUP_GENERAL",
+          "THREAT_IP_REPUTATION_GENERAL",
+          "FX_NOW_CAD",
+          "FX_NOW_EUR",
+          "FX_NOW_SEK",
+          "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "EMAIL_SECURITY_GENERAL",
+          "MINING_HASHPRICE_VERIFY_GENERAL",
+          "SECURITY_REVIEW_GENERAL",
+          "LLM_OUTPUT_EVALUATION_GENERAL",
+          "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+          "CODE_GENERATION_GENERAL",
+          "CODE_REVIEW_GENERAL",
+          "TEXT_AUTHENTICITY_CHECK_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77008",
+        "name": "CIRCL Last CVEs Review",
+        "slug": "secrev-circl-last",
+        "description": "CIRCL last published CVEs. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://cve.circl.lu",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77004",
+        "name": "GitHub npm Advisories",
+        "slug": "secrev-ghsa-npm",
+        "description": "GitHub advisories for npm ecosystem. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://api.github.com",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "905227",
+        "name": "Evidence Security Review",
+        "slug": "evidence-security-review",
+        "description": "Free-tier bounded review of one exact npm version or small normalized deployment settings. JavaScript and manifests are not hosted. Advisory lookup is limited to one 16384-byte page and eight records; larger results fail incomplete. Source-linked advisories and review indicators; no execution, full audit or security guarantee. Empty findings leave the verdict unknown.",
+        "base_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77009",
+        "name": "CIRCL Vendor Browse Review",
+        "slug": "secrev-circl-browse",
+        "description": "CIRCL browse vendor products. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://cve.circl.lu",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "190047",
+        "name": "Secrev Depsdev Pypi",
+        "slug": "secrev-depsdev-pypi",
+        "description": "Semantic V2 miner for SECURITY_REVIEW. Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations. Capture pin answers: Must list known security vulnerabilities for the package/version asked.",
+        "base_url": "https://api.deps.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77006",
+        "name": "NVD CVE Lookup Review",
+        "slug": "secrev-nvd",
+        "description": "NVD CVE 2.0 lookup for security review. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://services.nvd.nist.gov",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "190048",
+        "name": "Secrev Depsdev",
+        "slug": "secrev-depsdev",
+        "description": "Semantic V2 miner for SECURITY_REVIEW. Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations. Capture pin answers: Must list known security vulnerabilities for the package/version asked.",
+        "base_url": "https://api.deps.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "190046",
+        "name": "Secrev Depsdev Maven",
+        "slug": "secrev-depsdev-maven",
+        "description": "Semantic V2 miner for SECURITY_REVIEW. Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations. Capture pin answers: Must list known security vulnerabilities for the package/version asked.",
+        "base_url": "https://api.deps.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "190051",
+        "name": "Secrev Pypi Django",
+        "slug": "secrev-pypi-django",
+        "description": "Semantic V2 miner for SECURITY_REVIEW. Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations. Capture pin answers: Must list known security vulnerabilities for the package/version asked.",
+        "base_url": "https://pypi.org",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77003",
+        "name": "GitHub Security Advisories",
+        "slug": "secrev-ghsa",
+        "description": "GitHub global security advisories. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://api.github.com",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77002",
+        "name": "OSV Log4Shell Review",
+        "slug": "secrev-osv-log4j",
+        "description": "OSV Log4Shell GHSA for security review. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://api.osv.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77005",
+        "name": "GitHub pip Advisories",
+        "slug": "secrev-ghsa-pip",
+        "description": "GitHub advisories for pip ecosystem. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://api.github.com",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "731963",
+        "name": "SecAudit exact-version security review",
+        "slug": "zk-secaudit",
+        "description": "Keyless security review of pinned dependencies and supplied code snippets. Reads OSV advisories with source-linked severity and patch boundaries. Deduplicates CVE, GHSA and PYSEC aliases into unique defects. Bounded syntax checks identify six CWE patterns without executing code.\n",
+        "base_url": "https://telegraph-s2-secaudit.margyn.workers.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "77007",
+        "name": "NVD Keyword Review",
+        "slug": "secrev-nvd-kw",
+        "description": "NVD keyword search for security review. Intent SECURITY_REVIEW.\n",
+        "base_url": "https://services.nvd.nist.gov",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      },
+      {
+        "id": "190045",
+        "name": "Secrev Depsdev Cargo",
+        "slug": "secrev-depsdev-cargo",
+        "description": "Semantic V2 miner for SECURITY_REVIEW. Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations. Capture pin answers: Must list known security vulnerabilities for the package/version asked.",
+        "base_url": "https://api.deps.dev",
+        "capabilities": [
+          "SECURITY_REVIEW_GENERAL"
+        ],
+        "cost_per_call": "0.00",
+        "protocol": "generic"
+      }
+    ],
+    "onchain": {
+      "format_version": 3,
+      "off_chain": [
+        "issues",
+        "summary"
+      ],
+      "ready": true,
+      "request": [
+        {
+          "name": "target",
+          "type": "string",
+          "slot": "strings",
+          "index": 0,
+          "max_bytes": 256
+        }
+      ],
+      "response": [
+        {
+          "name": "verdict",
+          "type": "enum",
+          "slot": "strings",
+          "index": 0,
+          "allowed": [
+            "Secure",
+            "Needs changes",
+            "Insecure"
+          ],
+          "max_bytes": 256
+        },
+        {
+          "name": "vulnerability_count",
+          "type": "number",
+          "slot": "integers",
+          "index": 0,
+          "decimals": 0,
+          "unit": "vulnerabilities",
+          "range": [
+            0,
+            100000
+          ]
+        }
+      ],
+      "served_by": "SECURITY_REVIEW"
+    },
+    "request": {
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "description": "Code, package, contract or site to review"
+        }
+      ],
+      "schema_version": 3,
+      "served_by": "SECURITY_REVIEW"
+    },
+    "response": {
+      "fields": [
+        {
+          "name": "verdict",
+          "description": "Security verdict",
+          "type": "enum",
+          "allowed": [
+            "Secure",
+            "Needs changes",
+            "Insecure"
+          ],
+          "processed": true
+        },
+        {
+          "name": "vulnerability_count",
+          "description": "Number of known vulnerabilities or weaknesses found",
+          "type": "number",
+          "unit": "vulnerabilities",
+          "range": [
+            0,
+            100000
+          ],
+          "scored": true,
+          "decimals": 0
+        },
+        {
+          "name": "issues",
+          "description": "Vulnerability ids or weakness categories (CVE, GHSA, CWE, OWASP), most serious first",
+          "type": "list",
+          "off_chain": true
+        },
+        {
+          "name": "summary",
+          "description": "One- or two-sentence summary of the review",
+          "type": "string",
+          "off_chain": true
+        }
+      ],
+      "format_version": 3,
+      "served_by": "SECURITY_REVIEW"
+    },
+    "wasm": null,
+    "wasm_count": 0
+  },
+  "quote_http_status": 402,
+  "challenge": {
+    "x402Version": 2,
+    "resource": {
+      "url": "https://devnode.telegraphprotocol.com/engine/v1/ask/905227"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:11155111",
+        "amount": "10000",
+        "asset": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+        "payTo": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ]
+  },
+  "quote_body": {
+    "error": "payment required",
+    "accepts": [
+      {
+        "scheme": "exact",
+        "price": "$0.01",
+        "network": "eip155:11155111",
+        "payTo": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b"
+      },
+      {
+        "extra": {
+          "description": "Deduct from the caller's Telegraph escrow balance at the next epoch close. Fund it once with EscrowFacet.depositUSDC(amount); no per-request settlement.",
+          "message": "Telegraph Escrow Payment\n\nWallet: {from}\nPay To: 0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b\nNetwork: eip155:11155111\nAmount: 10000 uUSDC\nResource: /v1/ask/905227\nNonce: {nonce}\nValid After: {validAfter}\nValid Before: {validBefore}",
+          "resource": "/v1/ask/905227",
+          "signWith": "personal_sign (EIP-191)"
+        },
+        "network": "eip155:11155111",
+        "payTo": "0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b",
+        "price": "$0.01",
+        "scheme": "escrow"
+      }
+    ]
+  },
+  "payer": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+  "amount_uusdc": "10000",
+  "http_status": 200,
+  "canonical_fields_valid": true,
+  "settlement": {
+    "success": true,
+    "payer": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+    "transaction": "0x06dee36d288952980c28f481cc5c711486b1a7686d760bc89d724a62ae6eee51",
+    "network": "eip155:11155111"
+  },
+  "receipt": {
+    "receipt_hash": "0xf32704bfbb302e6102e4b921b154e742e9e78e194c73e1928e8247f028d852cc",
+    "rail": "x402",
+    "payer": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+    "miner": "4892",
+    "intent": "SECURITY_REVIEW_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 1998,
+    "settlement": "onchain",
+    "chain": "eip155:11155111",
+    "tx_hash": "0x06dee36d288952980c28f481cc5c711486b1a7686d760bc89d724a62ae6eee51",
+    "timestamp": 1793653483
+  },
+  "response": {
+    "miner_id": "905227",
+    "miner_name": "Evidence Security Review",
+    "endpoint": "/review",
+    "result": {
+      "verdict": "Needs changes",
+      "vulnerability_count": 1,
+      "issues": [
+        "CVE-2021-44906"
+      ],
+      "summary": "OSV returned 1 distinct known vulnerability group(s) for minimist@1.2.5. Review the cited advisories before use; this is a dependency-only review."
+    },
+    "result_shape": "intent",
+    "format_version": 3,
+    "field_status": {
+      "verdict": "ok",
+      "vulnerability_count": "ok",
+      "issues": "ok",
+      "summary": "ok"
+    },
+    "input": {
+      "target": "npm:minimist@1.2.5"
+    },
+    "input_schema_version": 3,
+    "cost_usd": 0.01,
+    "duration_ms": 725,
+    "timestamp": "2026-11-02T21:04:41.309934923Z",
+    "reasoning": "Intent: miner evidence-security-review given by the caller\nMiner: input schema v3 mapped in code to POST /review",
+    "intent": "SECURITY_REVIEW_GENERAL",
+    "signal_hash": "0x5947718c2f740018a600776f02ebd36cc3962112dd7feb7ec1a0851702c3f3db",
+    "warnings": [
+      "request body is 31 bytes, exceeding the miner's declared limit of 65536 bytes: JSON body at most 65536 bytes",
+      "parameter \"target\" length 0 violates the miner's declared limit (lte 1024): Target at most 1024 characters"
+    ]
+  },
+  "onchain_verification": {
+    "checked_at": "2026-11-02T21:04:44.766Z",
+    "transaction": "0x06dee36d288952980c28f481cc5c711486b1a7686d760bc89d724a62ae6eee51",
+    "status": "success",
+    "block_number": "12050709",
+    "transfers": [
+      {
+        "from": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+        "to": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b",
+        "amount_uusdc": "10000"
+      }
+    ],
+    "payer_amount_matches": true
+  },
+  "independently_verified_answer": false
+}

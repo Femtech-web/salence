@@ -1,0 +1,463 @@
+{
+  "checked_at": "2026-11-03T00:09:39.404Z",
+  "origin": "https://telegraph-evidence-security.truly-learning-app.workers.dev",
+  "passed": true,
+  "failure": null,
+  "transport": "direct HTTPS to deployed Worker; not Telegraph Engine routing",
+  "probes": [
+    {
+      "path": "/health",
+      "target": null,
+      "http_status": 200,
+      "duration_ms": 2651,
+      "body": {
+        "status": "ok",
+        "service": "security-intelligence-miner",
+        "version": "0.2.0",
+        "telegraph_registration": "registered_onchain",
+        "telegraph_registration_id": "4892",
+        "telegraph_activation": "not_checked",
+        "upstream_readiness": "not_checked"
+      }
+    },
+    {
+      "path": "/miner.yaml",
+      "target": null,
+      "http_status": 200,
+      "duration_ms": 205,
+      "body": {
+        "version": "1",
+        "kind": "miner",
+        "id": 905227,
+        "slug": "evidence-security-review",
+        "protocol": "generic",
+        "name": "Evidence Security Review",
+        "description": "Free-tier bounded review of one exact npm version or small normalized deployment settings. JavaScript and manifests are not hosted. Advisory lookup is limited to one 16384-byte page and eight records; larger results fail incomplete. Source-linked advisories and review indicators; no execution, full audit or security guarantee. Empty findings leave the verdict unknown.",
+        "base_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev",
+        "cache_ttl_sec": 0,
+        "rate_limit_per_sec": 1,
+        "circuit_threshold": 5,
+        "circuit_cooldown_seconds": 30,
+        "limitations": [
+          {
+            "code": "MAX_BODY_SIZE",
+            "message": "JSON body at most 65536 bytes",
+            "property": "size_bytes",
+            "value_bytes": 65536,
+            "operator": "lte"
+          },
+          {
+            "code": "MAX_PARAM_SIZE",
+            "message": "Target at most 1024 characters",
+            "param": "target",
+            "property": "length",
+            "value_num": 1024,
+            "operator": "lte"
+          },
+          {
+            "code": "ACCOUNT_QUOTA",
+            "message": "30 review calls per minute per Cloudflare location; approximate edge enforcement",
+            "property": "rate",
+            "value_num": 30,
+            "window_seconds": 60
+          }
+        ],
+        "errors": {
+          "message_path": "message",
+          "code_path": "error"
+        },
+        "endpoints": [
+          {
+            "path": "/review",
+            "external_path": "/review",
+            "method": "POST",
+            "content_type": "application/json",
+            "description": "Review target verbatim: npm:NAME@EXACT_VERSION, or a JSON-encoded string with kind deployment_config and config (environment, debug, tls.rejectUnauthorized). Target at most 1024 characters. Manifests and JavaScript return 422. Advisory lookup is limited to one page, 16384 bytes and eight records; incomplete results return 503 with no verdict. No URLs, repositories, Solidity, TypeScript or JSX. Returns bounded evidence; null verdict means no security conclusion. Unsupported targets fail with HTTP 422, upstream failures with 503.",
+            "intents": [
+              "SECURITY_REVIEW_GENERAL"
+            ],
+            "params": {
+              "body": {
+                "required": [
+                  {
+                    "name": "target",
+                    "type": "string",
+                    "intents": [
+                      "SECURITY_REVIEW_GENERAL"
+                    ],
+                    "description": "Exact target string, preserved without reformatting or invented versions. npm:lodash@4.17.15 is one accepted example. Structured targets must remain JSON-encoded strings."
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "target": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          }
+        },
+        "semantics": {
+          "supported_intents": [
+            "SECURITY_REVIEW_GENERAL"
+          ],
+          "signal_mapping": {
+            "label_field": "verdict",
+            "reason_field": "summary"
+          }
+        },
+        "intent_mapping": {
+          "SECURITY_REVIEW_GENERAL": {
+            "endpoint": "/review",
+            "input": {
+              "target": {
+                "from": "target",
+                "how": "Copy the exact target string unchanged; do not infer package versions or rewrite JSON."
+              }
+            },
+            "output": {
+              "verdict": {
+                "path": "verdict"
+              },
+              "vulnerability_count": {
+                "path": "vulnerability_count",
+                "unit": "vulnerabilities"
+              },
+              "issues": {
+                "path": "issues"
+              },
+              "summary": {
+                "path": "summary"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/review",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"tls\":{\"rejectUnauthorized\":false}}}",
+      "http_status": 200,
+      "duration_ms": 640,
+      "body": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "tls": {
+              "rejectUnauthorized": false
+            }
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-295"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "CONFIG-TLS-VERIFY",
+            "aliases": [
+              "CWE-295"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "CONFIG-TLS-VERIFY",
+                "config_path": "tls.rejectUnauthorized",
+                "observed": false,
+                "limitation": "Applies if this normalized setting controls the actual TLS client; deployment wiring is not independently checked.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/295.html"
+              }
+            ],
+            "remediation": "Enable certificate verification and configure the intended trusted CA instead of accepting arbitrary certificates."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in configuration rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T00:09:37.808Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "path": "/review",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"test\",\"debug\":false}}",
+      "http_status": 200,
+      "duration_ms": 204,
+      "body": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "test",
+            "debug": false
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in configuration rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-03T00:09:38.007Z",
+          "pages": [],
+          "queries": []
+        }
+      }
+    },
+    {
+      "path": "/review",
+      "target": "https://example.com/repository",
+      "http_status": 422,
+      "duration_ms": 191,
+      "body": {
+        "status": "unknown",
+        "error": "unsupported_target",
+        "message": "Supply an exact npm version or normalized deployment_config."
+      }
+    },
+    {
+      "path": "/review",
+      "target": "npm:minimist@1.2.5",
+      "http_status": 200,
+      "duration_ms": 591,
+      "body": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "ecosystem": "npm",
+          "name": "minimist",
+          "version": "1.2.5"
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CVE-2021-44906"
+        ],
+        "summary": "OSV returned 1 distinct known vulnerability group(s) for minimist@1.2.5. Review the cited advisories before use; this is a dependency-only review.",
+        "findings": [
+          {
+            "id": "CVE-2021-44906",
+            "aliases": [
+              "CVE-2021-44906",
+              "GHSA-xvch-5gv4-984h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "critical",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "minimist",
+                  "version": "1.2.5"
+                },
+                "advisory_id": "GHSA-xvch-5gv4-984h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
+                "modified": "2026-03-13T22:11:59.523514Z",
+                "summary": "Prototype Pollution in minimist",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/issues/11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/issues/164"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/pull/24"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/substack/minimist"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "1.2.6",
+                  "0.2.4"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "OSV known advisories for the supplied exact npm package version"
+          ],
+          "not_checked": [
+            "package existence or publisher identity",
+            "malicious packages",
+            "transitive dependencies",
+            "source code",
+            "configuration",
+            "credential exposure",
+            "exploitability in the calling application"
+          ],
+          "uncertainty": "OSV reports version matches; its matching can be fuzzy and its coverage can be incomplete. Absence of advisories is not a security guarantee."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-03T00:09:38.797Z",
+          "pages": [
+            {
+              "sha256": "ff4e4fe73769c344872896bd1b3270b78a308039fd12c5e14bae4a593b4988e6",
+              "bytes": 2627
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              },
+              "retrieved_at": "2026-11-03T00:09:38.797Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "/review",
+      "target": "{\"kind\":\"javascript\",\"code\":\"eval(input);\"}",
+      "http_status": 422,
+      "duration_ms": 183,
+      "body": {
+        "status": "unknown",
+        "error": "unsupported_workload",
+        "message": "Free deployment supports one exact npm version or normalized deployment_config. JavaScript and manifests are not hosted."
+      }
+    },
+    {
+      "path": "/review",
+      "target": "{\"kind\":\"package_json\",\"manifest\":{\"dependencies\":{\"minimist\":\"1.2.5\"}}}",
+      "http_status": 422,
+      "duration_ms": 197,
+      "body": {
+        "status": "unknown",
+        "error": "unsupported_workload",
+        "message": "Free deployment supports one exact npm version or normalized deployment_config. JavaScript and manifests are not hosted."
+      }
+    },
+    {
+      "path": "/review",
+      "target": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "http_status": 422,
+      "duration_ms": 190,
+      "body": {
+        "status": "unknown",
+        "error": "unsupported_workload",
+        "message": "Free deployment accepts targets up to 1024 characters."
+      }
+    }
+  ],
+  "previous_attempts": []
+}

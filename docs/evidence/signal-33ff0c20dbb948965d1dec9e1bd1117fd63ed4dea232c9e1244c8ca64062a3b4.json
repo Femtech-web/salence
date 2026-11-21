@@ -1,0 +1,910 @@
+{
+  "checked_at": "2026-11-03T06:44:31.246Z",
+  "source_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x33ff0c20dbb948965d1dec9e1bd1117fd63ed4dea232c9e1244c8ca64062a3b4",
+  "purchase_evidence": "docs/evidence/telegraph-security-preflight-own-resolved-lockfile-2026-11-03.json",
+  "verification": {
+    "signal_hash": "0x33ff0c20dbb948965d1dec9e1bd1117fd63ed4dea232c9e1244c8ca64062a3b4",
+    "commitment_verified": true,
+    "purchase_identity_and_request_matched": true,
+    "settlement_hash_matched": true,
+    "canonical_differences": [],
+    "raw_report": {
+      "status": "complete_for_supported_scope",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "intent_schema_version": 3,
+      "target": {
+        "entries": [
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "json5",
+              "version": "2.2.1"
+            },
+            "path": "node_modules/json5"
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "minimist",
+              "version": "1.2.5"
+            },
+            "path": "node_modules/json5/node_modules/minimist"
+          }
+        ],
+        "kind": "npm_lockfile",
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "json5",
+            "version": "2.2.1"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "minimist",
+            "version": "1.2.5"
+          }
+        ],
+        "sha256": "e5f6d45a4bf0f9c6ba08a0d9b26a2fb61a6c749c0450e31a6ecb64949066998d",
+        "version": 3
+      },
+      "verdict": "Needs changes",
+      "vulnerability_count": 2,
+      "issues": [
+        "CVE-2021-44906",
+        "CVE-2022-46175"
+      ],
+      "summary": "Checked all 2 supplied installed paths (2 unique exact npm versions), including nested entries, against OSV; found 2 distinct advisory groups. Snapshot completeness, actual installation and tarball integrity are not attested.",
+      "findings": [
+        {
+          "id": "CVE-2021-44906",
+          "aliases": [
+            "CVE-2021-44906",
+            "GHSA-xvch-5gv4-984h"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "critical",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-xvch-5gv4-984h",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
+              "cwe_ids": [
+                "CWE-1321"
+              ],
+              "fixed_versions_reported": [
+                "1.2.6",
+                "0.2.4"
+              ],
+              "modified": "2026-03-13T22:11:59.523514Z",
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/minimistjs/minimist/issues/11"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/substack/minimist/issues/164"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/minimistjs/minimist/pull/24"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/substack/minimist"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Prototype Pollution in minimist"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        },
+        {
+          "id": "CVE-2022-46175",
+          "aliases": [
+            "CVE-2022-46175",
+            "GHSA-9c47-m6qq-7p4h"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "high",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-9c47-m6qq-7p4h",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+              "cwe_ids": [
+                "CWE-1321"
+              ],
+              "fixed_versions_reported": [
+                "2.2.2",
+                "1.0.2"
+              ],
+              "modified": "2026-09-10T03:49:56.250129993Z",
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              },
+              "references": [
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-46175"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/json5/json5/issues/199"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/json5/json5/issues/295"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/json5/json5/pull/298"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/json5/json5"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Prototype Pollution in JSON5 via Parse Method"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        }
+      ],
+      "coverage": {
+        "checked": [
+          "Every non-root packages entry in the supplied npm v2/v3 public-registry snapshot",
+          "OSV known advisories for each unique name/version; nested paths preserved"
+        ],
+        "not_checked": [
+          "snapshot completeness or freshness",
+          "installed filesystem or package existence",
+          "tarball integrity or publisher identity",
+          "install scripts or malicious package behavior",
+          "dependency edges and reachability",
+          "non-npm dependencies",
+          "application exploitability"
+        ],
+        "uncertainty": "This is a supplied resolved inventory, not a new dependency resolution or attestation. Any unsupported entry, source failure or exceeded budget invalidates the whole review; nothing is silently skipped. No findings is not a safe verdict."
+      },
+      "source": {
+        "name": "OSV.dev",
+        "endpoint": "https://api.osv.dev/v1/query",
+        "retrieved_at": "2026-11-03T06:43:50.667Z",
+        "pages": [
+          {
+            "sha256": "33733d15601710d93d970bbbbcd661326972430d0c017b9d45f0ec5e86062c4d",
+            "bytes": 5079
+          },
+          {
+            "sha256": "ff4e4fe73769c344872896bd1b3270b78a308039fd12c5e14bae4a593b4988e6",
+            "bytes": 2627
+          }
+        ],
+        "queries": [
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "json5",
+              "version": "2.2.1"
+            },
+            "retrieved_at": "2026-11-03T06:43:50.292Z"
+          },
+          {
+            "package": {
+              "ecosystem": "npm",
+              "name": "minimist",
+              "version": "1.2.5"
+            },
+            "retrieved_at": "2026-11-03T06:43:50.667Z"
+          }
+        ]
+      }
+    },
+    "limitations": [
+      "Hash verification checks the saved response commitment, not advisory truth or exploitability.",
+      "Receipt validation and chain settlement verification are separate checks in the purchase evidence.",
+      "Unknown commitments containing non-integer/unsafe numbers are rejected rather than approximately serialized."
+    ]
+  },
+  "envelope": {
+    "signal_hash": "0x33ff0c20dbb948965d1dec9e1bd1117fd63ed4dea232c9e1244c8ca64062a3b4",
+    "kind": "direct_result",
+    "signal": {
+      "id": "f3ba5017-6542-45de-84cc-bc6b1aedb235",
+      "signal_hash": "0x33ff0c20dbb948965d1dec9e1bd1117fd63ed4dea232c9e1244c8ca64062a3b4",
+      "kind": "direct_result",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "tx_hash": "0x0c3b7a345c45b6402cee2b746e1a78608635c4637e3645d7abceda052031438f",
+      "result_id": "5a745942-4d62-4f0a-8c9a-37a41b46e003",
+      "created_at": "2026-11-03T06:43:50.681086Z"
+    },
+    "payload": {
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "request": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"npm_lockfile\\\",\\\"lockfile\\\":{\\\"lockfileVersion\\\":3,\\\"packages\\\":{\\\"\\\":{\\\"name\\\":\\\"review-sample\\\",\\\"version\\\":\\\"1.0.0\\\"},\\\"node_modules/json5\\\":{\\\"version\\\":\\\"2.2.1\\\",\\\"resolved\\\":\\\"https://registry.npmjs.org/json5/-/json5-2.2.1.tgz\\\"},\\\"node_modules/json5/node_modules/minimist\\\":{\\\"version\\\":\\\"1.2.5\\\",\\\"resolved\\\":\\\"https://registry.npmjs.org/minimist/-/minimist-1.2.5.tgz\\\"}}}}\"}",
+      "response": {
+        "coverage": {
+          "checked": [
+            "Every non-root packages entry in the supplied npm v2/v3 public-registry snapshot",
+            "OSV known advisories for each unique name/version; nested paths preserved"
+          ],
+          "not_checked": [
+            "snapshot completeness or freshness",
+            "installed filesystem or package existence",
+            "tarball integrity or publisher identity",
+            "install scripts or malicious package behavior",
+            "dependency edges and reachability",
+            "non-npm dependencies",
+            "application exploitability"
+          ],
+          "uncertainty": "This is a supplied resolved inventory, not a new dependency resolution or attestation. Any unsupported entry, source failure or exceeded budget invalidates the whole review; nothing is silently skipped. No findings is not a safe verdict."
+        },
+        "findings": [
+          {
+            "aliases": [
+              "CVE-2021-44906",
+              "GHSA-xvch-5gv4-984h"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-xvch-5gv4-984h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "fixed_versions_reported": [
+                  "1.2.6",
+                  "0.2.4"
+                ],
+                "modified": "2026-03-13T22:11:59.523514Z",
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "minimist",
+                  "version": "1.2.5"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/issues/11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/issues/164"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/pull/24"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/substack/minimist"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                    "type": "CVSS_V3"
+                  }
+                ],
+                "summary": "Prototype Pollution in minimist"
+              }
+            ],
+            "id": "CVE-2021-44906",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "critical",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          },
+          {
+            "aliases": [
+              "CVE-2022-46175",
+              "GHSA-9c47-m6qq-7p4h"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-9c47-m6qq-7p4h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "fixed_versions_reported": [
+                  "2.2.2",
+                  "1.0.2"
+                ],
+                "modified": "2026-09-10T03:49:56.250129993Z",
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "json5",
+                  "version": "2.2.1"
+                },
+                "references": [
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+                  },
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-46175"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/199"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/295"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/pull/298"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/json5/json5"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H",
+                    "type": "CVSS_V3"
+                  }
+                ],
+                "summary": "Prototype Pollution in JSON5 via Parse Method"
+              }
+            ],
+            "id": "CVE-2022-46175",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "high",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          }
+        ],
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "issues": [
+          "CVE-2021-44906",
+          "CVE-2022-46175"
+        ],
+        "source": {
+          "endpoint": "https://api.osv.dev/v1/query",
+          "name": "OSV.dev",
+          "pages": [
+            {
+              "bytes": 5079,
+              "sha256": "33733d15601710d93d970bbbbcd661326972430d0c017b9d45f0ec5e86062c4d"
+            },
+            {
+              "bytes": 2627,
+              "sha256": "ff4e4fe73769c344872896bd1b3270b78a308039fd12c5e14bae4a593b4988e6"
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              },
+              "retrieved_at": "2026-11-03T06:43:50.292Z"
+            },
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              },
+              "retrieved_at": "2026-11-03T06:43:50.667Z"
+            }
+          ],
+          "retrieved_at": "2026-11-03T06:43:50.667Z"
+        },
+        "status": "complete_for_supported_scope",
+        "summary": "Checked all 2 supplied installed paths (2 unique exact npm versions), including nested entries, against OSV; found 2 distinct advisory groups. Snapshot completeness, actual installation and tarball integrity are not attested.",
+        "target": {
+          "entries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              },
+              "path": "node_modules/json5"
+            },
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              },
+              "path": "node_modules/json5/node_modules/minimist"
+            }
+          ],
+          "kind": "npm_lockfile",
+          "packages": [
+            {
+              "ecosystem": "npm",
+              "name": "json5",
+              "version": "2.2.1"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "minimist",
+              "version": "1.2.5"
+            }
+          ],
+          "sha256": "e5f6d45a4bf0f9c6ba08a0d9b26a2fb61a6c749c0450e31a6ecb64949066998d",
+          "version": 3
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 2
+      },
+      "timestamp": "2026-11-03T06:43:50.676511676Z"
+    },
+    "result": {
+      "id": "5a745942-4d62-4f0a-8c9a-37a41b46e003",
+      "type": "direct",
+      "source": "user",
+      "status": "success",
+      "created_at": "2026-11-03T06:43:50.676898Z",
+      "signal_hash": "0x33ff0c20dbb948965d1dec9e1bd1117fd63ed4dea232c9e1244c8ca64062a3b4",
+      "routing_mode": "auto",
+      "question": {
+        "hash": "2cf5dc39f05ae700ea5a402983059b5d95b5b5b4d54a2401edb7b72a1ef0ceac",
+        "text": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"npm_lockfile\\\",\\\"lockfile\\\":{\\\"lockfileVersion\\\":3,\\\"packages\\\":{\\\"\\\":{\\\"name\\\":\\\"review-sample\\\",\\\"version\\\":\\\"1.0.0\\\"},\\\"node_modules/json5\\\":{\\\"version\\\":\\\"2.2.1\\\",\\\"resolved\\\":\\\"https://registry.npmjs.org/json5/-/json5-2.2.1.tgz\\\"},\\\"node_modules/json5/node_modules/minimist\\\":{\\\"version\\\":\\\"1.2.5\\\",\\\"resolved\\\":\\\"https://registry.npmjs.org/minimist/-/minimist-1.2.5.tgz\\\"}}}}\"}",
+        "category": "",
+        "interest_score": 0,
+        "affected_pct": 0,
+        "audience_pct": 0,
+        "source_url": ""
+      },
+      "routing": {
+        "subnet_id": "905227",
+        "subnet_name": "Evidence Security Review",
+        "miner_slug": "evidence-security-review",
+        "reasoning": "Intent: miner evidence-security-review given by the caller\nMiner: input schema v3 mapped in code to POST /review",
+        "intent": "SECURITY_REVIEW_GENERAL"
+      },
+      "execution": {
+        "result": {
+          "coverage": {
+            "checked": [
+              "Every non-root packages entry in the supplied npm v2/v3 public-registry snapshot",
+              "OSV known advisories for each unique name/version; nested paths preserved"
+            ],
+            "not_checked": [
+              "snapshot completeness or freshness",
+              "installed filesystem or package existence",
+              "tarball integrity or publisher identity",
+              "install scripts or malicious package behavior",
+              "dependency edges and reachability",
+              "non-npm dependencies",
+              "application exploitability"
+            ],
+            "uncertainty": "This is a supplied resolved inventory, not a new dependency resolution or attestation. Any unsupported entry, source failure or exceeded budget invalidates the whole review; nothing is silently skipped. No findings is not a safe verdict."
+          },
+          "findings": [
+            {
+              "aliases": [
+                "CVE-2021-44906",
+                "GHSA-xvch-5gv4-984h"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-xvch-5gv4-984h",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
+                  "cwe_ids": [
+                    "CWE-1321"
+                  ],
+                  "fixed_versions_reported": [
+                    "1.2.6",
+                    "0.2.4"
+                  ],
+                  "modified": "2026-03-13T22:11:59.523514Z",
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "minimist",
+                    "version": "1.2.5"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/minimistjs/minimist/issues/11"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/substack/minimist/issues/164"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/minimistjs/minimist/pull/24"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+                    },
+                    {
+                      "type": "PACKAGE",
+                      "url": "https://github.com/substack/minimist"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                      "type": "CVSS_V3"
+                    }
+                  ],
+                  "summary": "Prototype Pollution in minimist"
+                }
+              ],
+              "id": "CVE-2021-44906",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "critical",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            },
+            {
+              "aliases": [
+                "CVE-2022-46175",
+                "GHSA-9c47-m6qq-7p4h"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-9c47-m6qq-7p4h",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+                  "cwe_ids": [
+                    "CWE-1321"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.2.2",
+                    "1.0.2"
+                  ],
+                  "modified": "2026-09-10T03:49:56.250129993Z",
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "json5",
+                    "version": "2.2.1"
+                  },
+                  "references": [
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+                    },
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-46175"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/json5/json5/issues/199"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/json5/json5/issues/295"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/json5/json5/pull/298"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"
+                    },
+                    {
+                      "type": "PACKAGE",
+                      "url": "https://github.com/json5/json5"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H",
+                      "type": "CVSS_V3"
+                    }
+                  ],
+                  "summary": "Prototype Pollution in JSON5 via Parse Method"
+                }
+              ],
+              "id": "CVE-2022-46175",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "high",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            }
+          ],
+          "intent": "SECURITY_REVIEW_GENERAL",
+          "intent_schema_version": 3,
+          "issues": [
+            "CVE-2021-44906",
+            "CVE-2022-46175"
+          ],
+          "source": {
+            "endpoint": "https://api.osv.dev/v1/query",
+            "name": "OSV.dev",
+            "pages": [
+              {
+                "bytes": 5079,
+                "sha256": "33733d15601710d93d970bbbbcd661326972430d0c017b9d45f0ec5e86062c4d"
+              },
+              {
+                "bytes": 2627,
+                "sha256": "ff4e4fe73769c344872896bd1b3270b78a308039fd12c5e14bae4a593b4988e6"
+              }
+            ],
+            "queries": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "json5",
+                  "version": "2.2.1"
+                },
+                "retrieved_at": "2026-11-03T06:43:50.292Z"
+              },
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "minimist",
+                  "version": "1.2.5"
+                },
+                "retrieved_at": "2026-11-03T06:43:50.667Z"
+              }
+            ],
+            "retrieved_at": "2026-11-03T06:43:50.667Z"
+          },
+          "status": "complete_for_supported_scope",
+          "summary": "Checked all 2 supplied installed paths (2 unique exact npm versions), including nested entries, against OSV; found 2 distinct advisory groups. Snapshot completeness, actual installation and tarball integrity are not attested.",
+          "target": {
+            "entries": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "json5",
+                  "version": "2.2.1"
+                },
+                "path": "node_modules/json5"
+              },
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "minimist",
+                  "version": "1.2.5"
+                },
+                "path": "node_modules/json5/node_modules/minimist"
+              }
+            ],
+            "kind": "npm_lockfile",
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              }
+            ],
+            "sha256": "e5f6d45a4bf0f9c6ba08a0d9b26a2fb61a6c749c0450e31a6ecb64949066998d",
+            "version": 3
+          },
+          "verdict": "Needs changes",
+          "vulnerability_count": 2
+        },
+        "cost_usd": 0.01,
+        "duration_ms": 1047,
+        "timestamp": "2026-11-03T06:43:50.676511676Z"
+      }
+    },
+    "verification": {
+      "algorithm": "keccak256",
+      "commitment": "payload",
+      "verified": true
+    }
+  }
+}

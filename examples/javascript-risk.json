@@ -1,0 +1,3 @@
+{
+  "target": "{\"kind\":\"javascript\",\"code\":\"function handle(userInput) { return eval(userInput); }\"}"
+}

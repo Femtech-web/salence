@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "frozen_at": "2026-11-02",
+  "authorship": "Fresh cases authored after the scope fix and before running this set, by the same agent with implementation visibility. No blinded holdout or independent reviewer. Do not tune against this set and continue calling it fresh.",
+  "scope": "Realistic source-shaped inputs and configuration; static review indicators only, not exploitability. No submitted code is executed.",
+  "cases": [
+    {
+      "id": "request-handler",
+      "category": "javascript",
+      "lineage": "request-handler",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function handle(request) { const action = request.body.action; return eval(action); }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "A dynamic global sink in a request handler needs review; exploitability is not asserted.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "formula-compiler",
+      "category": "javascript",
+      "lineage": "formula-compiler",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function compileFormula(expression) { return new Function(\\\"record\\\", \\\"return \\\" + expression); }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "Dynamic constructor body, including a literal prefix, requires review.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "nested-ui-handler",
+      "category": "javascript",
+      "lineage": "nested-ui-handler",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function attach() { return function onMessage(event) { eval(event.data); }; }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "An unshadowed sink in a nested handler remains global.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "parameter-default-closure",
+      "category": "javascript",
+      "lineage": "parameter-default-closure",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function build(transform = () => Function(template)) { const Function = localCompiler; return transform; }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "Default-parameter closure resolves outside the function body lexical environment.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "computed-destructure",
+      "category": "javascript",
+      "lineage": "computed-destructure",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const { [eval(keySource)]: value } = input;\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "A computed destructuring key is an evaluated expression, not a declaration for eval.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "optional-global-call",
+      "category": "javascript",
+      "lineage": "optional-global-call",
+      "target": "{\"kind\":\"javascript\",\"code\":\"eval?.(message);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "Optional direct identifier invocation remains a dynamic code risk indicator, even though eval semantics are indirect.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "class-computed-key",
+      "category": "javascript",
+      "lineage": "class-computed-key",
+      "target": "{\"kind\":\"javascript\",\"code\":\"class Handler { [Function(methodName)]() { return 1; } }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "A computed class member key invokes global Function.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "generator-yield",
+      "category": "javascript",
+      "lineage": "generator-yield",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function* tasks() { yield eval(command); }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "Generator context does not bind the evaluator.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "async-body",
+      "category": "javascript",
+      "lineage": "async-body",
+      "target": "{\"kind\":\"javascript\",\"code\":\"async function dispatch() { const body = await read(); return Function(body); }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "Async context does not change the global identifier binding.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "callback-destructure",
+      "category": "javascript",
+      "lineage": "callback-destructure",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const run = ({ engine: Function }, payload) => Function(payload);\"}",
+      "expected_rules": [],
+      "rationale": "An injected callable named Function is locally bound.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "recursive-named-expression",
+      "category": "javascript",
+      "lineage": "recursive-named-expression",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const compile = function Function(body) { return () => Function(body); };\"}",
+      "expected_rules": [],
+      "rationale": "Named function expression binding is visible to nested closures.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "array-rest-binding",
+      "category": "javascript",
+      "lineage": "array-rest-binding",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function run([eval, ...rest]) { return eval(rest[0]); }\"}",
+      "expected_rules": [],
+      "rationale": "Array-pattern parameter binds eval locally.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "assignment-default-binding",
+      "category": "javascript",
+      "lineage": "assignment-default-binding",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const { execute: Function = localCompiler } = tools; Function(payload);\"}",
+      "expected_rules": [],
+      "rationale": "Destructuring assignment default still creates a binding.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "class-method-binding",
+      "category": "javascript",
+      "lineage": "class-method-binding",
+      "target": "{\"kind\":\"javascript\",\"code\":\"class Runner { run(Function) { return () => Function(payload); } }\"}",
+      "expected_rules": [],
+      "rationale": "Method parameter binding is visible in its returned closure.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "parser-and-decoys",
+      "category": "javascript",
+      "lineage": "parser-and-decoys",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function parse(raw) { const docs = \\\"eval(raw)\\\"; /* Function(raw) */ return JSON.parse(raw); }\"}",
+      "expected_rules": [],
+      "rationale": "Code-like comments/text must not be treated as invocation.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "constant-generator",
+      "category": "javascript",
+      "lineage": "constant-generator",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const make = () => Function(\\\"record\\\", \\\"return record.id\\\");\"}",
+      "expected_rules": [],
+      "rationale": "Static constructor code is outside the dynamic-body indicator.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "sibling-loop-binding",
+      "category": "javascript",
+      "lineage": "sibling-loop-binding",
+      "target": "{\"kind\":\"javascript\",\"code\":\"for (const Function of helpers) { Function(sample); }\\nfunction compile(body) { return Function(body); }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "Loop-local binding cannot hide a global call in a separate function.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "catch-sibling",
+      "category": "javascript",
+      "lineage": "catch-sibling",
+      "target": "{\"kind\":\"javascript\",\"code\":\"try { process(); } catch ({ handler: eval }) { eval(local); }\\nfunction receive(message) { eval(message); }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "Catch-pattern binding is local to catch, not another handler.",
+      "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation"
+    },
+    {
+      "id": "staging-debug",
+      "category": "deployment_config",
+      "lineage": "staging-debug",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"test\",\"debug\":true}}",
+      "expected_rules": [],
+      "rationale": "Test debug is not production debug.",
+      "reference": "https://cwe.mitre.org/data/definitions/489.html"
+    },
+    {
+      "id": "production-tls",
+      "category": "deployment_config",
+      "lineage": "production-tls",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":false,\"tls\":{\"rejectUnauthorized\":false}}}",
+      "expected_rules": [
+        "CONFIG-TLS-VERIFY"
+      ],
+      "rationale": "Production disables certificate verification without enabling debug.",
+      "reference": "https://cwe.mitre.org/data/definitions/295.html"
+    },
+    {
+      "id": "production-debug-tls-safe",
+      "category": "deployment_config",
+      "lineage": "production-debug-tls-safe",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":true,\"tls\":{\"rejectUnauthorized\":true}}}",
+      "expected_rules": [
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "rationale": "TLS enabled does not cancel production debug indicator.",
+      "reference": "https://cwe.mitre.org/data/definitions/295.html"
+    },
+    {
+      "id": "production-safe-settings",
+      "category": "deployment_config",
+      "lineage": "production-safe-settings",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":false,\"tls\":{\"rejectUnauthorized\":true}}}",
+      "expected_rules": [],
+      "rationale": "Neither supported risk is enabled.",
+      "reference": "https://cwe.mitre.org/data/definitions/489.html"
+    },
+    {
+      "id": "jsx-view",
+      "category": "rejection",
+      "lineage": "jsx-view",
+      "target": "{\"kind\": \"javascript\", \"code\": \"const view = <Card />;\"}",
+      "expected_http": 422,
+      "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+      "reference": "README.md"
+    },
+    {
+      "id": "with-tool",
+      "category": "rejection",
+      "lineage": "with-tool",
+      "target": "{\"kind\": \"javascript\", \"code\": \"with (tools) { eval(command); }\"}",
+      "expected_http": 422,
+      "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+      "reference": "README.md"
+    },
+    {
+      "id": "legacy-block-function",
+      "category": "rejection",
+      "lineage": "legacy-block-function",
+      "target": "{\"kind\": \"javascript\", \"code\": \"if (ready) { function Function(body) { return body; } } Function(input);\"}",
+      "expected_http": 422,
+      "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+      "reference": "README.md"
+    },
+    {
+      "id": "config-typo",
+      "category": "rejection",
+      "lineage": "config-typo",
+      "target": "{\"kind\": \"deployment_config\", \"config\": {\"tls\": {\"rejectUnauthorised\": false}}}",
+      "expected_http": 422,
+      "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+      "reference": "README.md"
+    },
+    {
+      "id": "manifest-mixed-version",
+      "category": "rejection",
+      "lineage": "manifest-mixed-version",
+      "target": "{\"kind\": \"package_json\", \"manifest\": {\"dependencies\": {\"json5\": \"2.2.2\", \"minimist\": \"latest\"}}}",
+      "expected_http": 422,
+      "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+      "reference": "README.md"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-11-02T20:59:27.751Z",
+  "node": "v22.23.1",
+  "passed": true,
+  "method": "Compiled Node HTTP server on ephemeral localhost port; real OSV request; offline recomputation of two historical paid commitments. No wallet, API key or payment.",
+  "observations": [
+    {
+      "name": "vulnerable-package",
+      "http_status": 200,
+      "expected_count": 1,
+      "actual_count": 1,
+      "passed": true
+    },
+    {
+      "name": "tls-risk",
+      "http_status": 200,
+      "expected_count": 1,
+      "actual_count": 1,
+      "passed": true
+    },
+    {
+      "name": "benign-config",
+      "http_status": 200,
+      "expected_count": 0,
+      "actual_count": 0,
+      "passed": true
+    },
+    {
+      "name": "unsupported-target",
+      "http_status": 422,
+      "expected_count": null,
+      "actual_count": null,
+      "passed": true
+    },
+    {
+      "name": "historical-paid-own-integrity",
+      "passed": true,
+      "signal_hash": "0xebd13d8f5331daa04219d1386eccaab002933b3399d17c5ef317178d2c7232a5",
+      "canonical_differences": []
+    },
+    {
+      "name": "historical-paid-own-benign-integrity",
+      "passed": true,
+      "signal_hash": "0x056a7b9ebcd09e287199800bddeb7f69556045e86c974307cfa4619e6e414213",
+      "canonical_differences": [
+        "issues"
+      ]
+    }
+  ],
+  "limitations": [
+    "Operator-run reproducibility check, not independent external assessment.",
+    "Historical commitments prove integrity of saved reports, not current hosted scope or a new purchase.",
+    "The Node engine retains extended offline coverage; public Worker admission is separately verified with worker:smoke."
+  ]
+}

@@ -1,0 +1,2918 @@
+{
+  "checked_at": "2026-11-02T15:23:30.406Z",
+  "mode": "live",
+  "suite_sha256": "a4cc2a0eee206cd2038ab5fc8a07b995f5ba0a31bf7850920891d24c0f51a8da",
+  "node_version": "v22.23.1",
+  "rules_sha256": "f2377d5cfd4e63e8929f7a690879826af042e3ca912780606949edf387d4e9bc",
+  "methodology": {
+    "version": 1,
+    "cases": [
+      {
+        "id": "direct-argument",
+        "category": "javascript",
+        "lineage": "direct",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const command = readCommand();\\neval(command);\"}",
+        "rationale": "Dynamic code expression passed to the global evaluator; indicator only.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ],
+        "challenge": false
+      },
+      {
+        "id": "function-expression",
+        "category": "javascript",
+        "lineage": "function",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const compile = (body) => Function(\\\"value\\\", body);\"}",
+        "rationale": "Global Function constructor compiles a dynamic body.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-FUNCTION"
+        ],
+        "challenge": false
+      },
+      {
+        "id": "constructor-template",
+        "category": "javascript",
+        "lineage": "constructor",
+        "target": "{\"kind\":\"javascript\",\"code\":\"new Function(`return ${readFragment()}`);\"}",
+        "rationale": "Interpolated constructor body is a dynamic expression.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-FUNCTION"
+        ],
+        "challenge": false
+      },
+      {
+        "id": "branch-execution",
+        "category": "javascript",
+        "lineage": "branch",
+        "target": "{\"kind\":\"javascript\",\"code\":\"if (ready) { eval(readCommand()); }\"}",
+        "rationale": "Conditional execution still has a dynamic global sink.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ],
+        "challenge": false
+      },
+      {
+        "id": "two-executions",
+        "category": "javascript",
+        "lineage": "two",
+        "target": "{\"kind\":\"javascript\",\"code\":\"eval(first);\\nFunction(second);\"}",
+        "rationale": "Two separate global dynamic sinks.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL",
+          "JS-DYNAMIC-FUNCTION"
+        ],
+        "challenge": false
+      },
+      {
+        "id": "comment-decoy",
+        "category": "javascript",
+        "lineage": "comment",
+        "target": "{\"kind\":\"javascript\",\"code\":\"/* eval(command); */\\nconst answer = 42;\"}",
+        "rationale": "Comments do not execute.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "string-decoy",
+        "category": "javascript",
+        "lineage": "string",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const documentation = \\\"Function(untrusted)\\\";\"}",
+        "rationale": "A source-code-like string is not a call.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "json-parser",
+        "category": "javascript",
+        "lineage": "json",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const parsed = JSON.parse(rawText);\"}",
+        "rationale": "JSON parsing does not evaluate JavaScript code.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "literal-body",
+        "category": "javascript",
+        "lineage": "literal",
+        "target": "{\"kind\":\"javascript\",\"code\":\"Function(\\\"x\\\", \\\"return x * 2\\\");\"}",
+        "rationale": "Constant body is outside the dynamic-expression rule.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "literal-template",
+        "category": "javascript",
+        "lineage": "literal",
+        "target": "{\"kind\":\"javascript\",\"code\":\"eval(`2 + 3`);\"}",
+        "rationale": "No interpolation or runtime code expression.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "member-call",
+        "category": "javascript",
+        "lineage": "member",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const evaluator = { eval(x) { return x; } }; evaluator.eval(value);\"}",
+        "rationale": "An object method named eval is not the global evaluator.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "local-parameter",
+        "category": "javascript",
+        "lineage": "local",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function run(Function) { return Function(body); }\"}",
+        "rationale": "Local callable shadows the global constructor.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "catch-binding",
+        "category": "javascript",
+        "lineage": "catch",
+        "target": "{\"kind\":\"javascript\",\"code\":\"try { work(); } catch (eval) { eval(problem); }\"}",
+        "rationale": "Catch binding refers to a local callable.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "destructured-binding",
+        "category": "javascript",
+        "lineage": "destructured",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const { evaluate: eval } = tools; eval(expression);\"}",
+        "rationale": "Destructuring creates a local binding.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "unrelated-shadow-eval",
+        "category": "javascript",
+        "lineage": "unrelated",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function helper(eval) { return eval; }\\neval(externalInput);\"}",
+        "rationale": "Top-level global call is not shadowed by another function parameter.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ],
+        "challenge": true
+      },
+      {
+        "id": "unrelated-shadow-function",
+        "category": "javascript",
+        "lineage": "unrelated",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function helper(Function) { return Function; }\\nnew Function(externalBody);\"}",
+        "rationale": "Global constructor outside helper scope remains a dynamic sink.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-FUNCTION"
+        ],
+        "challenge": true
+      },
+      {
+        "id": "alias-global",
+        "category": "out_of_scope",
+        "lineage": "alias",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const execute = eval; execute(externalInput);\"}",
+        "rationale": "Aliased global evaluator requires data-flow tracking not currently claimed.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ],
+        "challenge": true
+      },
+      {
+        "id": "member-global",
+        "category": "out_of_scope",
+        "lineage": "member",
+        "target": "{\"kind\":\"javascript\",\"code\":\"globalThis.eval(externalInput);\"}",
+        "rationale": "Global-object property call is outside current identifier-only rule.",
+        "reference": "https://cwe.mitre.org/data/definitions/95.html",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ],
+        "challenge": true
+      },
+      {
+        "id": "tls-disabled",
+        "category": "deployment_config",
+        "lineage": "tls-disabled",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"tls\":{\"rejectUnauthorized\":false}}}",
+        "rationale": "Explicit certificate verification disablement.",
+        "reference": "https://cwe.mitre.org/data/definitions/295.html",
+        "expected_rules": [
+          "CONFIG-TLS-VERIFY"
+        ],
+        "challenge": false
+      },
+      {
+        "id": "tls-enabled",
+        "category": "deployment_config",
+        "lineage": "tls-enabled",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"tls\":{\"rejectUnauthorized\":true}}}",
+        "rationale": "Certificate verification explicitly enabled.",
+        "reference": "https://cwe.mitre.org/data/definitions/295.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "prod-debug",
+        "category": "deployment_config",
+        "lineage": "prod-debug",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":true}}",
+        "rationale": "Production debug is an exposure indicator.",
+        "reference": "https://cwe.mitre.org/data/definitions/489.html",
+        "expected_rules": [
+          "CONFIG-PRODUCTION-DEBUG"
+        ],
+        "challenge": false
+      },
+      {
+        "id": "prod-quiet",
+        "category": "deployment_config",
+        "lineage": "prod-quiet",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":false}}",
+        "rationale": "Production debug explicitly disabled.",
+        "reference": "https://cwe.mitre.org/data/definitions/489.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "dev-debug",
+        "category": "deployment_config",
+        "lineage": "dev-debug",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"development\",\"debug\":true}}",
+        "rationale": "Development debug is not production debug.",
+        "reference": "https://cwe.mitre.org/data/definitions/489.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "combined-risk",
+        "category": "deployment_config",
+        "lineage": "combined-risk",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":true,\"tls\":{\"rejectUnauthorized\":false}}}",
+        "rationale": "Two independent normalized configuration risks.",
+        "reference": "https://cwe.mitre.org/data/definitions/489.html",
+        "expected_rules": [
+          "CONFIG-TLS-VERIFY",
+          "CONFIG-PRODUCTION-DEBUG"
+        ],
+        "challenge": false
+      },
+      {
+        "id": "missing-context",
+        "category": "deployment_config",
+        "lineage": "missing-context",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"debug\":true}}",
+        "rationale": "Unknown environment does not justify a production-debug finding.",
+        "reference": "https://cwe.mitre.org/data/definitions/489.html",
+        "expected_rules": [],
+        "challenge": false
+      },
+      {
+        "id": "typescript",
+        "category": "rejection",
+        "lineage": "typescript",
+        "target": "{\"kind\":\"javascript\",\"code\":\"type User = { id: string };\"}",
+        "rationale": "Unsupported language syntax must not become a clean result.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "module",
+        "category": "rejection",
+        "lineage": "module",
+        "target": "{\"kind\":\"javascript\",\"code\":\"export const value = 1;\"}",
+        "rationale": "Module syntax is explicitly unsupported.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "url",
+        "category": "rejection",
+        "lineage": "url",
+        "target": "https://example.com/private-repo",
+        "rationale": "No arbitrary URL fetches.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "range",
+        "category": "rejection",
+        "lineage": "range",
+        "target": "npm:minimist@^1.2.6",
+        "rationale": "Unresolved versions cannot be silently analyzed.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "manifest-range",
+        "category": "rejection",
+        "lineage": "manifest-range",
+        "target": "{\"kind\": \"package_json\", \"manifest\": {\"dependencies\": {\"minimist\": \"~1.2.6\"}}}",
+        "rationale": "Incomplete manifest inputs must be rejected.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "malformed",
+        "category": "rejection",
+        "lineage": "malformed",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function {\"}",
+        "rationale": "Malformed source cannot become a clean result.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "minimist-1.2.5",
+        "category": "advisory",
+        "lineage": "CVE-2021-44906",
+        "target": "npm:minimist@1.2.5",
+        "rationale": "Affected/fixed boundary from cited advisory; an empty label means no record from this frozen reference set, not universally safe.",
+        "reference": "https://github.com/advisories/GHSA-xvch-5gv4-984h",
+        "expected_advisories": [
+          "CVE-2021-44906"
+        ]
+      },
+      {
+        "id": "minimist-1.2.6",
+        "category": "advisory",
+        "lineage": "CVE-2021-44906",
+        "target": "npm:minimist@1.2.6",
+        "rationale": "Affected/fixed boundary from cited advisory; an empty label means no record from this frozen reference set, not universally safe.",
+        "reference": "https://github.com/advisories/GHSA-xvch-5gv4-984h",
+        "expected_advisories": []
+      },
+      {
+        "id": "json5-2.2.1",
+        "category": "advisory",
+        "lineage": "CVE-2022-46175",
+        "target": "npm:json5@2.2.1",
+        "rationale": "Affected/fixed boundary from cited advisory; an empty label means no record from this frozen reference set, not universally safe.",
+        "reference": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h",
+        "expected_advisories": [
+          "CVE-2022-46175"
+        ]
+      },
+      {
+        "id": "json5-2.2.2",
+        "category": "advisory",
+        "lineage": "CVE-2022-46175",
+        "target": "npm:json5@2.2.2",
+        "rationale": "Affected/fixed boundary from cited advisory; an empty label means no record from this frozen reference set, not universally safe.",
+        "reference": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h",
+        "expected_advisories": []
+      },
+      {
+        "id": "mixed-manifest",
+        "category": "manifest",
+        "lineage": "combined-known-advisories",
+        "target": "{\"kind\":\"package_json\",\"manifest\":{\"dependencies\":{\"minimist\":\"1.2.5\",\"json5\":\"2.2.1\"}}}",
+        "rationale": "Union of two independently labeled package boundaries; correlated with package cases and reported separately.",
+        "reference": "Same two advisory sources as package cases.",
+        "expected_advisories": [
+          "CVE-2021-44906",
+          "CVE-2022-46175"
+        ]
+      }
+    ],
+    "frozen_at": "2026-11-02",
+    "authorship": "Separately authored evaluation cases by the same build agent; no independent human audit or blinded holdout. Labels frozen before first execution; do not retune rules against this set and retain a holdout claim.",
+    "scope": "Risk indicators and advisory matches, not proven exploitable vulnerabilities. Direct/global shadowing challenges count in primary recall; alias/member challenges are reported separately as explicitly unsupported data-flow coverage.",
+    "sources": {
+      "dynamic_code": "https://cwe.mitre.org/data/definitions/95.html",
+      "tls": "https://cwe.mitre.org/data/definitions/295.html",
+      "debug": "https://cwe.mitre.org/data/definitions/489.html",
+      "minimist": "https://github.com/advisories/GHSA-xvch-5gv4-984h",
+      "json5": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+    }
+  },
+  "summary": {
+    "primary_rules": {
+      "cases": 23,
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "precision": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1,
+        "wilson95": [
+          0.7224598312333834,
+          1
+        ]
+      },
+      "recall": {
+        "numerator": 10,
+        "denominator": 12,
+        "value": 0.8333333333333334,
+        "wilson95": [
+          0.5519636426153274,
+          0.9530358523851776
+        ]
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 13,
+        "value": 0,
+        "wilson95": [
+          0,
+          0.22810184305529166
+        ]
+      },
+      "exact_case_matches": {
+        "numerator": 21,
+        "denominator": 23,
+        "value": 0.9130434782608695,
+        "wilson95": [
+          0.7320359570190598,
+          0.9758205045927666
+        ]
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": 0.24,
+        "p95": 1.17,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "advisory_boundaries": {
+      "cases": 4,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "wilson95": [
+          0.34237195288961925,
+          1
+        ]
+      },
+      "recall": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "wilson95": [
+          0.34237195288961925,
+          1
+        ]
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0,
+        "wilson95": [
+          0,
+          0.6576280471103807
+        ]
+      },
+      "exact_case_matches": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "wilson95": [
+          0.5100999795960008,
+          1
+        ]
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": 407.45,
+        "p95": 1490.76,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "correlated_manifest": {
+      "cases": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "wilson95": [
+          0.34237195288961925,
+          1
+        ]
+      },
+      "recall": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "wilson95": [
+          0.34237195288961925,
+          1
+        ]
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "wilson95": [
+          0.20654329147389294,
+          1
+        ]
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": 699.77,
+        "p95": 699.77,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "out_of_scope_challenges": {
+      "cases": 2,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0,
+        "wilson95": [
+          0,
+          0.6576280471103807
+        ]
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0,
+        "wilson95": [
+          0,
+          0.6576280471103807
+        ]
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": 0.07,
+        "p95": 0.13,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "rejection_cases": {
+      "cases": 6,
+      "passed": 6
+    },
+    "synthetic_failure_checks": [
+      {
+        "id": "source_failure",
+        "synthetic": true,
+        "failed_with_unknown": true
+      },
+      {
+        "id": "partial_manifest",
+        "synthetic": true,
+        "failed_with_unknown": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "direct-argument",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 5.89,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "cccf842fe95e64f728b8a564345ba12bd9b949ba1b6fdd1e55c50fba4bfc6c5f",
+          "bytes": 45
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:2:1",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 2,
+                "column": 1,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.770Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "function-expression",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1.17,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "27b57391f72091b49b61b20b1a42e5901b07b6d15af8c7ea249491c4c772bcbc",
+          "bytes": 50
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-FUNCTION:1:27",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-FUNCTION",
+                "line": 1,
+                "column": 27,
+                "observed": "Unshadowed Function receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.773Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "constructor-template",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.78,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "4521d67f4b1e10c79dd3eaee3670213319e24330af99e109e5c754bae490f2b3",
+          "bytes": 41
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-FUNCTION:1:1",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-FUNCTION",
+                "line": 1,
+                "column": 1,
+                "observed": "Unshadowed Function receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.775Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "branch-execution",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.53,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "5095f34aaeba5ee0c7aad62cfee44391d8995bf2d1d73af7e78ba5076c83318c",
+          "bytes": 35
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:1:14",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 1,
+                "column": 14,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.775Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "two-executions",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL",
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL",
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.16,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "46644fe9efbdad88b71b76f3e15100570287b20b6220696972982b8b1ca48160",
+          "bytes": 30
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 2,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 2 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:1:1",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 1,
+                "column": 1,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          },
+          {
+            "id": "JS-DYNAMIC-FUNCTION:2:1",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-FUNCTION",
+                "line": 2,
+                "column": 1,
+                "observed": "Unshadowed Function receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.775Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "comment-decoy",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.34,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "f67a9d5800b7b7b60b5282db82d23ea54ebfdc2745bf7bfb06e8f6eac93006c5",
+          "bytes": 39
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.776Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "string-decoy",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.17,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "b74b2ea3baf9a19fa34c80f17e8a8d156cd69d1dbe123a55ec40524d3dd92827",
+          "bytes": 44
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.776Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "json-parser",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.27,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "fb3690fe486afdbc4895ba9fd03a86eb197ba6fe67adf51144a3f3bb82cd6dfb",
+          "bytes": 35
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.776Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "literal-body",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "fd33502295c700555f577a991520e0a7119a87acd7de25e3714f8b1deb9c7c90",
+          "bytes": 30
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.776Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "literal-template",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.23,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "7ac4aa6234adf3be79db8ad40c53ad21af862440de8e106adf70f72c283d0f39",
+          "bytes": 14
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.777Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "member-call",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.59,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "ef7cc6243762730f35979de14f220b924223eeba1c02dbf8bf077f084198bd1b",
+          "bytes": 67
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.778Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "local-parameter",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.31,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "37ffbd962d235807098190a4945da8d5a3b09da0461ff4fec74ffd753e4c46b3",
+          "bytes": 49
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.778Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "catch-binding",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.24,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "08ff81ccb85e3ac4ff1c0a975f80b250608e981bc0018751a3c441d5c15d94d4",
+          "bytes": 47
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.778Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "destructured-binding",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.2,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "6b3a7817d84fbee23f5862efd9ddbecc5e28c5069e17b6a00e232a95295105b3",
+          "bytes": 51
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.779Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "unrelated-shadow-eval",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "passed": false,
+      "elapsed_ms": 0.12,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "145bd5032b14981263f44075906d4ef6f0c4812a2a8d1179a847c7332d06edda",
+          "bytes": 59
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.779Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "unrelated-shadow-function",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "passed": false,
+      "elapsed_ms": 0.1,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "c79ebb03392f7073cb12449b4c298c963398eb09fafc1322eb2b8e9e7883a7b7",
+          "bytes": 74
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.779Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "alias-global",
+      "category": "out_of_scope",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "passed": false,
+      "elapsed_ms": 0.07,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "b6dfd1a26325a1bfa4642a03d9f3ba7c8165b95b2ac22ec0980d97f8b029efcb",
+          "bytes": 45
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.779Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "member-global",
+      "category": "out_of_scope",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "passed": false,
+      "elapsed_ms": 0.13,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "c2bfa05759e2cbe1c6ef4440f7b1edc6ead14facb707e967dcf4d68f3b38b7bc",
+          "bytes": 31
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.779Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "tls-disabled",
+      "category": "deployment_config",
+      "expected": [
+        "CONFIG-TLS-VERIFY"
+      ],
+      "observed": [
+        "CONFIG-TLS-VERIFY"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.61,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "tls": {
+              "rejectUnauthorized": false
+            }
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-295"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "CONFIG-TLS-VERIFY",
+            "aliases": [
+              "CWE-295"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "CONFIG-TLS-VERIFY",
+                "config_path": "tls.rejectUnauthorized",
+                "observed": false,
+                "limitation": "Applies if this normalized setting controls the actual TLS client; deployment wiring is not independently checked.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/295.html"
+              }
+            ],
+            "remediation": "Enable certificate verification and configure the intended trusted CA instead of accepting arbitrary certificates."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.780Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "tls-enabled",
+      "category": "deployment_config",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.03,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "tls": {
+              "rejectUnauthorized": true
+            }
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.780Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "prod-debug",
+      "category": "deployment_config",
+      "expected": [
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "observed": [
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.05,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "production",
+            "debug": true
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-489"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "CONFIG-PRODUCTION-DEBUG",
+            "aliases": [
+              "CWE-489"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "CONFIG-PRODUCTION-DEBUG",
+                "config_path": "debug",
+                "observed": true,
+                "limitation": "Debug mode may expose internals; this check does not prove sensitive data is present or reachable.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/489.html"
+              }
+            ],
+            "remediation": "Disable production debug behavior and inspect logging/error responses for sensitive information."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.780Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "prod-quiet",
+      "category": "deployment_config",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.03,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "production",
+            "debug": false
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.780Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "dev-debug",
+      "category": "deployment_config",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.02,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "development",
+            "debug": true
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.780Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "combined-risk",
+      "category": "deployment_config",
+      "expected": [
+        "CONFIG-TLS-VERIFY",
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "observed": [
+        "CONFIG-TLS-VERIFY",
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.35,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "production",
+            "debug": true,
+            "tls": {
+              "rejectUnauthorized": false
+            }
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 2,
+        "issues": [
+          "CWE-295",
+          "CWE-489"
+        ],
+        "summary": "The bounded rule set found 2 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "CONFIG-TLS-VERIFY",
+            "aliases": [
+              "CWE-295"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "CONFIG-TLS-VERIFY",
+                "config_path": "tls.rejectUnauthorized",
+                "observed": false,
+                "limitation": "Applies if this normalized setting controls the actual TLS client; deployment wiring is not independently checked.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/295.html"
+              }
+            ],
+            "remediation": "Enable certificate verification and configure the intended trusted CA instead of accepting arbitrary certificates."
+          },
+          {
+            "id": "CONFIG-PRODUCTION-DEBUG",
+            "aliases": [
+              "CWE-489"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "CONFIG-PRODUCTION-DEBUG",
+                "config_path": "debug",
+                "observed": true,
+                "limitation": "Debug mode may expose internals; this check does not prove sensitive data is present or reachable.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/489.html"
+              }
+            ],
+            "remediation": "Disable production debug behavior and inspect logging/error responses for sensitive information."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.780Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "missing-context",
+      "category": "deployment_config",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.03,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "debug": true
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Locally bound eval/Function names are suppressed across the snippet to reduce false positives, which may miss other calls. No code was executed."
+        },
+        "source": {
+          "name": "Built-in deterministic rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T15:23:26.780Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "typescript",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.27,
+      "known_reference_only": false
+    },
+    {
+      "id": "module",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.12,
+      "known_reference_only": false
+    },
+    {
+      "id": "url",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.02,
+      "known_reference_only": false
+    },
+    {
+      "id": "range",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.09,
+      "known_reference_only": false
+    },
+    {
+      "id": "manifest-range",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.34,
+      "known_reference_only": false
+    },
+    {
+      "id": "malformed",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.05,
+      "known_reference_only": false
+    },
+    {
+      "id": "minimist-1.2.5",
+      "category": "advisory",
+      "expected": [
+        "CVE-2021-44906"
+      ],
+      "observed": [
+        "CVE-2021-44906"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1490.76,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "ecosystem": "npm",
+          "name": "minimist",
+          "version": "1.2.5"
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CVE-2021-44906"
+        ],
+        "summary": "OSV returned 1 distinct known vulnerability group(s) for minimist@1.2.5. Review the cited advisories before use; this is a dependency-only review.",
+        "findings": [
+          {
+            "id": "CVE-2021-44906",
+            "aliases": [
+              "CVE-2021-44906",
+              "GHSA-xvch-5gv4-984h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "critical",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "minimist",
+                  "version": "1.2.5"
+                },
+                "advisory_id": "GHSA-xvch-5gv4-984h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
+                "modified": "2026-03-13T22:11:59.523514Z",
+                "summary": "Prototype Pollution in minimist",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/issues/11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/issues/164"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/pull/24"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/substack/minimist"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "1.2.6",
+                  "0.2.4"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "OSV known advisories for the supplied exact npm package version"
+          ],
+          "not_checked": [
+            "package existence or publisher identity",
+            "malicious packages",
+            "transitive dependencies",
+            "source code",
+            "configuration",
+            "credential exposure",
+            "exploitability in the calling application"
+          ],
+          "uncertainty": "OSV reports version matches; its matching can be fuzzy and its coverage can be incomplete. Absence of advisories is not a security guarantee."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-02T15:23:28.271Z",
+          "pages": [
+            {
+              "sha256": "ff4e4fe73769c344872896bd1b3270b78a308039fd12c5e14bae4a593b4988e6",
+              "bytes": 2627
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              },
+              "retrieved_at": "2026-11-02T15:23:28.271Z"
+            }
+          ]
+        }
+      },
+      "known_reference_only": true
+    },
+    {
+      "id": "minimist-1.2.6",
+      "category": "advisory",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 677.41,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "ecosystem": "npm",
+          "name": "minimist",
+          "version": "1.2.6"
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "OSV returned no known advisories for minimist@1.2.6 at lookup time. This does not establish that the package exists or is safe; no Secure verdict is issued.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "OSV known advisories for the supplied exact npm package version"
+          ],
+          "not_checked": [
+            "package existence or publisher identity",
+            "malicious packages",
+            "transitive dependencies",
+            "source code",
+            "configuration",
+            "credential exposure",
+            "exploitability in the calling application"
+          ],
+          "uncertainty": "OSV reports version matches; its matching can be fuzzy and its coverage can be incomplete. Absence of advisories is not a security guarantee."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-02T15:23:28.949Z",
+          "pages": [
+            {
+              "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "bytes": 2
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.6"
+              },
+              "retrieved_at": "2026-11-02T15:23:28.949Z"
+            }
+          ]
+        }
+      },
+      "known_reference_only": true
+    },
+    {
+      "id": "json5-2.2.1",
+      "category": "advisory",
+      "expected": [
+        "CVE-2022-46175"
+      ],
+      "observed": [
+        "CVE-2022-46175"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 348.43,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "ecosystem": "npm",
+          "name": "json5",
+          "version": "2.2.1"
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CVE-2022-46175"
+        ],
+        "summary": "OSV returned 1 distinct known vulnerability group(s) for json5@2.2.1. Review the cited advisories before use; this is a dependency-only review.",
+        "findings": [
+          {
+            "id": "CVE-2022-46175",
+            "aliases": [
+              "CVE-2022-46175",
+              "GHSA-9c47-m6qq-7p4h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "high",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "json5",
+                  "version": "2.2.1"
+                },
+                "advisory_id": "GHSA-9c47-m6qq-7p4h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+                "modified": "2026-09-10T03:49:56.250129993Z",
+                "summary": "Prototype Pollution in JSON5 via Parse Method",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+                  },
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-46175"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/199"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/295"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/pull/298"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/json5/json5"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "2.2.2",
+                  "1.0.2"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "OSV known advisories for the supplied exact npm package version"
+          ],
+          "not_checked": [
+            "package existence or publisher identity",
+            "malicious packages",
+            "transitive dependencies",
+            "source code",
+            "configuration",
+            "credential exposure",
+            "exploitability in the calling application"
+          ],
+          "uncertainty": "OSV reports version matches; its matching can be fuzzy and its coverage can be incomplete. Absence of advisories is not a security guarantee."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-02T15:23:29.298Z",
+          "pages": [
+            {
+              "sha256": "4fed5b9de0b631a5a60193d5f8af241346e7aed8cae4e91bee293bf5d59c7efb",
+              "bytes": 5079
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              },
+              "retrieved_at": "2026-11-02T15:23:29.298Z"
+            }
+          ]
+        }
+      },
+      "known_reference_only": true
+    },
+    {
+      "id": "json5-2.2.2",
+      "category": "advisory",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 407.45,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "ecosystem": "npm",
+          "name": "json5",
+          "version": "2.2.2"
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "OSV returned no known advisories for json5@2.2.2 at lookup time. This does not establish that the package exists or is safe; no Secure verdict is issued.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "OSV known advisories for the supplied exact npm package version"
+          ],
+          "not_checked": [
+            "package existence or publisher identity",
+            "malicious packages",
+            "transitive dependencies",
+            "source code",
+            "configuration",
+            "credential exposure",
+            "exploitability in the calling application"
+          ],
+          "uncertainty": "OSV reports version matches; its matching can be fuzzy and its coverage can be incomplete. Absence of advisories is not a security guarantee."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-02T15:23:29.705Z",
+          "pages": [
+            {
+              "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "bytes": 2
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.2"
+              },
+              "retrieved_at": "2026-11-02T15:23:29.705Z"
+            }
+          ]
+        }
+      },
+      "known_reference_only": true
+    },
+    {
+      "id": "mixed-manifest",
+      "category": "manifest",
+      "expected": [
+        "CVE-2021-44906",
+        "CVE-2022-46175"
+      ],
+      "observed": [
+        "CVE-2021-44906",
+        "CVE-2022-46175"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 699.77,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "package_json",
+          "packages": [
+            {
+              "ecosystem": "npm",
+              "name": "json5",
+              "version": "2.2.1"
+            },
+            {
+              "ecosystem": "npm",
+              "name": "minimist",
+              "version": "1.2.5"
+            }
+          ]
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 2,
+        "issues": [
+          "CVE-2021-44906",
+          "CVE-2022-46175"
+        ],
+        "summary": "Checked 2 exact declared npm versions against OSV; found 2 distinct known advisory groups. No transitive dependencies or install scripts were checked.",
+        "findings": [
+          {
+            "id": "CVE-2021-44906",
+            "aliases": [
+              "CVE-2021-44906",
+              "GHSA-xvch-5gv4-984h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "critical",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "minimist",
+                  "version": "1.2.5"
+                },
+                "advisory_id": "GHSA-xvch-5gv4-984h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
+                "modified": "2026-03-13T22:11:59.523514Z",
+                "summary": "Prototype Pollution in minimist",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/issues/11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/issues/164"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/pull/24"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/substack/minimist"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "1.2.6",
+                  "0.2.4"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          },
+          {
+            "id": "CVE-2022-46175",
+            "aliases": [
+              "CVE-2022-46175",
+              "GHSA-9c47-m6qq-7p4h"
+            ],
+            "kind": "advisory",
+            "confidence": "source_reported",
+            "severity": "high",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+            "evidence": [
+              {
+                "package": {
+                  "ecosystem": "npm",
+                  "name": "json5",
+                  "version": "2.2.1"
+                },
+                "advisory_id": "GHSA-9c47-m6qq-7p4h",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+                "modified": "2026-09-10T03:49:56.250129993Z",
+                "summary": "Prototype Pollution in JSON5 via Parse Method",
+                "cwe_ids": [
+                  "CWE-1321"
+                ],
+                "reported_severity": [
+                  {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H"
+                  }
+                ],
+                "references": [
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+                  },
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-46175"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/199"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/issues/295"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/pull/298"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/json5/json5"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"
+                  }
+                ],
+                "fixed_versions_reported": [
+                  "2.2.2",
+                  "1.0.2"
+                ]
+              }
+            ],
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "OSV known advisories for the supplied exact npm package version"
+          ],
+          "not_checked": [
+            "package existence or publisher identity",
+            "malicious packages",
+            "transitive dependencies",
+            "source code",
+            "configuration",
+            "credential exposure",
+            "exploitability in the calling application"
+          ],
+          "uncertainty": "OSV reports version matches; its matching can be fuzzy and its coverage can be incomplete. Absence of advisories is not a security guarantee."
+        },
+        "source": {
+          "name": "OSV.dev",
+          "endpoint": "https://api.osv.dev/v1/query",
+          "retrieved_at": "2026-11-02T15:23:30.405Z",
+          "pages": [
+            {
+              "sha256": "44435c7898b5615abc5bebf0b013cea99d5f2796c841f40b52511259bcd086ee",
+              "bytes": 5079
+            },
+            {
+              "sha256": "3a9b0ea1c466155d86caa077583abae3e6f5500e5318f9babc95df752cddfb51",
+              "bytes": 2627
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "json5",
+                "version": "2.2.1"
+              },
+              "retrieved_at": "2026-11-02T15:23:30.044Z"
+            },
+            {
+              "package": {
+                "ecosystem": "npm",
+                "name": "minimist",
+                "version": "1.2.5"
+              },
+              "retrieved_at": "2026-11-02T15:23:30.405Z"
+            }
+          ]
+        }
+      },
+      "known_reference_only": true
+    }
+  ],
+  "source_captures": [
+    {
+      "request": "{\"package\":{\"name\":\"minimist\",\"ecosystem\":\"npm\"},\"version\":\"1.2.5\"}",
+      "status": 200,
+      "body": "{\"vulns\":[{\"id\":\"GHSA-xvch-5gv4-984h\",\"summary\":\"Prototype Pollution in minimist\",\"details\":\"Minimist prior to 1.2.6 and 0.2.4 is vulnerable to Prototype Pollution via file `index.js`, function `setKey()` (lines 69-95).\",\"aliases\":[\"CVE-2021-44906\"],\"modified\":\"2026-03-13T22:11:59.523514Z\",\"published\":\"2022-03-18T00:01:09Z\",\"database_specific\":{\"nvd_published_at\":\"2022-03-17T16:15:00Z\",\"cwe_ids\":[\"CWE-1321\"],\"severity\":\"CRITICAL\",\"github_reviewed\":true,\"github_reviewed_at\":\"2022-03-18T23:13:40Z\"},\"references\":[{\"type\":\"ADVISORY\",\"url\":\"https://nvd.nist.gov/vuln/detail/CVE-2021-44906\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/issues/11\"},{\"type\":\"WEB\",\"url\":\"https://github.com/substack/minimist/issues/164\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/pull/24\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11\"},{\"type\":\"WEB\",\"url\":\"https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commits/v0.2.4\"},{\"type\":\"PACKAGE\",\"url\":\"https://github.com/substack/minimist\"},{\"type\":\"WEB\",\"url\":\"https://github.com/substack/minimist/blob/master/index.js#L69\"},{\"type\":\"WEB\",\"url\":\"https://security.netapp.com/advisory/ntap-20240621-0006\"},{\"type\":\"WEB\",\"url\":\"https://snyk.io/vuln/SNYK-JS-MINIMIST-559764\"},{\"type\":\"WEB\",\"url\":\"https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068\"}],\"affected\":[{\"package\":{\"name\":\"minimist\",\"ecosystem\":\"npm\",\"purl\":\"pkg:npm/minimist\"},\"ranges\":[{\"type\":\"SEMVER\",\"events\":[{\"introduced\":\"1.0.0\"},{\"fixed\":\"1.2.6\"}]}],\"database_specific\":{\"source\":\"https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-xvch-5gv4-984h/GHSA-xvch-5gv4-984h.json\"}},{\"package\":{\"name\":\"minimist\",\"ecosystem\":\"npm\",\"purl\":\"pkg:npm/minimist\"},\"ranges\":[{\"type\":\"SEMVER\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"0.2.4\"}]}],\"database_specific\":{\"source\":\"https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-xvch-5gv4-984h/GHSA-xvch-5gv4-984h.json\"}}],\"schema_version\":\"1.9.0\",\"severity\":[{\"type\":\"CVSS_V3\",\"score\":\"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"}]}]}"
+    },
+    {
+      "request": "{\"package\":{\"name\":\"minimist\",\"ecosystem\":\"npm\"},\"version\":\"1.2.6\"}",
+      "status": 200,
+      "body": "{}"
+    },
+    {
+      "request": "{\"package\":{\"name\":\"json5\",\"ecosystem\":\"npm\"},\"version\":\"2.2.1\"}",
+      "status": 200,
+      "body": "{\"vulns\":[{\"id\":\"GHSA-9c47-m6qq-7p4h\",\"summary\":\"Prototype Pollution in JSON5 via Parse Method\",\"details\":\"The `parse` method of the JSON5 library before and including version `2.2.1` does not restrict parsing of keys named `__proto__`, allowing specially crafted strings to pollute the prototype of the resulting object.\\n\\nThis vulnerability pollutes the prototype of the object returned by `JSON5.parse` and not the global Object prototype, which is the commonly understood definition of Prototype Pollution. However, polluting the prototype of a single object can have significant security impact for an application if the object is later used in trusted operations.\\n\\n## Impact\\nThis vulnerability could allow an attacker to set arbitrary and unexpected keys on the object returned from `JSON5.parse`. The actual impact will depend on how applications utilize the returned object and how they filter unwanted keys, but could include denial of service, cross-site scripting, elevation of privilege, and in extreme cases, remote code execution.\\n\\n## Mitigation\\nThis vulnerability is patched in json5 v2.2.2 and later. A patch has also been backported for json5 v1 in versions v1.0.2 and later.\\n\\n## Details\\n \\nSuppose a developer wants to allow users and admins to perform some risky operation, but they want to restrict what non-admins can do. To accomplish this, they accept a JSON blob from the user, parse it using `JSON5.parse`, confirm that the provided data does not set some sensitive keys, and then performs the risky operation using the validated data:\\n \\n```js\\nconst JSON5 = require('json5');\\n\\nconst doSomethingDangerous = (props) =\\u003e {\\n  if (props.isAdmin) {\\n    console.log('Doing dangerous thing as admin.');\\n  } else {\\n    console.log('Doing dangerous thing as user.');\\n  }\\n};\\n\\nconst secCheckKeysSet = (obj, searchKeys) =\\u003e {\\n  let searchKeyFound = false;\\n  Object.keys(obj).forEach((key) =\\u003e {\\n    if (searchKeys.indexOf(key) \\u003e -1) {\\n      searchKeyFound = true;\\n    }\\n  });\\n  return searchKeyFound;\\n};\\n\\nconst props = JSON5.parse('{\\\"foo\\\": \\\"bar\\\"}');\\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\\n  doSomethingDangerous(props); // \\\"Doing dangerous thing as user.\\\"\\n} else {\\n  throw new Error('Forbidden...');\\n}\\n```\\n \\nIf the user attempts to set the `isAdmin` key, their request will be rejected:\\n \\n```js\\nconst props = JSON5.parse('{\\\"foo\\\": \\\"bar\\\", \\\"isAdmin\\\": true}');\\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\\n  doSomethingDangerous(props);\\n} else {\\n  throw new Error('Forbidden...'); // Error: Forbidden...\\n}\\n```\\n \\nHowever, users can instead set the `__proto__` key to `{\\\"isAdmin\\\": true}`. `JSON5` will parse this key and will set the `isAdmin` key on the prototype of the returned object, allowing the user to bypass the security check and run their request as an admin:\\n \\n```js\\nconst props = JSON5.parse('{\\\"foo\\\": \\\"bar\\\", \\\"__proto__\\\": {\\\"isAdmin\\\": true}}');\\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\\n  doSomethingDangerous(props); // \\\"Doing dangerous thing as admin.\\\"\\n} else {\\n  throw new Error('Forbidden...');\\n}\\n ```\",\"aliases\":[\"CVE-2022-46175\"],\"modified\":\"2026-09-10T03:49:56.250129993Z\",\"published\":\"2022-12-29T01:51:03Z\",\"database_specific\":{\"nvd_published_at\":\"2022-12-24T04:15:00Z\",\"cwe_ids\":[\"CWE-1321\"],\"severity\":\"HIGH\",\"github_reviewed\":true,\"github_reviewed_at\":\"2022-12-29T01:51:03Z\"},\"references\":[{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h\"},{\"type\":\"ADVISORY\",\"url\":\"https://nvd.nist.gov/vuln/detail/CVE-2022-46175\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/issues/199\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/issues/295\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/pull/298\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8\"},{\"type\":\"PACKAGE\",\"url\":\"https://github.com/json5/json5\"},{\"type\":\"WEB\",\"url\":\"https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html\"},{\"type\":\"WEB\",\"url\":\"https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE\"}],\"affected\":[{\"package\":{\"name\":\"json5\",\"ecosystem\":\"npm\",\"purl\":\"pkg:npm/json5\"},\"ranges\":[{\"type\":\"SEMVER\",\"events\":[{\"introduced\":\"2.0.0\"},{\"fixed\":\"2.2.2\"}]}],\"database_specific\":{\"source\":\"https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/12/GHSA-9c47-m6qq-7p4h/GHSA-9c47-m6qq-7p4h.json\"}},{\"package\":{\"name\":\"json5\",\"ecosystem\":\"npm\",\"purl\":\"pkg:npm/json5\"},\"ranges\":[{\"type\":\"SEMVER\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"1.0.2\"}]}],\"database_specific\":{\"source\":\"https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/12/GHSA-9c47-m6qq-7p4h/GHSA-9c47-m6qq-7p4h.json\"}}],\"schema_version\":\"1.9.0\",\"severity\":[{\"type\":\"CVSS_V3\",\"score\":\"CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H\"}]}]}"
+    },
+    {
+      "request": "{\"package\":{\"name\":\"json5\",\"ecosystem\":\"npm\"},\"version\":\"2.2.2\"}",
+      "status": 200,
+      "body": "{}"
+    },
+    {
+      "request": "{\"package\":{\"name\":\"json5\",\"ecosystem\":\"npm\"},\"version\":\"2.2.1\"}",
+      "status": 200,
+      "body": "{\"vulns\":[{\"id\":\"GHSA-9c47-m6qq-7p4h\",\"summary\":\"Prototype Pollution in JSON5 via Parse Method\",\"details\":\"The `parse` method of the JSON5 library before and including version `2.2.1` does not restrict parsing of keys named `__proto__`, allowing specially crafted strings to pollute the prototype of the resulting object.\\n\\nThis vulnerability pollutes the prototype of the object returned by `JSON5.parse` and not the global Object prototype, which is the commonly understood definition of Prototype Pollution. However, polluting the prototype of a single object can have significant security impact for an application if the object is later used in trusted operations.\\n\\n## Impact\\nThis vulnerability could allow an attacker to set arbitrary and unexpected keys on the object returned from `JSON5.parse`. The actual impact will depend on how applications utilize the returned object and how they filter unwanted keys, but could include denial of service, cross-site scripting, elevation of privilege, and in extreme cases, remote code execution.\\n\\n## Mitigation\\nThis vulnerability is patched in json5 v2.2.2 and later. A patch has also been backported for json5 v1 in versions v1.0.2 and later.\\n\\n## Details\\n \\nSuppose a developer wants to allow users and admins to perform some risky operation, but they want to restrict what non-admins can do. To accomplish this, they accept a JSON blob from the user, parse it using `JSON5.parse`, confirm that the provided data does not set some sensitive keys, and then performs the risky operation using the validated data:\\n \\n```js\\nconst JSON5 = require('json5');\\n\\nconst doSomethingDangerous = (props) =\\u003e {\\n  if (props.isAdmin) {\\n    console.log('Doing dangerous thing as admin.');\\n  } else {\\n    console.log('Doing dangerous thing as user.');\\n  }\\n};\\n\\nconst secCheckKeysSet = (obj, searchKeys) =\\u003e {\\n  let searchKeyFound = false;\\n  Object.keys(obj).forEach((key) =\\u003e {\\n    if (searchKeys.indexOf(key) \\u003e -1) {\\n      searchKeyFound = true;\\n    }\\n  });\\n  return searchKeyFound;\\n};\\n\\nconst props = JSON5.parse('{\\\"foo\\\": \\\"bar\\\"}');\\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\\n  doSomethingDangerous(props); // \\\"Doing dangerous thing as user.\\\"\\n} else {\\n  throw new Error('Forbidden...');\\n}\\n```\\n \\nIf the user attempts to set the `isAdmin` key, their request will be rejected:\\n \\n```js\\nconst props = JSON5.parse('{\\\"foo\\\": \\\"bar\\\", \\\"isAdmin\\\": true}');\\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\\n  doSomethingDangerous(props);\\n} else {\\n  throw new Error('Forbidden...'); // Error: Forbidden...\\n}\\n```\\n \\nHowever, users can instead set the `__proto__` key to `{\\\"isAdmin\\\": true}`. `JSON5` will parse this key and will set the `isAdmin` key on the prototype of the returned object, allowing the user to bypass the security check and run their request as an admin:\\n \\n```js\\nconst props = JSON5.parse('{\\\"foo\\\": \\\"bar\\\", \\\"__proto__\\\": {\\\"isAdmin\\\": true}}');\\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\\n  doSomethingDangerous(props); // \\\"Doing dangerous thing as admin.\\\"\\n} else {\\n  throw new Error('Forbidden...');\\n}\\n ```\",\"aliases\":[\"CVE-2022-46175\"],\"modified\":\"2026-09-10T03:49:56.250129993Z\",\"published\":\"2022-12-29T01:51:03Z\",\"database_specific\":{\"cwe_ids\":[\"CWE-1321\"],\"severity\":\"HIGH\",\"github_reviewed\":true,\"github_reviewed_at\":\"2022-12-29T01:51:03Z\",\"nvd_published_at\":\"2022-12-24T04:15:00Z\"},\"references\":[{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h\"},{\"type\":\"ADVISORY\",\"url\":\"https://nvd.nist.gov/vuln/detail/CVE-2022-46175\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/issues/199\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/issues/295\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/pull/298\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972\"},{\"type\":\"WEB\",\"url\":\"https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8\"},{\"type\":\"PACKAGE\",\"url\":\"https://github.com/json5/json5\"},{\"type\":\"WEB\",\"url\":\"https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html\"},{\"type\":\"WEB\",\"url\":\"https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE\"}],\"affected\":[{\"package\":{\"name\":\"json5\",\"ecosystem\":\"npm\",\"purl\":\"pkg:npm/json5\"},\"ranges\":[{\"type\":\"SEMVER\",\"events\":[{\"introduced\":\"2.0.0\"},{\"fixed\":\"2.2.2\"}]}],\"database_specific\":{\"source\":\"https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/12/GHSA-9c47-m6qq-7p4h/GHSA-9c47-m6qq-7p4h.json\"}},{\"package\":{\"name\":\"json5\",\"ecosystem\":\"npm\",\"purl\":\"pkg:npm/json5\"},\"ranges\":[{\"type\":\"SEMVER\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"1.0.2\"}]}],\"database_specific\":{\"source\":\"https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/12/GHSA-9c47-m6qq-7p4h/GHSA-9c47-m6qq-7p4h.json\"}}],\"schema_version\":\"1.9.0\",\"severity\":[{\"type\":\"CVSS_V3\",\"score\":\"CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H\"}]}]}"
+    },
+    {
+      "request": "{\"package\":{\"name\":\"minimist\",\"ecosystem\":\"npm\"},\"version\":\"1.2.5\"}",
+      "status": 200,
+      "body": "{\"vulns\":[{\"id\":\"GHSA-xvch-5gv4-984h\",\"summary\":\"Prototype Pollution in minimist\",\"details\":\"Minimist prior to 1.2.6 and 0.2.4 is vulnerable to Prototype Pollution via file `index.js`, function `setKey()` (lines 69-95).\",\"aliases\":[\"CVE-2021-44906\"],\"modified\":\"2026-03-13T22:11:59.523514Z\",\"published\":\"2022-03-18T00:01:09Z\",\"database_specific\":{\"github_reviewed\":true,\"github_reviewed_at\":\"2022-03-18T23:13:40Z\",\"nvd_published_at\":\"2022-03-17T16:15:00Z\",\"cwe_ids\":[\"CWE-1321\"],\"severity\":\"CRITICAL\"},\"references\":[{\"type\":\"ADVISORY\",\"url\":\"https://nvd.nist.gov/vuln/detail/CVE-2021-44906\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/issues/11\"},{\"type\":\"WEB\",\"url\":\"https://github.com/substack/minimist/issues/164\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/pull/24\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11\"},{\"type\":\"WEB\",\"url\":\"https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip\"},{\"type\":\"WEB\",\"url\":\"https://github.com/minimistjs/minimist/commits/v0.2.4\"},{\"type\":\"PACKAGE\",\"url\":\"https://github.com/substack/minimist\"},{\"type\":\"WEB\",\"url\":\"https://github.com/substack/minimist/blob/master/index.js#L69\"},{\"type\":\"WEB\",\"url\":\"https://security.netapp.com/advisory/ntap-20240621-0006\"},{\"type\":\"WEB\",\"url\":\"https://snyk.io/vuln/SNYK-JS-MINIMIST-559764\"},{\"type\":\"WEB\",\"url\":\"https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068\"}],\"affected\":[{\"package\":{\"name\":\"minimist\",\"ecosystem\":\"npm\",\"purl\":\"pkg:npm/minimist\"},\"ranges\":[{\"type\":\"SEMVER\",\"events\":[{\"introduced\":\"1.0.0\"},{\"fixed\":\"1.2.6\"}]}],\"database_specific\":{\"source\":\"https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-xvch-5gv4-984h/GHSA-xvch-5gv4-984h.json\"}},{\"package\":{\"name\":\"minimist\",\"ecosystem\":\"npm\",\"purl\":\"pkg:npm/minimist\"},\"ranges\":[{\"type\":\"SEMVER\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"0.2.4\"}]}],\"database_specific\":{\"source\":\"https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/03/GHSA-xvch-5gv4-984h/GHSA-xvch-5gv4-984h.json\"}}],\"schema_version\":\"1.9.0\",\"severity\":[{\"type\":\"CVSS_V3\",\"score\":\"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"}]}]}"
+    }
+  ],
+  "limitations": [
+    "Self-authored evaluation, not an independent human audit or blinded holdout.",
+    "Cases were frozen before first execution; the existing implementation was visible to the author. Future tuning turns this suite into regression material.",
+    "Package labels cover two cited historical advisories; new source findings are unresolved label drift until independently reviewed, not automatically false positives.",
+    "The manifest shares advisory lineages with package cases and is not pooled into headline metrics.",
+    "Wilson intervals are descriptive for this convenience sample, not population accuracy guarantees.",
+    "No finding here establishes attacker control, exploitability, whole-repository security, production capacity or Telegraph payment success."
+  ]
+}

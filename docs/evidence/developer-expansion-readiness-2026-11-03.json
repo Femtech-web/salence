@@ -1,0 +1,383 @@
+{
+  "checked_at": "2026-11-03T06:13:53.460717+00:00",
+  "status": "initial_developer_security_expansion_verified_deeper_analysis_pending",
+  "fully_finished": false,
+  "registration": {
+    "id": 4934,
+    "routing_id": 905227,
+    "state": "active",
+    "yaml_sha256": "0x2af2b75b888fd47935647d93d1ed87c3bd13ee658d0a0ad6e2e5455c00bb54f5",
+    "deployment_version": "aed78f7d-8133-4f97-9d59-74c29b6c9dac"
+  },
+  "hosted_forms": [
+    "exact npm version",
+    "pinned package_json manifest",
+    "javascript ECMAScript 2024 script",
+    "deployment_config",
+    "agent_action",
+    "credential_metadata",
+    "github_workflow normalized metadata",
+    "vulnerability_context exact CVEs"
+  ],
+  "intelligence_roles": {
+    "OSV": "Known exact-version advisory matches aggregated from original advisory publishers.",
+    "CISA_KEV": "Dated catalog observations from CISA official mirror; absent is not unexploited.",
+    "FIRST_EPSS": "Dated 30-day exploitation predictions, not severity or project compromise.",
+    "versioned_policy_rules": "Risk indicators derived from caller-supplied facts; no runtime attestation or enforcement."
+  },
+  "validation": {
+    "engineering_tests_passed": 68,
+    "typecheck_passed": true,
+    "build_passed": true,
+    "local_expansion_cases": 8,
+    "public_expansion_cases": 8,
+    "public_cases_passed": 8,
+    "policy_conformance_self_assessment": {
+      "cases": 24,
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "wilson95": [
+          0.7846829880728186,
+          1
+        ]
+      },
+      "recall": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "wilson95": [
+          0.7846829880728186,
+          1
+        ]
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0,
+        "wilson95": [
+          0,
+          0.2775401687666166
+        ]
+      },
+      "exact_case_matches": {
+        "numerator": 24,
+        "denominator": 24,
+        "value": 1,
+        "wilson95": [
+          0.8620194241710247,
+          1
+        ]
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": 0.07,
+        "p95": 1.01,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "bounded_load": {
+      "total_requests": 69,
+      "normal_requests": 49,
+      "normal_expectation_matches": 49
+    },
+    "cpu_adaptive_groups": [
+      {
+        "dimensions": {
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 1190,
+          "cpuTimeP95": 10967,
+          "cpuTimeP99": 18218
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 71,
+          "subrequests": 9
+        }
+      }
+    ],
+    "cpu_limit_ms": 1000
+  },
+  "paid_context": {
+    "state": "delivered_with_receipt",
+    "amount_uusdc": "10000",
+    "canonical_fields_valid": true,
+    "receipt_registration": "4934",
+    "settlement_tx": "0x35f4e07d1c2eb73c7e88520dcaeef06171c4f6a8bbf326a5627ca5c10e368a5e",
+    "actual_transfer_verified": true,
+    "signal_hash": "0x88c290868dc3b270991fa883a87d012442563f0bacae50996dfb7b44e2c141ab",
+    "signal_commitment_verified": true,
+    "canonical_differences": []
+  },
+  "paid_agent_action": {
+    "state": "settled_signal_recovered_receipt_unavailable",
+    "actual_transfer_matched": true,
+    "signal_hash": "0xb8c3547abd987468e58d7a666be95bf3ffb587ddbc36fd369a7727932d443146",
+    "commitment_verified": true,
+    "exact_request_matched": true,
+    "findings": 3,
+    "original_http_receipt_available": false,
+    "original_canonical_http_envelope_available": false,
+    "payment_resubmitted": false
+  },
+  "pending_depth": [
+    "Resolved lockfile inventories rather than declared versions only.",
+    "Deeper tested JavaScript/TypeScript source-to-sink checks.",
+    "Raw CI workflow parsing, rather than normalized metadata assertions.",
+    "Source-local secret detection/redaction before public network submission.",
+    "Project-level exposure/authorized incident correlation and triage.",
+    "Independent external assessment, reviewer/public repository access and actual demo/submission packaging."
+  ],
+  "limitations": [
+    "68 tests and policy self-assessment do not establish independently measured whole-security accuracy.",
+    "No raw secret values, commands or account credentials are validated/executed.",
+    "Not a project compromise detector, scanner sandbox or runtime approval enforcement system.",
+    "OSV/GitHub overlap is not counted as independent confirmation.",
+    "Required source failures/staleness remain incomplete errors; missing predictions/null verdicts stay unknown.",
+    "Counts can include multiple policy indicators for one action, not distinct confirmed exploits.",
+    "Canonical empty-result conversion remains partial; rich evidence is retrieved from original signals.",
+    "Adaptive metrics can include other traffic and do not prove a sustained uptime SLO.",
+    "Actual edge 429 transition remains unverified."
+  ],
+  "source_manifest_sha256": "acb133bb5aee12d5a03d45995fe97bd63f349d5e5c34ddaba8bd1cc90b64dd90",
+  "source_files": [
+    [
+      "benchmark/assessment-v2.json",
+      "ea4337d99f0832d36a0d4722a6ecb6b757e8d7f510f40f282d490b94c9b98acc"
+    ],
+    [
+      "benchmark/cases.json",
+      "a4cc2a0eee206cd2038ab5fc8a07b995f5ba0a31bf7850920891d24c0f51a8da"
+    ],
+    [
+      "benchmark/developer-context-v1.json",
+      "08649b523bf625172a4882631a0ff979532512ba6297e21517d9db387e210589"
+    ],
+    [
+      "examples/agent-action-risk.json",
+      "38cc9c7a63afbbc1f77ea9327a4ab684c2d83c6224857a7e5d9f50b9f07bce47"
+    ],
+    [
+      "examples/credential-exposure-metadata.json",
+      "45709ddba2eebc484a7297c5eb73597f6559b97c47e1d1ed7be03fca696f757a"
+    ],
+    [
+      "examples/deployment-config.json",
+      "e87318610760ce279423d11b9e7c8d8dcfe7ab032b0f6c2ef3ac973c89468f5e"
+    ],
+    [
+      "examples/github-workflow-risk.json",
+      "72c7e889b8b7138cc7530f97191fd3dd3cea7bf504ebe8dfa00cdb333feaa85b"
+    ],
+    [
+      "examples/javascript-risk.json",
+      "bf9e38751233ec1ca176a20ef1763cd6780de382c6f693a3713c21df54943308"
+    ],
+    [
+      "examples/npm-package.json",
+      "e920e865405e0e9854e6119fe6ae80bc9c6a10f36d4954d63163e42b7663cd31"
+    ],
+    [
+      "examples/pinned-manifest.json",
+      "8857f501c7c2b2dd2f26c727c6d08af0521c65278cfa40789efe8da55a0ce1ec"
+    ],
+    [
+      "examples/vulnerability-context.json",
+      "b970372238f9ff17ba50d5c8f763d572a58ba7a2e699ed52089be3841784d0c8"
+    ],
+    [
+      "package-lock.json",
+      "37aefad32d0268ddbd509fc6dd3950d73b3a32b7561d3018fa4987bccfcc75b1"
+    ],
+    [
+      "package.json",
+      "2934a508581042939fa36b37f2342bdb3bcb189093f5f65a2501e5b15a01e096"
+    ],
+    [
+      "scripts/benchmark.ts",
+      "99d4730ba04df0da517c5ab56fb9ff294381b8c651c6788030fb63badaf3e5b9"
+    ],
+    [
+      "scripts/cli-network.ts",
+      "ed1ba084a36215d9fc2e363d52f7c0f793d552ee592a2c3c34871e355e90a91d"
+    ],
+    [
+      "scripts/cloudflare-metrics.ts",
+      "adb0d9d15e13b06b575c529c7462a5504bfdca10be3da4d8a0cd345a0a6ecd4b"
+    ],
+    [
+      "scripts/cloudflare-tail-summary.ts",
+      "7359cd66cc48eba691a9cde1b0cb735bc729d5a2096509817b7ed65f2bb8a790"
+    ],
+    [
+      "scripts/expansion-check.ts",
+      "537fd46543b25ce713cf6f1a62ebba53fbea22407a2e9c746712bec2cfc2a348"
+    ],
+    [
+      "scripts/miner-registration.ts",
+      "5ef4bb84278f029617b0129809e87fd8a6b8e01b3eb1630994cb763a33eea26b"
+    ],
+    [
+      "scripts/review-live.ts",
+      "ec5419e98fe9f1ee039fd467a9f65608b0213a04ad168dc3328ca4c1b333bb7e"
+    ],
+    [
+      "scripts/reviewer-check.ts",
+      "8351071e074487517d905a7f78874482515e3f3b020f33b5191fe4fe1a6284df"
+    ],
+    [
+      "scripts/signal-evidence.ts",
+      "ca5496fa962d3bda0ddd81b1be2f621a70936c7251fd1f4c6c8f2c2cd99ce4df"
+    ],
+    [
+      "scripts/telegraph-preflight.ts",
+      "bea9d3cb90e2354cea24697250f8a3ee7b09f4a00cabb3b58051d50b0baed359"
+    ],
+    [
+      "scripts/test-wallet.ts",
+      "234b2c442323f69ce18d36742dab1245f663103a1d5690b4e8526cecbef3771d"
+    ],
+    [
+      "scripts/worker-availability.ts",
+      "38e2bc0bf07cc07ffc07b2f230bd4266dbece5a58a020f26908d634de42a4790"
+    ],
+    [
+      "scripts/worker-load.ts",
+      "ffd1d658bdbd8c1397f9f15ddd2985d2726d5088ab52880a008bf5100e51c300"
+    ],
+    [
+      "scripts/worker-smoke.ts",
+      "df89e022322eca5cdd15af6400d81afb1644bd816ef51897006c27ee10fb84c9"
+    ],
+    [
+      "src/advisories/exploitation.ts",
+      "007e88a27155a737b0e88ac935926a8a9b5c7c716959b6e59fd835b2ec39f3c7"
+    ],
+    [
+      "src/advisories/osv.ts",
+      "7a385b553f4a8e93649c54f3264618a2bfba7a668e68e633f8137ff247dc76a5"
+    ],
+    [
+      "src/errors.ts",
+      "3d14dda1d83df41639778a5042270bfc88a2c213b91b82970ba98df2748b7f9c"
+    ],
+    [
+      "src/http/app.ts",
+      "aa7678e41ae2a98381350b8950e41a51de85680669851c3c4b51cf69f50549c6"
+    ],
+    [
+      "src/index.ts",
+      "4e3e3b251a72cb81db990c2917daf3b055aa0d94c69bf8c61be5faeca3926d20"
+    ],
+    [
+      "src/review/contracts.ts",
+      "69ec15d7ab316e6b93e527bb21f94ded1dde675e90551e616e9f784445ac8949"
+    ],
+    [
+      "src/review/developer-context.ts",
+      "4919cd973f2d4ab469a4da8f64466af456452d1a0377ed4e8ed7719ba3127177"
+    ],
+    [
+      "src/review/javascript-scope.ts",
+      "97383c9c608c964d0717124e1b8f5272798ae6812bc37b481b033bb607ce9d9e"
+    ],
+    [
+      "src/review/review.ts",
+      "3fb8d4082770da0c9d20a81ff3d163af0eaa12fff073805da2f709806db1f6fa"
+    ],
+    [
+      "src/review/static-checks.ts",
+      "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb"
+    ],
+    [
+      "src/review/target.ts",
+      "d5c4dd85b1653b6e8942c12d19f51d9b61262c9ca055d363868e8199386f3f84"
+    ],
+    [
+      "src/telegraph/challenge.ts",
+      "61d9b869027ceb36788e40bf7f5a334792ea3157a42a07ee8b5b099c7b0d54bc"
+    ],
+    [
+      "src/telegraph/miner-config.ts",
+      "4d5f7d247f67e44f119add78aca66e9f881f598267da97d5a4aa24458b6fd361"
+    ],
+    [
+      "src/telegraph/testnet.ts",
+      "c27fda120ca73d9056fab9fa75535e6505a8a8fc04e4446e72da54a8300592b3"
+    ],
+    [
+      "src/worker-validation.ts",
+      "5d9a042024d4433c099dff17857ce9a127f4a70f68ba2feea6c5279d9c5b5e8e"
+    ],
+    [
+      "src/worker.ts",
+      "d968ce0a799b4c6b3ff54ebb96bda869b26c3136fb98671411fc3f628a6b9359"
+    ],
+    [
+      "test/app.test.ts",
+      "1ebcf401db2e6a10664c1d63820f464c29a04b2b2c1d71d79935ce15280a09b9"
+    ],
+    [
+      "test/benchmark.test.ts",
+      "fb906afb75a07df52cf57b3f6ca40cb64c7047088e636f1cf7e1bb4b36a974b9"
+    ],
+    [
+      "test/coverage.test.ts",
+      "487e8d14f7a724fe6cce2c9d934de0177f41fcb659e2035a903f4f48fb330235"
+    ],
+    [
+      "test/developer-context.test.ts",
+      "8d783ece24b857c2ad394bbac8a447ab267148f6728ae8ec1d0b3e498a91da25"
+    ],
+    [
+      "test/exploitation.test.ts",
+      "f5503b1f344a096b7b7a17f4f6e78c1cd2b9ff4e08948eb9d91878b40569a962"
+    ],
+    [
+      "test/free-profile.test.ts",
+      "f7318905844352bcd3defc0bfa9adb4124cc69ebc5cd6eddd56dcae0962b3dea"
+    ],
+    [
+      "test/javascript-scope.test.ts",
+      "0efd1874680215e96063e4435f1009072204cac673b573fa983dcffb464607e1"
+    ],
+    [
+      "test/load-evidence.test.ts",
+      "6f1978fb1d7d7b7ea2c7a780e438cbcd99732dea4c167ee81ba51434db67a0c0"
+    ],
+    [
+      "test/registration.test.ts",
+      "ecd779d8a3238c88c5bb37b82f524ff396b86f5cb27c1963bf15aa6096d512cf"
+    ],
+    [
+      "test/review.test.ts",
+      "5ba42a6c63a8cfdff14730d4c384ff486bfe6ef653da56561729983059f3f792"
+    ],
+    [
+      "test/signal-evidence.test.ts",
+      "4111a9b98e1dbb71b95e0ec6a3b6ec6869709323e1528bf341b776631e2b126d"
+    ],
+    [
+      "test/telegraph.test.ts",
+      "264080813e094e9c0620f082f0f5c51711ac28252e0738c45f8628cbdae29ceb"
+    ],
+    [
+      "test/worker.test.ts",
+      "e50915f3192583fd99402bdadc2fed48eb93529b11f51afe9b821e79c124d106"
+    ],
+    [
+      "tsconfig.json",
+      "5c88b9966d3d0f345f6ae4850c7cb63da0bbfd7ed340457a5b41bf4210cad22b"
+    ],
+    [
+      "wrangler.jsonc",
+      "44b580455e5b33ac3bc2d74cabb52a5083a2004941d44bcfa7365d5d167213ee"
+    ]
+  ]
+}

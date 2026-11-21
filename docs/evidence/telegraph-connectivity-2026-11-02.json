@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-11-02T11:31:15.405315+00:00",
+  "endpoint": "https://devnode.telegraphprotocol.com/engine/v1/intents/SECURITY_REVIEW_GENERAL",
+  "observations": [
+    {
+      "client": "Node fetch",
+      "result": "fetch failed",
+      "cause_code": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "client": "curl",
+      "exit_code": 28,
+      "http_status": "000",
+      "result": "Failed to connect to devnode.telegraphprotocol.com port 443 after 10006 ms: Timeout was reached"
+    }
+  ],
+  "http_response_obtained": false,
+  "payment_signed": false,
+  "payment_submitted": false,
+  "note": "Dedicated wallet funding and official test-USDC mint succeeded through the Sepolia RPC; this file records a separate unpaid node connectivity failure, not a failed paid purchase.",
+  "latest_retry": {
+    "checked_at": "2026-11-02T12:05:46.632953+00:00",
+    "command": "npm run telegraph:quote",
+    "result": "fetch failed",
+    "stage": "before obtaining live schema and quote",
+    "payment_signed": false,
+    "payment_submitted": false
+  }
+}

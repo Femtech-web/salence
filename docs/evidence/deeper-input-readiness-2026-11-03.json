@@ -1,0 +1,165 @@
+{
+  "checked_at": "2026-11-03T06:48:20.435313+00:00",
+  "stage": "bounded deeper input evidence",
+  "stage_implemented_and_operator_verified": true,
+  "full_product_finished": false,
+  "submission_ready_claimed": false,
+  "registration_id": "4936",
+  "routing_id": 905227,
+  "yaml_sha256": "0x8961fcdf984cb1738ce4a3a5afb9c25fbe03b03fc82dac44ed12ff8b06aebd13",
+  "deployment_version": "01b49f4c-169a-4c79-ab20-33c7349a7e78",
+  "worker_url": "https://telegraph-evidence-security.truly-learning-app.workers.dev",
+  "engineering_tests": 80,
+  "clean_install_evidence": "docs/evidence/clean-install-deeper-2026-11-03.json",
+  "self_authored_conformance": {
+    "cases": 24,
+    "passed": 24,
+    "primary_rule_expected_indicators": 17,
+    "false_positive_indicators": 0,
+    "missed_expected_indicators": 0,
+    "independent_accuracy": false,
+    "evidence": "docs/evidence/benchmark-deeper-inputs-final-2026-11-03.json"
+  },
+  "public_expansion_cases": 14,
+  "public_expansion_evidence": "docs/evidence/expansion-deeper-public-final-2026-11-03.json",
+  "availability": {
+    "evidence": "docs/evidence/availability-deeper-2026-11-03.json",
+    "passed": 90,
+    "total": 90,
+    "duration": "10 minutes",
+    "uptime_slo_established": false
+  },
+  "load": {
+    "evidence": "docs/evidence/cloudflare-load-deeper-2026-11-03.json",
+    "requests": 69,
+    "normal_matches": 48,
+    "normal_requests": 49,
+    "failure": "Recovery probe timed out without HTTP response; cause not proven. All 48 scheduled requests matched. Original failure retained. Separate later availability checks succeeded.",
+    "quota_429_observed": false
+  },
+  "metrics": {
+    "evidence": "docs/evidence/cloudflare-metrics-deeper-final-2026-11-03.json",
+    "start": "2026-11-03T06:36:55.000Z",
+    "end": "2026-11-03T06:47:07.107Z",
+    "groups": [
+      {
+        "dimensions": {
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 3078,
+          "cpuTimeP95": 35984,
+          "cpuTimeP99": 48111
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 89,
+          "subrequests": 7
+        }
+      }
+    ],
+    "cpu_cap_ms": 1000,
+    "limitation": "Adaptive window includes other traffic and may not include the final availability probes. Counts/quantiles are not exact per-request measurements or worst-case guarantees."
+  },
+  "paid_new_inputs": [
+    {
+      "case": "typescript-shell",
+      "purchase_evidence": "docs/evidence/telegraph-security-preflight-own-typescript-shell-2026-11-03.json",
+      "signal_evidence": "docs/evidence/signal-27c950865dfe459285afef841d3ef82b984911aff147e62cea307bca120f40ff.json",
+      "amount_test_usdc": "0.01",
+      "receipt_registration_id": "4936",
+      "transaction": "0x03c2c849a5475ffcb388914cf30350e86cc37f185309c8a8fbe3c890cd4983f8",
+      "signal_hash": "0x27c950865dfe459285afef841d3ef82b984911aff147e62cea307bca120f40ff",
+      "finding_count": 1,
+      "canonical_fields_valid": true,
+      "actual_official_token_transfer_verified": true,
+      "commitment_verified": true,
+      "canonical_differences": [],
+      "independent_answer_accuracy_verified": false
+    },
+    {
+      "case": "raw-workflow",
+      "purchase_evidence": "docs/evidence/telegraph-security-preflight-own-raw-workflow-2026-11-03.json",
+      "signal_evidence": "docs/evidence/signal-77c92bd498787b4dad79b11e90cde02b9bcb5eb9bcf2a8d04307d353b87b2063.json",
+      "amount_test_usdc": "0.01",
+      "receipt_registration_id": "4936",
+      "transaction": "0xf31a90dc6ecf107325e325b36de15beb7236ac895cad5080f4602379511070d4",
+      "signal_hash": "0x77c92bd498787b4dad79b11e90cde02b9bcb5eb9bcf2a8d04307d353b87b2063",
+      "finding_count": 5,
+      "canonical_fields_valid": true,
+      "actual_official_token_transfer_verified": true,
+      "commitment_verified": true,
+      "canonical_differences": [],
+      "independent_answer_accuracy_verified": false
+    },
+    {
+      "case": "resolved-lockfile",
+      "purchase_evidence": "docs/evidence/telegraph-security-preflight-own-resolved-lockfile-2026-11-03.json",
+      "signal_evidence": "docs/evidence/signal-33ff0c20dbb948965d1dec9e1bd1117fd63ed4dea232c9e1244c8ca64062a3b4.json",
+      "amount_test_usdc": "0.01",
+      "receipt_registration_id": "4936",
+      "transaction": "0x0c3b7a345c45b6402cee2b746e1a78608635c4637e3645d7abceda052031438f",
+      "signal_hash": "0x33ff0c20dbb948965d1dec9e1bd1117fd63ed4dea232c9e1244c8ca64062a3b4",
+      "finding_count": 2,
+      "canonical_fields_valid": true,
+      "actual_official_token_transfer_verified": true,
+      "commitment_verified": true,
+      "canonical_differences": [],
+      "independent_answer_accuracy_verified": false
+    }
+  ],
+  "local_redaction": {
+    "networking": false,
+    "output": "Exclusive owner-only request file; pattern locations only, no secret values or hashes in reports",
+    "guaranteed_complete_redaction": false,
+    "credential_validity_or_account_access": false
+  },
+  "remaining": [
+    "Project-level correlation of version findings, explicit exposure facts and dated exploitation context",
+    "Authorized vendor/account incident inputs and triage; no account inspection currently",
+    "Independent external quality assessment and final submission/demo packaging",
+    "Canonical empty-result conversion remains a protocol limitation; no fabricated Secure verdict"
+  ],
+  "code_sha256": {
+    "src/errors.ts": "3d14dda1d83df41639778a5042270bfc88a2c213b91b82970ba98df2748b7f9c",
+    "src/worker-validation.ts": "5d9a042024d4433c099dff17857ce9a127f4a70f68ba2feea6c5279d9c5b5e8e",
+    "src/index.ts": "4e3e3b251a72cb81db990c2917daf3b055aa0d94c69bf8c61be5faeca3926d20",
+    "src/worker.ts": "d968ce0a799b4c6b3ff54ebb96bda869b26c3136fb98671411fc3f628a6b9359",
+    "src/advisories/osv.ts": "7a385b553f4a8e93649c54f3264618a2bfba7a668e68e633f8137ff247dc76a5",
+    "src/advisories/exploitation.ts": "007e88a27155a737b0e88ac935926a8a9b5c7c716959b6e59fd835b2ec39f3c7",
+    "src/telegraph/challenge.ts": "61d9b869027ceb36788e40bf7f5a334792ea3157a42a07ee8b5b099c7b0d54bc",
+    "src/telegraph/miner-config.ts": "fee352800a64a1b8ee7dae0b1b29da29fdab7b46bb5d834282106bab4229690f",
+    "src/telegraph/testnet.ts": "c27fda120ca73d9056fab9fa75535e6505a8a8fc04e4446e72da54a8300592b3",
+    "src/local/redaction.ts": "accd4afc4d3de925bc669ba8c51e8e891c71bfc7dc9be17e728057767a70e17c",
+    "src/http/app.ts": "aa7678e41ae2a98381350b8950e41a51de85680669851c3c4b51cf69f50549c6",
+    "src/review/workflow-analysis.ts": "3cdd872ce82d5d4076c6b9ab2f6a1f4de23ed3cf737cc37644da7a86fd83126f",
+    "src/review/javascript-scope.ts": "97383c9c608c964d0717124e1b8f5272798ae6812bc37b481b033bb607ce9d9e",
+    "src/review/target.ts": "404944a18fe142925a232de51f37e4c2930b12fa020dd17c56e35c3e48e164bc",
+    "src/review/contracts.ts": "69ec15d7ab316e6b93e527bb21f94ded1dde675e90551e616e9f784445ac8949",
+    "src/review/static-checks.ts": "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb",
+    "src/review/review.ts": "ae488c027f2cdf87c96d796e08ba7976e45ced6ccda543513126e42f35cc7698",
+    "src/review/source-analysis.ts": "8920a96ce16747844f848925c2f0dd93dbe9accf43bb406237b677c04710707b",
+    "src/review/developer-context.ts": "4919cd973f2d4ab469a4da8f64466af456452d1a0377ed4e8ed7719ba3127177",
+    "src/review/lockfile.ts": "3dd3f2a7e98fd3a2245e74253419b2ca1c4336bb3595db4c15bd009d9fb59762",
+    "scripts/expansion-check.ts": "f747ce2b7984374c178d0264eb3beb34816a9124f7bec27743fde8b88722da04",
+    "scripts/worker-smoke.ts": "df89e022322eca5cdd15af6400d81afb1644bd816ef51897006c27ee10fb84c9",
+    "scripts/worker-availability.ts": "8ca7fdf525da47de777aeb5dae860665b61a7024238df444c5e6188838fe4381",
+    "scripts/cloudflare-metrics.ts": "adb0d9d15e13b06b575c529c7462a5504bfdca10be3da4d8a0cd345a0a6ecd4b",
+    "scripts/signal-evidence.ts": "ca5496fa962d3bda0ddd81b1be2f621a70936c7251fd1f4c6c8f2c2cd99ce4df",
+    "scripts/reviewer-check.ts": "220fe620f36dd69513b7a6b016617a3e2c2289248330e95a0a468d749dcd981e",
+    "scripts/test-wallet.ts": "234b2c442323f69ce18d36742dab1245f663103a1d5690b4e8526cecbef3771d",
+    "scripts/deeper-cases.ts": "95bc71e330febea2fba3cce9fff1a4e8114793fee1baa9aba9ced4c06a535089",
+    "scripts/worker-load.ts": "29e7e17d24574823925ff4442e8deebe8aba5762a1ae01cf767b9b02ae2b39ff",
+    "scripts/telegraph-preflight.ts": "4b67cb76905062e3611c078777d0bb114cc7ef0728141c9404f3cf5237209b86",
+    "scripts/review-live.ts": "ec5419e98fe9f1ee039fd467a9f65608b0213a04ad168dc3328ca4c1b333bb7e",
+    "scripts/miner-registration.ts": "5ef4bb84278f029617b0129809e87fd8a6b8e01b3eb1630994cb763a33eea26b",
+    "scripts/benchmark.ts": "9a59541187bec15d793b187f0cacfad9dc128089c9b706822976081919d73c99",
+    "scripts/cli-network.ts": "ed1ba084a36215d9fc2e363d52f7c0f793d552ee592a2c3c34871e355e90a91d",
+    "scripts/cloudflare-tail-summary.ts": "7359cd66cc48eba691a9cde1b0cb735bc729d5a2096509817b7ed65f2bb8a790",
+    "scripts/prepare-target.ts": "848152cc0fb6f9c9d669d9942ac8298c2ea50500e696a27946f4bb5d2163fcff",
+    "package.json": "3c185d418cfdb3d62c5303c64319002374aa6a75154627645848bc53d9f36e51",
+    "package-lock.json": "cdb94ea5cdece4f3572954a0209815c5e68fe442597fa33d33bc8ec7e054463f",
+    "wrangler.jsonc": "a6e23e4e13e96d7409ba104a3c2e3b4159e11e5b8b7a4ec32dee82bc025ae148",
+    "Dockerfile": "4cef7c5c0254c1caa385a74fbc57fe0bb0ce16ed9b0937276f250949e81153a6"
+  }
+}

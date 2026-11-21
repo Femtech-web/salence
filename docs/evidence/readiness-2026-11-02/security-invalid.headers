@@ -1,0 +1,13 @@
+HTTP/2 400 
+date: Mon, 02 Nov 2026 10:21:59 GMT
+content-type: application/json; charset=utf-8
+content-length: 209
+server: cloudflare
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Origin
+vary: Origin
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=2bTbzAVCaPremA%2FYmHRds0Jq9Vt02RlL49HkeGtWKa4%2FQ%2F2ajehAbA%2Bb3PLEv3L%2BiBQIXWSOgPwtN7Sghdo3IKNv7rZHOlakTIqb4glKOlejdNsGB3I%2FUha6QTsnCYcwsRvy1oHeb5bc%2BVWSc7qNxA%3D%3D"}]}
+cf-ray: a5426a590b206683-FRA
+alt-svc: h3=":443"; ma=86400
+

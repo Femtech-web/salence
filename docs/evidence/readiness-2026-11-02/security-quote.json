@@ -1,0 +1,23 @@
+{
+  "error": "payment required",
+  "accepts": [
+    {
+      "scheme": "exact",
+      "price": "$0.01",
+      "network": "eip155:11155111",
+      "payTo": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b"
+    },
+    {
+      "extra": {
+        "description": "Deduct from the caller's Telegraph escrow balance at the next epoch close. Fund it once with EscrowFacet.depositUSDC(amount); no per-request settlement.",
+        "message": "Telegraph Escrow Payment\n\nWallet: {from}\nPay To: 0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b\nNetwork: eip155:11155111\nAmount: 10000 uUSDC\nResource: /v1/ask\nNonce: {nonce}\nValid After: {validAfter}\nValid Before: {validBefore}",
+        "resource": "/v1/ask",
+        "signWith": "personal_sign (EIP-191)"
+      },
+      "network": "eip155:11155111",
+      "payTo": "0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b",
+      "price": "$0.01",
+      "scheme": "escrow"
+    }
+  ]
+}

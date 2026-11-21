@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-20T23:28:41.201Z",
+  "diamond": "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
+  "node_payment_destination_and_chain_token_agree": true,
+  "exact_sepolia_payment_available": false,
+  "escrow_signing_implemented": false,
+  "payment_signed": false,
+  "transactions_submitted": false
+}

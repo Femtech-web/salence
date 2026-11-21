@@ -1,0 +1,192 @@
+import { createHash } from 'node:crypto';
+import { valid } from 'semver';
+import { packageSchema } from '../packages.js';
+import type { Ecosystem, PackageTarget } from '../packages.js';
+import { detectLanguage } from '../code/language.js';
+import type { CodeLanguage } from '../code/language.js';
+
+export type EcosystemBasis = 'explicit' | 'context' | 'known_package' | 'assumed';
+export interface QuestionTarget {
+  kind: 'question';
+  sha256: string;
+  bytes: number;
+  packages: { target: PackageTarget; basis: EcosystemBasis }[];
+  cves: string[];
+  code: { language: CodeLanguage; code: string } | null;
+  workflow: string | null;
+  notes: string[];
+}
+
+export const MAX_QUESTION_PACKAGES = 5;
+export const MAX_QUESTION_CVES = 5;
+
+const cues: [Ecosystem, RegExp][] = [
+  ['npm', /\b(?:npm|node\.?js|javascript|typescript|yarn|pnpm|package\.json)\b/i],
+  ['PyPI', /\b(?:pypi|pip|python|requirements\.txt|poetry)\b/i],
+  ['Maven', /\b(?:maven|gradle|java|kotlin|scala|pom\.xml)\b/i],
+  ['crates.io', /\b(?:crates?(?:\.io)?|cargo|rust)\b/i],
+  ['RubyGems', /\b(?:rubygems|gem|gemfile|ruby|bundler)\b/i],
+  ['NuGet', /(?:\bnuget\b|\.net\b|\bdotnet\b|\bc#)/i],
+  ['Packagist', /\b(?:composer|packagist|php)\b/i],
+  ['Go', /\b(?:golang|go\s+modules?|go\.mod)\b/i],
+];
+const languageEcosystem: Partial<Record<CodeLanguage, Ecosystem>> = { javascript: 'npm', typescript: 'npm', python: 'PyPI', java: 'Maven', ruby: 'RubyGems', rust: 'crates.io', php: 'Packagist', go: 'Go', csharp: 'NuGet' };
+
+// Well-known names whose ecosystem is clear enough to beat the npm default.
+const known: Record<string, Ecosystem> = Object.fromEntries([
+  ...['django', 'flask', 'requests', 'urllib3', 'numpy', 'pandas', 'jinja2', 'pyyaml', 'pillow', 'werkzeug', 'cryptography', 'paramiko', 'fastapi', 'sqlalchemy', 'aiohttp', 'tornado', 'scrapy', 'setuptools', 'certifi', 'idna'].map((n) => [n, 'PyPI']),
+  ...['rails', 'rack', 'nokogiri', 'devise', 'actionpack', 'activerecord', 'activesupport', 'puma', 'sinatra'].map((n) => [n, 'RubyGems']),
+  ...['tokio', 'serde', 'hyper', 'actix-web', 'smallvec'].map((n) => [n, 'crates.io']),
+  ...['newtonsoft.json', 'system.text.json', 'log4net'].map((n) => [n, 'NuGet']),
+  ...['lodash', 'express', 'axios', 'minimist', 'moment', 'jquery', 'react', 'next', 'ws', 'node-fetch', 'jsonwebtoken', 'handlebars', 'underscore', 'marked', 'follow-redirects', 'semver', 'qs', 'tar', 'xml2js', 'ejs', 'vm2'].map((n) => [n, 'npm']),
+]);
+
+const stopwords = new Set(['python', 'node', 'nodejs', 'node.js', 'java', 'go', 'golang', 'ruby', 'php', 'rust', 'kotlin', 'scala', 'typescript', 'javascript', 'npm', 'pip', 'maven', 'gradle', 'cargo', 'nuget', 'composer', 'net', '.net', 'dotnet',
+  'version', 'versions', 'ver', 'release', 'patch', 'build', 'v', 'to', 'from', 'at', 'in', 'on', 'is', 'was', 'of', 'and', 'or', 'than', 'before', 'after', 'since', 'below', 'above', 'upgrade', 'upgraded', 'downgrade', 'using', 'use', 'with', 'fixed', 'introduced', 'affected', 'between', 'through', 'until',
+  'ubuntu', 'debian', 'windows', 'macos', 'linux', 'android', 'ios', 'chrome', 'firefox', 'kernel', 'openssl', 'tls', 'ssl', 'http', 'https', 'cve', 'cvss', 'iso', 'ipv4', 'ipv6', 'epss', 'kev', 'pypi', 'crates', 'gem', 'gems']);
+
+const purlTypes: Record<string, Ecosystem> = { npm: 'npm', pypi: 'PyPI', maven: 'Maven', golang: 'Go', cargo: 'crates.io', nuget: 'NuGet', gem: 'RubyGems', composer: 'Packagist' };
+const requirementLine = /^\s*([A-Za-z0-9][\w.-]*)\s*==\s*(\d[\w.!+-]*)\s*(?:#.*)?$/;
+const manifestDependency = /"((?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*)"\s*:\s*"(\d+\.\d+\.\d+[\w.+-]*)"/g;
+
+function trimVersion(version: string): string {
+  return version.replace(/[.,;:)!?'"`\]]+$/, '');
+}
+
+function contextEcosystem(text: string): Ecosystem | null {
+  const matched = cues.filter(([, cue]) => cue.test(text)).map(([ecosystem]) => ecosystem);
+  return matched.length === 1 ? matched[0]! : null;
+}
+
+const codeStart = /(?:^|\n|:[ \t]+)[ \t]*(?=(?:async\s+)?function\b|const\s|let\s|var\s|import\s|require\s*\(|def\s|func\s|fn\s|class\s|public\s|private\s|#include|<\?php|pragma\s+solidity|contract\s|app\.(?:get|post|put|use)\s*\(|router\.\w+\s*\(|SELECT\s|module\.exports)/;
+
+function extractCode(text: string, notes: string[]): { code: string; tag: string; raw: string } | null {
+  const fenced = [...text.matchAll(/```[ \t]*([\w+#.-]*)[^\n]*\n([\s\S]*?)```/g)].filter((m) => m[2]!.trim());
+  if (fenced.length) {
+    if (fenced.length > 1) notes.push('Only the first code block was analyzed.');
+    return { code: fenced[0]![2]!.trim(), tag: fenced[0]![1] ?? '', raw: fenced[0]![0] };
+  }
+  const workflowStart = /^(?:name|on):/m.exec(text);
+  if (workflowStart && /^jobs:/m.test(text)) return { code: text.slice(workflowStart.index).trim(), tag: 'yaml', raw: text.slice(workflowStart.index) };
+  const start = codeStart.exec(text);
+  if (!start) return null;
+  const raw = text.slice(start.index);
+  const code = raw.replace(/^:?\s*/, '').trim();
+  return /[{}();=]/.test(code) ? { code, tag: '', raw } : null;
+}
+
+function isManifest(block: string): boolean {
+  if (/"(?:dev|optional)?[dD]ependencies"\s*:/.test(block)) return true;
+  const lines = block.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  return lines.length > 0 && lines.every((l) => requirementLine.test(l));
+}
+
+function addPackage(found: Map<string, QuestionTarget['packages'][number]>, notes: string[], ecosystem: Ecosystem, name: string, rawVersion: string, basis: EcosystemBasis) {
+  const version = trimVersion(rawVersion);
+  if ((ecosystem === 'npm' || ecosystem === 'crates.io') && valid(version) !== version) {
+    notes.push(`${name} ${version} is not an exact ${ecosystem} release version, so it was not looked up. Supply a full version such as 1.2.3.`);
+    return;
+  }
+  const parsed = packageSchema.safeParse({ ecosystem, name, version });
+  if (!parsed.success) {
+    notes.push(`${name} ${version} is not a valid exact ${ecosystem} package version, so it was not looked up.`);
+    return;
+  }
+  const key = `${parsed.data.ecosystem}:${parsed.data.name}@${parsed.data.version}`;
+  if (!found.has(key)) found.set(key, { target: parsed.data, basis });
+}
+
+// Returns null only for a single unreadable token, such as a bare URL, which keeps the strict 422 path.
+export function parseQuestion(text: string): QuestionTarget | null {
+  const notes: string[] = [];
+  const found = new Map<string, QuestionTarget['packages'][number]>();
+
+  const extracted = extractCode(text, notes);
+  const manifest = extracted && isManifest(extracted.code) ? extracted.code : null;
+  let code: QuestionTarget['code'] = null;
+  let workflow: string | null = null;
+  if (extracted && !manifest) {
+    if (/^on:/m.test(extracted.code) && /^jobs:/m.test(extracted.code)) workflow = extracted.code;
+    else code = { language: detectLanguage(extracted.code, extracted.tag), code: extracted.code };
+  }
+  // Package patterns read the prose only, so code such as `a == 1` is never looked up.
+  const prose = extracted ? text.replace(extracted.raw, ' ') : text;
+  const context = contextEcosystem(prose) ?? (code ? languageEcosystem[code.language] ?? null : null);
+  const infer = (name: string): [Ecosystem, EcosystemBasis] => {
+    if (context) return [context, 'context'];
+    const hint = known[name.toLowerCase()];
+    return hint ? [hint, 'known_package'] : ['npm', 'assumed'];
+  };
+
+  if (manifest) {
+    for (const m of manifest.matchAll(manifestDependency)) addPackage(found, notes, 'npm', m[1]!, m[2]!, 'context');
+    for (const line of manifest.split('\n')) {
+      const m = requirementLine.exec(line);
+      if (m) addPackage(found, notes, 'PyPI', m[1]!, m[2]!, 'explicit');
+    }
+  }
+
+  const taken: [number, number][] = [];
+  const claim = (m: RegExpMatchArray) => { taken.push([m.index!, m.index! + m[0].length]); };
+  const overlaps = (m: RegExpMatchArray) => taken.some(([a, b]) => m.index! < b && m.index! + m[0].length > a);
+
+  for (const m of prose.matchAll(/\bpkg:(npm|pypi|maven|golang|cargo|nuget|gem|composer)\/([^\s@]+)@([^\s?#,;)]+)/gi)) {
+    const ecosystem = purlTypes[m[1]!.toLowerCase()]!;
+    let name = decodeURIComponent(m[2]!);
+    if (ecosystem === 'Maven') name = name.replace('/', ':');
+    claim(m); addPackage(found, notes, ecosystem, name, m[3]!, 'explicit');
+  }
+  for (const m of prose.matchAll(/\bnpm:((?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*)@(\S+)/g)) {
+    if (overlaps(m)) continue;
+    claim(m); addPackage(found, notes, 'npm', m[1]!, m[2]!, 'explicit');
+  }
+  for (const m of prose.matchAll(/\b([A-Za-z0-9][\w-]*(?:\.[\w-]+)+):([\w.-]+):(\d[\w.-]*)/g)) {
+    if (overlaps(m)) continue;
+    claim(m); addPackage(found, notes, 'Maven', `${m[1]}:${m[2]}`, m[3]!, 'explicit');
+  }
+  for (const m of prose.matchAll(/\b([A-Za-z0-9][\w.-]*)\s*==\s*(\d[\w.!+-]*)/g)) {
+    if (overlaps(m)) continue;
+    claim(m); addPackage(found, notes, 'PyPI', m[1]!, m[2]!, 'explicit');
+  }
+  for (const m of prose.matchAll(/\b([a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:\/[\w.~-]+)+)@(v\d+\.\d+\.\d+[\w.+-]*)/g)) {
+    if (overlaps(m)) continue;
+    claim(m); addPackage(found, notes, 'Go', m[1]!, m[2]!, 'explicit');
+  }
+  for (const m of prose.matchAll(/(?:^|[\s(`'"])((?:@[a-z0-9][\w.-]*\/)?[A-Za-z0-9][\w.-]*)@(v?\d+(?:\.\d+)*[\w.+-]*)/g)) {
+    if (overlaps(m)) continue;
+    claim(m);
+    const [ecosystem, basis] = infer(m[1]!);
+    addPackage(found, notes, ecosystem, m[1]!, m[2]!, basis);
+  }
+  for (const m of prose.matchAll(/(?:^|[\s(`'"])([A-Za-z][\w.-]*(?:\/[\w.-]+)?)\s+(?:version\s+|v(?=\d))?(\d+\.\d+(?:\.\d+)?(?:[-+][\w.]+)?)(?![\w.]*\d)/g)) {
+    if (overlaps(m)) continue;
+    const name = m[1]!;
+    if (stopwords.has(name.toLowerCase())) continue;
+    claim(m);
+    // vendor/package without a domain is Composer's naming scheme.
+    if (name.includes('/') && !name.split('/')[0]!.includes('.')) { addPackage(found, notes, 'Packagist', name.toLowerCase(), m[2]!, 'explicit'); continue; }
+    if (!context && !known[name.toLowerCase()]) {
+      notes.push(`${name} ${m[2]} was not looked up because the question does not say which package ecosystem it belongs to (for example npm, PyPI or Maven).`);
+      continue;
+    }
+    const [ecosystem, basis] = infer(name);
+    addPackage(found, notes, ecosystem, ecosystem === 'PyPI' || ecosystem === 'NuGet' ? name : name.toLowerCase(), m[2]!, basis);
+  }
+
+  const packages = [...found.values()];
+  if (packages.length > MAX_QUESTION_PACKAGES) notes.push(`Only the first ${MAX_QUESTION_PACKAGES} of ${packages.length} package versions were looked up.`);
+  const cves = [...new Set([...text.matchAll(/\bCVE-\d{4}-\d{4,}\b/gi)].map((m) => m[0].toUpperCase()))];
+  if (cves.length > MAX_QUESTION_CVES) notes.push(`Only the first ${MAX_QUESTION_CVES} of ${cves.length} CVE identifiers were checked.`);
+
+  const empty = !packages.length && !cves.length && !code && !workflow;
+  if (empty && !/\s/.test(text.trim())) return null;
+  return {
+    kind: 'question',
+    sha256: createHash('sha256').update(text).digest('hex'),
+    bytes: Buffer.byteLength(text),
+    packages: packages.slice(0, MAX_QUESTION_PACKAGES),
+    cves: cves.slice(0, MAX_QUESTION_CVES),
+    code, workflow,
+    notes: [...new Set(notes)],
+  };
+}

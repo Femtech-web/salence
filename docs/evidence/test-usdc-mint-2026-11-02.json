@@ -1,0 +1,11 @@
+{
+  "state": "success",
+  "chain_id": 11155111,
+  "payer": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+  "token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+  "minted_test_usdc": "10",
+  "transaction": "0x4d7271bc2b35d074a8dfde96bad228117b702ee8877dea199d041636b44b3957",
+  "block_number": "12047830",
+  "gas_used": "140274",
+  "checked_at": "2026-11-02T11:24:30.190Z"
+}

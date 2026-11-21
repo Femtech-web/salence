@@ -1,0 +1,3934 @@
+{
+  "checked_at": "2026-11-03T22:18:15.423Z",
+  "source_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0xc5f538052c747671cff14d2514f50d5c73aeee1a40bc8153fc1ac7de0f2689d3",
+  "purchase_evidence": "docs/evidence/issues-postfix-preflight-own-project-triage-small-2026-11-03.json",
+  "verification": {
+    "signal_hash": "0xc5f538052c747671cff14d2514f50d5c73aeee1a40bc8153fc1ac7de0f2689d3",
+    "commitment_verified": true,
+    "purchase_identity_and_request_matched": true,
+    "settlement_hash_matched": true,
+    "canonical_differences": [],
+    "raw_report": {
+      "status": "complete_for_supported_scope",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "intent_schema_version": 3,
+      "target": {
+        "assets": [
+          {
+            "exposure": {
+              "environment": "production",
+              "evidence_ref": "synthetic-postfix-recheck-20261103",
+              "network": "internet",
+              "observed_at": "2026-11-03T00:00:00Z",
+              "reachability": "reported_reachable",
+              "usage": "runtime"
+            },
+            "id": "public-api",
+            "package": {
+              "ecosystem": "Maven",
+              "name": "org.apache.logging.log4j:log4j-core",
+              "version": "2.14.1"
+            }
+          }
+        ],
+        "kind": "project_triage"
+      },
+      "verdict": "Needs changes",
+      "vulnerability_count": 8,
+      "triage": {
+        "policy": "project-triage-v1",
+        "exposure_origin": "caller_assertions",
+        "entries": [
+          {
+            "finding_id": "CVE-2021-44228",
+            "asset_id": "public-api",
+            "priority": "urgent_review",
+            "reasons": [
+              "affected_version_source_reported",
+              "exposure_is_caller_assertion",
+              "reported_public_production_runtime_path",
+              "matched_cve_listed_in_kev",
+              "epss_prediction_available_not_project_probability"
+            ],
+            "context_cves": [
+              "CVE-2021-44228"
+            ],
+            "exposure_observed_at": "2026-11-03T00:00:00Z",
+            "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+            "exposure_fresh": true,
+            "exploitability": "not_verified"
+          },
+          {
+            "finding_id": "CVE-2021-45046",
+            "asset_id": "public-api",
+            "priority": "high_review",
+            "reasons": [
+              "affected_version_source_reported",
+              "exposure_is_caller_assertion",
+              "reported_public_production_runtime_path",
+              "source_severity_and_reported_exposure",
+              "some_cve_context_not_requested"
+            ],
+            "context_cves": [],
+            "exposure_observed_at": "2026-11-03T00:00:00Z",
+            "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+            "exposure_fresh": true,
+            "exploitability": "not_verified"
+          },
+          {
+            "finding_id": "CVE-2021-45105",
+            "asset_id": "public-api",
+            "priority": "high_review",
+            "reasons": [
+              "affected_version_source_reported",
+              "exposure_is_caller_assertion",
+              "reported_public_production_runtime_path",
+              "source_severity_and_reported_exposure",
+              "some_cve_context_not_requested"
+            ],
+            "context_cves": [],
+            "exposure_observed_at": "2026-11-03T00:00:00Z",
+            "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+            "exposure_fresh": true,
+            "exploitability": "not_verified"
+          },
+          {
+            "finding_id": "CVE-2021-44832",
+            "asset_id": "public-api",
+            "priority": "review",
+            "reasons": [
+              "affected_version_source_reported",
+              "exposure_is_caller_assertion",
+              "reported_public_production_runtime_path",
+              "some_cve_context_not_requested"
+            ],
+            "context_cves": [],
+            "exposure_observed_at": "2026-11-03T00:00:00Z",
+            "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+            "exposure_fresh": true,
+            "exploitability": "not_verified"
+          },
+          {
+            "finding_id": "CVE-2025-68161",
+            "asset_id": "public-api",
+            "priority": "review",
+            "reasons": [
+              "affected_version_source_reported",
+              "exposure_is_caller_assertion",
+              "reported_public_production_runtime_path",
+              "some_cve_context_not_requested"
+            ],
+            "context_cves": [],
+            "exposure_observed_at": "2026-11-03T00:00:00Z",
+            "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+            "exposure_fresh": true,
+            "exploitability": "not_verified"
+          },
+          {
+            "finding_id": "CVE-2026-34477",
+            "asset_id": "public-api",
+            "priority": "review",
+            "reasons": [
+              "affected_version_source_reported",
+              "exposure_is_caller_assertion",
+              "reported_public_production_runtime_path",
+              "some_cve_context_not_requested"
+            ],
+            "context_cves": [],
+            "exposure_observed_at": "2026-11-03T00:00:00Z",
+            "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+            "exposure_fresh": true,
+            "exploitability": "not_verified"
+          },
+          {
+            "finding_id": "CVE-2026-34479",
+            "asset_id": "public-api",
+            "priority": "review",
+            "reasons": [
+              "affected_version_source_reported",
+              "exposure_is_caller_assertion",
+              "reported_public_production_runtime_path",
+              "some_cve_context_not_requested"
+            ],
+            "context_cves": [],
+            "exposure_observed_at": "2026-11-03T00:00:00Z",
+            "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+            "exposure_fresh": true,
+            "exploitability": "not_verified"
+          },
+          {
+            "finding_id": "CVE-2026-34480",
+            "asset_id": "public-api",
+            "priority": "review",
+            "reasons": [
+              "affected_version_source_reported",
+              "exposure_is_caller_assertion",
+              "reported_public_production_runtime_path",
+              "some_cve_context_not_requested"
+            ],
+            "context_cves": [],
+            "exposure_observed_at": "2026-11-03T00:00:00Z",
+            "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+            "exposure_fresh": true,
+            "exploitability": "not_verified"
+          }
+        ],
+        "selected_context_cves": [
+          "CVE-2021-44228"
+        ],
+        "unselected_context_cves": [
+          "CVE-2021-44832",
+          "CVE-2021-45046",
+          "CVE-2021-45105",
+          "CVE-2025-68161",
+          "CVE-2026-34477",
+          "CVE-2026-34479",
+          "CVE-2026-34480"
+        ],
+        "incidents": [
+          {
+            "id": "status-report",
+            "asset_ids": [
+              "public-api"
+            ],
+            "category": "availability",
+            "state": "reported",
+            "observed_at": "2026-11-03T00:00:00Z",
+            "evidence_ref": "synthetic-status-event",
+            "assessment": "availability_report_not_compromise_evidence"
+          }
+        ],
+        "limits": "At most ten supplied assets, five explicitly matched context CVEs, twenty seconds total. Exposure freshness seven days. EPSS is contextual only; it never clears or independently raises a finding. No independent exploit or incident confirmation."
+      },
+      "risk_context": [
+        {
+          "cve": "CVE-2021-44228",
+          "kev": {
+            "listed": true,
+            "catalog_version": "2026.11.03",
+            "released_at": "2026-11-03T20:00:24.8741Z",
+            "retrieved_at": "2026-11-03T22:17:44.259Z",
+            "date_added": "2021-12-10",
+            "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+            "ransomware_use": "Known"
+          },
+          "epss": {
+            "score": "0.999990000",
+            "percentile": "1.000000000",
+            "date": "2026-11-03"
+          }
+        }
+      ],
+      "issues": [
+        "CVE-2021-44228",
+        "CVE-2021-45046",
+        "CVE-2021-45105",
+        "CVE-2021-44832",
+        "CVE-2025-68161",
+        "CVE-2026-34477",
+        "CVE-2026-34479",
+        "CVE-2026-34480"
+      ],
+      "summary": "Reviewed 1 supplied asset(s), 1 unique exact package versions and 1 matched CVE context(s). Found 8 distinct known advisory group(s); 1 asset/finding pair(s) need urgent review under project-triage-v1. Exposure/incident facts are caller assertions; no exploitability or compromise was verified.",
+      "findings": [
+        {
+          "id": "CVE-2021-44228",
+          "aliases": [
+            "CVE-2021-44228",
+            "GHSA-jfh8-c2jp-5v3q"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "critical",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-jfh8-c2jp-5v3q",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+              "asset_id": "public-api",
+              "cwe_ids": [
+                "CWE-20",
+                "CWE-400",
+                "CWE-502",
+                "CWE-917"
+              ],
+              "fixed_versions_reported": [
+                "2.15.0",
+                "2.3.1",
+                "2.12.2"
+              ],
+              "modified": "2025-10-22T19:37:02.616807Z",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/logging-log4j2/pull/608"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/github/advisory-database/pull/5501"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://seclists.org/fulldisclosure/2022/Dec/2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://seclists.org/fulldisclosure/2022/Jul/11"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://seclists.org/fulldisclosure/2022/Mar/23"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://security.netapp.com/advisory/ntap-20211210-0007"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://support.apple.com/kb/HT213189"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://twitter.com/kurtseifried/status/1469345530182455296"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.bentley.com/en/common-vulnerability-exposure/be-2022-0001"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-44228"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.debian.org/security/2021/dsa-5020"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.kb.cert.org/vuls/id/930724"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.nu11secur1ty.com/2021/12/cve-2021-44228.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://github.com/advisories/GHSA-7rjr-3q55-vv33"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/apache/logging-log4j2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/cisagov/log4j-affected-db"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/cisagov/log4j-affected-db/blob/develop/SOFTWARE-LIST.md"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/nu11secur1ty/CVE-mitre/tree/main/CVE-2021-44228"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/tangxiaofeng7/apache-log4j-poc"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://issues.apache.org/jira/browse/LOG4J2-3198"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://issues.apache.org/jira/browse/LOG4J2-3201"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://issues.apache.org/jira/browse/LOG4J2-3214"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://issues.apache.org/jira/browse/LOG4J2-3221"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00007.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/changes-report.html#a2.15.0"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/manual/lookups.html#JndiLookup"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/manual/migration.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/security.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://msrc-blog.microsoft.com/2021/12/11/microsofts-response-to-cve-2021-44228-apache-log4j2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165225/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165260/VMware-Security-Advisory-2021-0028.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165261/Apache-Log4j2-2.14.1-Information-Disclosure.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165270/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165281/Log4j2-Log4Shell-Regexes.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165282/Log4j-Payload-Generator.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165306/L4sh-Log4j-Remote-Code-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165307/Log4j-Remote-Code-Execution-Word-Bypassing.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165311/log4j-scan-Extensive-Scanner.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165371/VMware-Security-Advisory-2021-0028.4.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165532/Log4Shell-HTTP-Header-Injection.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165642/VMware-vCenter-Server-Unauthenticated-Log4Shell-JNDI-Injection-Remote-Code-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://seclists.org/fulldisclosure/2022/Dec/2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://seclists.org/fulldisclosure/2022/Jul/11"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://seclists.org/fulldisclosure/2022/Mar/23"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/10/1"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/10/2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/10/3"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/13/1"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/13/2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/14/4"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/15/3"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Remote code injection in Log4j"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        },
+        {
+          "id": "CVE-2021-45046",
+          "aliases": [
+            "CVE-2021-45046",
+            "GHSA-7rjr-3q55-vv33"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "critical",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-7rjr-3q55-vv33",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-7rjr-3q55-vv33",
+              "asset_id": "public-api",
+              "cwe_ids": [
+                "CWE-502",
+                "CWE-917"
+              ],
+              "fixed_versions_reported": [
+                "2.16.0",
+                "2.12.2",
+                "2.3.1"
+              ],
+              "modified": "2026-10-02T20:30:05.438504645Z",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45046"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.openwall.com/lists/oss-security/2021/12/18/1"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.openwall.com/lists/oss-security/2021/12/15/3"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.openwall.com/lists/oss-security/2021/12/14/4"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.kb.cert.org/vuls/id/930724"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.debian.org/security/2021/dsa-5022"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.cve.org/CVERecord?id=CVE-2021-44228"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-45046"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://security.gentoo.org/glsa/202310-16"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/security.html#CVE-2021-45046"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/security.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/logging-log4j2/compare/rel/2.3...rel/2.3.1"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Incomplete fix for Apache Log4j vulnerability"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        },
+        {
+          "id": "CVE-2021-45105",
+          "aliases": [
+            "CVE-2021-45105",
+            "GHSA-p6xc-xr62-6r2g"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "high",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-p6xc-xr62-6r2g",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-p6xc-xr62-6r2g",
+              "asset_id": "public-api",
+              "cwe_ids": [
+                "CWE-20",
+                "CWE-674"
+              ],
+              "fixed_versions_reported": [
+                "2.12.3",
+                "2.17.0",
+                "2.3.1"
+              ],
+              "modified": "2026-06-09T10:30:14.432177927Z",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45105"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.zerodayinitiative.com/advisories/ZDI-21-1541"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.kb.cert.org/vuls/id/930724"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.debian.org/security/2021/dsa-5024"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://security.netapp.com/advisory/ntap-20211218-0001"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/security.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00017.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-501673.pdf"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/19/1"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled Recursion"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        },
+        {
+          "id": "CVE-2021-44832",
+          "aliases": [
+            "CVE-2021-44832",
+            "GHSA-8489-44mv-ggj8"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "medium",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-8489-44mv-ggj8",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-8489-44mv-ggj8",
+              "asset_id": "public-api",
+              "cwe_ids": [
+                "CWE-20",
+                "CWE-74"
+              ],
+              "fixed_versions_reported": [
+                "2.3.2",
+                "2.12.4",
+                "2.17.1"
+              ],
+              "modified": "2026-06-09T10:45:14.253296471Z",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44832"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-784507.pdf"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/apache/logging-log4j2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://issues.apache.org/jira/browse/LOG4J2-3293"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread/s1o5vlo78ypqxnzn6p8zf6t9shtq5143"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00036.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/EVV25FXL4FU5X6X5BSL7RLQ7T6F65MRA"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/T57MPJUW3MA6QGWZRTMCHHMMPQNVKGFC"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EVV25FXL4FU5X6X5BSL7RLQ7T6F65MRA"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/T57MPJUW3MA6QGWZRTMCHHMMPQNVKGFC"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://security.netapp.com/advisory/ntap-20220104-0001"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2021/12/28/1"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Improper Input Validation and Injection in Apache Log4j2"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        },
+        {
+          "id": "CVE-2025-68161",
+          "aliases": [
+            "CVE-2025-68161",
+            "GHSA-vc5p-v9hr-52mj"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "medium",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-vc5p-v9hr-52mj",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-vc5p-v9hr-52mj",
+              "asset_id": "public-api",
+              "cwe_ids": [
+                "CWE-297"
+              ],
+              "fixed_versions_reported": [
+                "2.25.3"
+              ],
+              "modified": "2026-09-10T03:50:32.126499218Z",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68161"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/logging-log4j2/pull/4002"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/logging-log4j2/commit/3b93748497e1adbbd027fda8a5e7268ec5d0d578"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/logging-log4j2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread/xr33kyxq3sl67lwb61ggvm1fzc8k7dvx"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/manual/appenders/network.html#SslConfiguration-attr-verifyHostName"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/manual/systemproperties.html#log4j2.sslVerifyHostName"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/security.html#CVE-2025-68161"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2025/12/18/1"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N",
+                  "type": "CVSS_V4"
+                }
+              ],
+              "summary": "Apache Log4j does not verify the TLS hostname in its Socket Appender"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        },
+        {
+          "id": "CVE-2026-34477",
+          "aliases": [
+            "CVE-2026-34477",
+            "GHSA-6hg6-v5c8-fphq"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "medium",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-6hg6-v5c8-fphq",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-6hg6-v5c8-fphq",
+              "asset_id": "public-api",
+              "cwe_ids": [
+                "CWE-297"
+              ],
+              "fixed_versions_reported": [
+                "2.25.4"
+              ],
+              "modified": "2026-09-10T03:50:43.570169134Z",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34477"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/logging-log4j2/pull/4075"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/apache/logging-log4j2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread/lkx8cl46t2bvkcwfcb2pd43ygc097lq4"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/manual/appenders/network.html#SslConfiguration-attr-verifyHostName"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/security.html#CVE-2026-34477"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N",
+                  "type": "CVSS_V4"
+                }
+              ],
+              "summary": "Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS configuration"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        },
+        {
+          "id": "CVE-2026-34479",
+          "aliases": [
+            "CVE-2026-34479",
+            "GHSA-h383-gmxw-35v2"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "medium",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-h383-gmxw-35v2",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-h383-gmxw-35v2",
+              "asset_id": "public-api",
+              "cwe_ids": [
+                "CWE-116"
+              ],
+              "fixed_versions_reported": [
+                "2.25.4"
+              ],
+              "modified": "2026-10-26T15:30:05.719203570Z",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34479"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/logging-log4j2/pull/4078"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/apache/logging-log4j2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread/gd0hp6mj17rn3kj279vgy4p7kd4zz5on"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/migrate-from-log4j1.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/security.html#CVE-2026-34479"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2026/04/10/8"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+                  "type": "CVSS_V4"
+                }
+              ],
+              "summary": "Apache Log4j 1 to Log4j 2 bridge: silent log event loss in Log4j1XmlLayout due to unescaped XML 1.0 forbidden characters"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        },
+        {
+          "id": "CVE-2026-34480",
+          "aliases": [
+            "CVE-2026-34480",
+            "GHSA-3pxv-7cmr-fjr4"
+          ],
+          "kind": "advisory",
+          "confidence": "source_reported",
+          "severity": "medium",
+          "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+          "evidence": [
+            {
+              "advisory_id": "GHSA-3pxv-7cmr-fjr4",
+              "advisory_url": "https://osv.dev/vulnerability/GHSA-3pxv-7cmr-fjr4",
+              "asset_id": "public-api",
+              "cwe_ids": [
+                "CWE-116"
+              ],
+              "fixed_versions_reported": [
+                "2.25.4"
+              ],
+              "modified": "2026-09-10T03:50:42.492278990Z",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34480"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/logging-log4j2/pull/4077"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/apache/logging-log4j2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread/5x0hcnng0chhghp6jgjdp3qmbbhfjzhb"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/log4j/2.x/manual/layouts.html#XmlLayout"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://logging.apache.org/security.html#CVE-2026-34480"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2026/04/10/9"
+                }
+              ],
+              "reported_severity": [
+                {
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+                  "type": "CVSS_V4"
+                }
+              ],
+              "summary": "Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters"
+            }
+          ],
+          "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+        }
+      ],
+      "coverage": {
+        "checked": [
+          "Source-reported advisory matches for every supplied exact package version",
+          "CISA KEV/FIRST EPSS joined only by exact matched CVE aliases",
+          "Versioned review priorities combining advisory evidence and dated caller exposure facts",
+          "Availability reports kept separate from security alerts and vulnerability counts"
+        ],
+        "not_checked": [
+          "inventory completeness or actual installed artifacts",
+          "PHP/runtime engine versions or vendor-backported fixes",
+          "actual network reachability, account access or approvals",
+          "code execution, exploitable call paths or sanitizer effectiveness",
+          "incident truth, intrusion or compromise",
+          "complete current exploitation activity",
+          "source code analysis outside separate supported profiles"
+        ],
+        "uncertainty": "OSV uses ecosystem-specific version matching that may be fuzzy; an advisory match is source-reported, not an independently confirmed vulnerability. No KEV listing, missing EPSS or reported isolation never clears a finding. Priorities are review guidance, not severity changes or execution approvals. No findings remains unknown."
+      },
+      "source": {
+        "name": "OSV.dev + CISA KEV + FIRST EPSS + caller exposure assertions",
+        "endpoint": null,
+        "retrieved_at": "2026-11-03T22:17:41.788Z",
+        "pages": [
+          {
+            "sha256": "ff23282fae554328a2fdec6ebebdf6bea696901629350e697d858e823a0aa455",
+            "bytes": 56393
+          },
+          {
+            "sha256": "0e7e91681f2207c7920a338f0d2b14c67933473ecf9550153627efaaba8d2e4c",
+            "bytes": 1828704
+          },
+          {
+            "sha256": "77d22c5fed25433bf528025cbbf529516236d614ae9d89ae1c8143c96f93e236",
+            "bytes": 203
+          }
+        ],
+        "queries": [
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "org.apache.logging.log4j:log4j-core",
+              "version": "2.14.1"
+            },
+            "retrieved_at": "2026-11-03T22:17:42.604Z"
+          },
+          {
+            "advisory_url": "https://api.osv.dev/v1/query",
+            "cves": [
+              "CVE-2021-44228"
+            ],
+            "epss_url": "https://api.first.org/data/v1/epss",
+            "kev_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+          }
+        ]
+      }
+    },
+    "limitations": [
+      "Hash verification checks the saved response commitment, not advisory truth or exploitability.",
+      "Receipt validation and chain settlement verification are separate checks in the purchase evidence.",
+      "Unknown commitments containing non-integer/unsafe numbers are rejected rather than approximately serialized."
+    ]
+  },
+  "envelope": {
+    "signal_hash": "0xc5f538052c747671cff14d2514f50d5c73aeee1a40bc8153fc1ac7de0f2689d3",
+    "kind": "direct_result",
+    "signal": {
+      "id": "e7879100-19a0-47fc-9275-77185d6c24d6",
+      "signal_hash": "0xc5f538052c747671cff14d2514f50d5c73aeee1a40bc8153fc1ac7de0f2689d3",
+      "kind": "direct_result",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "tx_hash": "0xc76cf96a6fc25254cfd0e0f90f3baf3515dd63b429ed4ba78f28226a1738eab5",
+      "result_id": "e1c98875-b082-4852-8b78-2c154603cc8b",
+      "created_at": "2026-11-03T22:17:46.357909Z"
+    },
+    "payload": {
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "request": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"project_triage\\\",\\\"assets\\\":[{\\\"id\\\":\\\"public-api\\\",\\\"package\\\":{\\\"ecosystem\\\":\\\"Maven\\\",\\\"name\\\":\\\"org.apache.logging.log4j:log4j-core\\\",\\\"version\\\":\\\"2.14.1\\\"},\\\"exposure\\\":{\\\"environment\\\":\\\"production\\\",\\\"network\\\":\\\"internet\\\",\\\"usage\\\":\\\"runtime\\\",\\\"reachability\\\":\\\"reported_reachable\\\",\\\"observed_at\\\":\\\"2026-11-03T00:00:00Z\\\",\\\"evidence_ref\\\":\\\"synthetic-postfix-recheck-20261103\\\"}}],\\\"context_cves\\\":[\\\"CVE-2021-44228\\\"],\\\"incidents\\\":[{\\\"id\\\":\\\"status-report\\\",\\\"asset_ids\\\":[\\\"public-api\\\"],\\\"category\\\":\\\"availability\\\",\\\"state\\\":\\\"reported\\\",\\\"observed_at\\\":\\\"2026-11-03T00:00:00Z\\\",\\\"evidence_ref\\\":\\\"synthetic-status-event\\\"}]}\"}",
+      "response": {
+        "coverage": {
+          "checked": [
+            "Source-reported advisory matches for every supplied exact package version",
+            "CISA KEV/FIRST EPSS joined only by exact matched CVE aliases",
+            "Versioned review priorities combining advisory evidence and dated caller exposure facts",
+            "Availability reports kept separate from security alerts and vulnerability counts"
+          ],
+          "not_checked": [
+            "inventory completeness or actual installed artifacts",
+            "PHP/runtime engine versions or vendor-backported fixes",
+            "actual network reachability, account access or approvals",
+            "code execution, exploitable call paths or sanitizer effectiveness",
+            "incident truth, intrusion or compromise",
+            "complete current exploitation activity",
+            "source code analysis outside separate supported profiles"
+          ],
+          "uncertainty": "OSV uses ecosystem-specific version matching that may be fuzzy; an advisory match is source-reported, not an independently confirmed vulnerability. No KEV listing, missing EPSS or reported isolation never clears a finding. Priorities are review guidance, not severity changes or execution approvals. No findings remains unknown."
+        },
+        "findings": [
+          {
+            "aliases": [
+              "CVE-2021-44228",
+              "GHSA-jfh8-c2jp-5v3q"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-jfh8-c2jp-5v3q",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+                "asset_id": "public-api",
+                "cwe_ids": [
+                  "CWE-20",
+                  "CWE-400",
+                  "CWE-502",
+                  "CWE-917"
+                ],
+                "fixed_versions_reported": [
+                  "2.15.0",
+                  "2.3.1",
+                  "2.12.2"
+                ],
+                "modified": "2025-10-22T19:37:02.616807Z",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/apache/logging-log4j2/pull/608"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/github/advisory-database/pull/5501"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://seclists.org/fulldisclosure/2022/Dec/2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://seclists.org/fulldisclosure/2022/Jul/11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://seclists.org/fulldisclosure/2022/Mar/23"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20211210-0007"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://support.apple.com/kb/HT213189"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://twitter.com/kurtseifried/status/1469345530182455296"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.bentley.com/en/common-vulnerability-exposure/be-2022-0001"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-44228"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.debian.org/security/2021/dsa-5020"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.kb.cert.org/vuls/id/930724"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.nu11secur1ty.com/2021/12/cve-2021-44228.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+                  },
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://github.com/advisories/GHSA-7rjr-3q55-vv33"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/apache/logging-log4j2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/cisagov/log4j-affected-db"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/cisagov/log4j-affected-db/blob/develop/SOFTWARE-LIST.md"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/nu11secur1ty/CVE-mitre/tree/main/CVE-2021-44228"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/tangxiaofeng7/apache-log4j-poc"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://issues.apache.org/jira/browse/LOG4J2-3198"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://issues.apache.org/jira/browse/LOG4J2-3201"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://issues.apache.org/jira/browse/LOG4J2-3214"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://issues.apache.org/jira/browse/LOG4J2-3221"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00007.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/changes-report.html#a2.15.0"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/manual/lookups.html#JndiLookup"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/manual/migration.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/security.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://msrc-blog.microsoft.com/2021/12/11/microsofts-response-to-cve-2021-44228-apache-log4j2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165225/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165260/VMware-Security-Advisory-2021-0028.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165261/Apache-Log4j2-2.14.1-Information-Disclosure.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165270/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165281/Log4j2-Log4Shell-Regexes.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165282/Log4j-Payload-Generator.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165306/L4sh-Log4j-Remote-Code-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165307/Log4j-Remote-Code-Execution-Word-Bypassing.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165311/log4j-scan-Extensive-Scanner.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165371/VMware-Security-Advisory-2021-0028.4.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165532/Log4Shell-HTTP-Header-Injection.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165642/VMware-vCenter-Server-Unauthenticated-Log4Shell-JNDI-Injection-Remote-Code-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://seclists.org/fulldisclosure/2022/Dec/2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://seclists.org/fulldisclosure/2022/Jul/11"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://seclists.org/fulldisclosure/2022/Mar/23"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/10/1"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/10/2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/10/3"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/13/1"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/13/2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/14/4"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/15/3"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H",
+                    "type": "CVSS_V3"
+                  }
+                ],
+                "summary": "Remote code injection in Log4j"
+              }
+            ],
+            "id": "CVE-2021-44228",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "critical",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          },
+          {
+            "aliases": [
+              "CVE-2021-45046",
+              "GHSA-7rjr-3q55-vv33"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-7rjr-3q55-vv33",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-7rjr-3q55-vv33",
+                "asset_id": "public-api",
+                "cwe_ids": [
+                  "CWE-502",
+                  "CWE-917"
+                ],
+                "fixed_versions_reported": [
+                  "2.16.0",
+                  "2.12.2",
+                  "2.3.1"
+                ],
+                "modified": "2026-10-02T20:30:05.438504645Z",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45046"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.openwall.com/lists/oss-security/2021/12/18/1"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.openwall.com/lists/oss-security/2021/12/15/3"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.openwall.com/lists/oss-security/2021/12/14/4"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.kb.cert.org/vuls/id/930724"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.debian.org/security/2021/dsa-5022"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.cve.org/CVERecord?id=CVE-2021-44228"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-45046"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.gentoo.org/glsa/202310-16"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/security.html#CVE-2021-45046"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/security.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/apache/logging-log4j2/compare/rel/2.3...rel/2.3.1"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                    "type": "CVSS_V3"
+                  }
+                ],
+                "summary": "Incomplete fix for Apache Log4j vulnerability"
+              }
+            ],
+            "id": "CVE-2021-45046",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "critical",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          },
+          {
+            "aliases": [
+              "CVE-2021-45105",
+              "GHSA-p6xc-xr62-6r2g"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-p6xc-xr62-6r2g",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-p6xc-xr62-6r2g",
+                "asset_id": "public-api",
+                "cwe_ids": [
+                  "CWE-20",
+                  "CWE-674"
+                ],
+                "fixed_versions_reported": [
+                  "2.12.3",
+                  "2.17.0",
+                  "2.3.1"
+                ],
+                "modified": "2026-06-09T10:30:14.432177927Z",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45105"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.zerodayinitiative.com/advisories/ZDI-21-1541"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.kb.cert.org/vuls/id/930724"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.debian.org/security/2021/dsa-5024"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20211218-0001"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/security.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00017.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-501673.pdf"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/19/1"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+                    "type": "CVSS_V3"
+                  }
+                ],
+                "summary": "Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled Recursion"
+              }
+            ],
+            "id": "CVE-2021-45105",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "high",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          },
+          {
+            "aliases": [
+              "CVE-2021-44832",
+              "GHSA-8489-44mv-ggj8"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-8489-44mv-ggj8",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-8489-44mv-ggj8",
+                "asset_id": "public-api",
+                "cwe_ids": [
+                  "CWE-20",
+                  "CWE-74"
+                ],
+                "fixed_versions_reported": [
+                  "2.3.2",
+                  "2.12.4",
+                  "2.17.1"
+                ],
+                "modified": "2026-06-09T10:45:14.253296471Z",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44832"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-784507.pdf"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/apache/logging-log4j2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://issues.apache.org/jira/browse/LOG4J2-3293"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.apache.org/thread/s1o5vlo78ypqxnzn6p8zf6t9shtq5143"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00036.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/EVV25FXL4FU5X6X5BSL7RLQ7T6F65MRA"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/T57MPJUW3MA6QGWZRTMCHHMMPQNVKGFC"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EVV25FXL4FU5X6X5BSL7RLQ7T6F65MRA"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/T57MPJUW3MA6QGWZRTMCHHMMPQNVKGFC"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://security.netapp.com/advisory/ntap-20220104-0001"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2021/12/28/1"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+                    "type": "CVSS_V3"
+                  }
+                ],
+                "summary": "Improper Input Validation and Injection in Apache Log4j2"
+              }
+            ],
+            "id": "CVE-2021-44832",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "medium",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          },
+          {
+            "aliases": [
+              "CVE-2025-68161",
+              "GHSA-vc5p-v9hr-52mj"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-vc5p-v9hr-52mj",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-vc5p-v9hr-52mj",
+                "asset_id": "public-api",
+                "cwe_ids": [
+                  "CWE-297"
+                ],
+                "fixed_versions_reported": [
+                  "2.25.3"
+                ],
+                "modified": "2026-09-10T03:50:32.126499218Z",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68161"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/apache/logging-log4j2/pull/4002"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/apache/logging-log4j2/commit/3b93748497e1adbbd027fda8a5e7268ec5d0d578"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/apache/logging-log4j2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.apache.org/thread/xr33kyxq3sl67lwb61ggvm1fzc8k7dvx"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/manual/appenders/network.html#SslConfiguration-attr-verifyHostName"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/manual/systemproperties.html#log4j2.sslVerifyHostName"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/security.html#CVE-2025-68161"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2025/12/18/1"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N",
+                    "type": "CVSS_V4"
+                  }
+                ],
+                "summary": "Apache Log4j does not verify the TLS hostname in its Socket Appender"
+              }
+            ],
+            "id": "CVE-2025-68161",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "medium",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          },
+          {
+            "aliases": [
+              "CVE-2026-34477",
+              "GHSA-6hg6-v5c8-fphq"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-6hg6-v5c8-fphq",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-6hg6-v5c8-fphq",
+                "asset_id": "public-api",
+                "cwe_ids": [
+                  "CWE-297"
+                ],
+                "fixed_versions_reported": [
+                  "2.25.4"
+                ],
+                "modified": "2026-09-10T03:50:43.570169134Z",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34477"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/apache/logging-log4j2/pull/4075"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/apache/logging-log4j2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.apache.org/thread/lkx8cl46t2bvkcwfcb2pd43ygc097lq4"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/manual/appenders/network.html#SslConfiguration-attr-verifyHostName"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/security.html#CVE-2026-34477"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N",
+                    "type": "CVSS_V4"
+                  }
+                ],
+                "summary": "Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS configuration"
+              }
+            ],
+            "id": "CVE-2026-34477",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "medium",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          },
+          {
+            "aliases": [
+              "CVE-2026-34479",
+              "GHSA-h383-gmxw-35v2"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-h383-gmxw-35v2",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-h383-gmxw-35v2",
+                "asset_id": "public-api",
+                "cwe_ids": [
+                  "CWE-116"
+                ],
+                "fixed_versions_reported": [
+                  "2.25.4"
+                ],
+                "modified": "2026-10-26T15:30:05.719203570Z",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34479"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/apache/logging-log4j2/pull/4078"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/apache/logging-log4j2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.apache.org/thread/gd0hp6mj17rn3kj279vgy4p7kd4zz5on"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/migrate-from-log4j1.html"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/security.html#CVE-2026-34479"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2026/04/10/8"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+                    "type": "CVSS_V4"
+                  }
+                ],
+                "summary": "Apache Log4j 1 to Log4j 2 bridge: silent log event loss in Log4j1XmlLayout due to unescaped XML 1.0 forbidden characters"
+              }
+            ],
+            "id": "CVE-2026-34479",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "medium",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          },
+          {
+            "aliases": [
+              "CVE-2026-34480",
+              "GHSA-3pxv-7cmr-fjr4"
+            ],
+            "confidence": "source_reported",
+            "evidence": [
+              {
+                "advisory_id": "GHSA-3pxv-7cmr-fjr4",
+                "advisory_url": "https://osv.dev/vulnerability/GHSA-3pxv-7cmr-fjr4",
+                "asset_id": "public-api",
+                "cwe_ids": [
+                  "CWE-116"
+                ],
+                "fixed_versions_reported": [
+                  "2.25.4"
+                ],
+                "modified": "2026-09-10T03:50:42.492278990Z",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "references": [
+                  {
+                    "type": "ADVISORY",
+                    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34480"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://github.com/apache/logging-log4j2/pull/4077"
+                  },
+                  {
+                    "type": "PACKAGE",
+                    "url": "https://github.com/apache/logging-log4j2"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://lists.apache.org/thread/5x0hcnng0chhghp6jgjdp3qmbbhfjzhb"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/log4j/2.x/manual/layouts.html#XmlLayout"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "https://logging.apache.org/security.html#CVE-2026-34480"
+                  },
+                  {
+                    "type": "WEB",
+                    "url": "http://www.openwall.com/lists/oss-security/2026/04/10/9"
+                  }
+                ],
+                "reported_severity": [
+                  {
+                    "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+                    "type": "CVSS_V4"
+                  }
+                ],
+                "summary": "Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters"
+              }
+            ],
+            "id": "CVE-2026-34480",
+            "kind": "advisory",
+            "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+            "severity": "medium",
+            "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+          }
+        ],
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "issues": [
+          "CVE-2021-44228",
+          "CVE-2021-45046",
+          "CVE-2021-45105",
+          "CVE-2021-44832",
+          "CVE-2025-68161",
+          "CVE-2026-34477",
+          "CVE-2026-34479",
+          "CVE-2026-34480"
+        ],
+        "risk_context": [
+          {
+            "cve": "CVE-2021-44228",
+            "epss": {
+              "date": "2026-11-03",
+              "percentile": "1.000000000",
+              "score": "0.999990000"
+            },
+            "kev": {
+              "catalog_version": "2026.11.03",
+              "date_added": "2021-12-10",
+              "listed": true,
+              "ransomware_use": "Known",
+              "released_at": "2026-11-03T20:00:24.8741Z",
+              "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+              "retrieved_at": "2026-11-03T22:17:44.259Z"
+            }
+          }
+        ],
+        "source": {
+          "endpoint": null,
+          "name": "OSV.dev + CISA KEV + FIRST EPSS + caller exposure assertions",
+          "pages": [
+            {
+              "bytes": 56393,
+              "sha256": "ff23282fae554328a2fdec6ebebdf6bea696901629350e697d858e823a0aa455"
+            },
+            {
+              "bytes": 1828704,
+              "sha256": "0e7e91681f2207c7920a338f0d2b14c67933473ecf9550153627efaaba8d2e4c"
+            },
+            {
+              "bytes": 203,
+              "sha256": "77d22c5fed25433bf528025cbbf529516236d614ae9d89ae1c8143c96f93e236"
+            }
+          ],
+          "queries": [
+            {
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              },
+              "retrieved_at": "2026-11-03T22:17:42.604Z"
+            },
+            {
+              "advisory_url": "https://api.osv.dev/v1/query",
+              "cves": [
+                "CVE-2021-44228"
+              ],
+              "epss_url": "https://api.first.org/data/v1/epss",
+              "kev_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+            }
+          ],
+          "retrieved_at": "2026-11-03T22:17:41.788Z"
+        },
+        "status": "complete_for_supported_scope",
+        "summary": "Reviewed 1 supplied asset(s), 1 unique exact package versions and 1 matched CVE context(s). Found 8 distinct known advisory group(s); 1 asset/finding pair(s) need urgent review under project-triage-v1. Exposure/incident facts are caller assertions; no exploitability or compromise was verified.",
+        "target": {
+          "assets": [
+            {
+              "exposure": {
+                "environment": "production",
+                "evidence_ref": "synthetic-postfix-recheck-20261103",
+                "network": "internet",
+                "observed_at": "2026-11-03T00:00:00Z",
+                "reachability": "reported_reachable",
+                "usage": "runtime"
+              },
+              "id": "public-api",
+              "package": {
+                "ecosystem": "Maven",
+                "name": "org.apache.logging.log4j:log4j-core",
+                "version": "2.14.1"
+              }
+            }
+          ],
+          "kind": "project_triage"
+        },
+        "triage": {
+          "entries": [
+            {
+              "asset_id": "public-api",
+              "context_cves": [
+                "CVE-2021-44228"
+              ],
+              "exploitability": "not_verified",
+              "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+              "exposure_fresh": true,
+              "exposure_observed_at": "2026-11-03T00:00:00Z",
+              "finding_id": "CVE-2021-44228",
+              "priority": "urgent_review",
+              "reasons": [
+                "affected_version_source_reported",
+                "exposure_is_caller_assertion",
+                "reported_public_production_runtime_path",
+                "matched_cve_listed_in_kev",
+                "epss_prediction_available_not_project_probability"
+              ]
+            },
+            {
+              "asset_id": "public-api",
+              "context_cves": [],
+              "exploitability": "not_verified",
+              "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+              "exposure_fresh": true,
+              "exposure_observed_at": "2026-11-03T00:00:00Z",
+              "finding_id": "CVE-2021-45046",
+              "priority": "high_review",
+              "reasons": [
+                "affected_version_source_reported",
+                "exposure_is_caller_assertion",
+                "reported_public_production_runtime_path",
+                "source_severity_and_reported_exposure",
+                "some_cve_context_not_requested"
+              ]
+            },
+            {
+              "asset_id": "public-api",
+              "context_cves": [],
+              "exploitability": "not_verified",
+              "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+              "exposure_fresh": true,
+              "exposure_observed_at": "2026-11-03T00:00:00Z",
+              "finding_id": "CVE-2021-45105",
+              "priority": "high_review",
+              "reasons": [
+                "affected_version_source_reported",
+                "exposure_is_caller_assertion",
+                "reported_public_production_runtime_path",
+                "source_severity_and_reported_exposure",
+                "some_cve_context_not_requested"
+              ]
+            },
+            {
+              "asset_id": "public-api",
+              "context_cves": [],
+              "exploitability": "not_verified",
+              "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+              "exposure_fresh": true,
+              "exposure_observed_at": "2026-11-03T00:00:00Z",
+              "finding_id": "CVE-2021-44832",
+              "priority": "review",
+              "reasons": [
+                "affected_version_source_reported",
+                "exposure_is_caller_assertion",
+                "reported_public_production_runtime_path",
+                "some_cve_context_not_requested"
+              ]
+            },
+            {
+              "asset_id": "public-api",
+              "context_cves": [],
+              "exploitability": "not_verified",
+              "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+              "exposure_fresh": true,
+              "exposure_observed_at": "2026-11-03T00:00:00Z",
+              "finding_id": "CVE-2025-68161",
+              "priority": "review",
+              "reasons": [
+                "affected_version_source_reported",
+                "exposure_is_caller_assertion",
+                "reported_public_production_runtime_path",
+                "some_cve_context_not_requested"
+              ]
+            },
+            {
+              "asset_id": "public-api",
+              "context_cves": [],
+              "exploitability": "not_verified",
+              "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+              "exposure_fresh": true,
+              "exposure_observed_at": "2026-11-03T00:00:00Z",
+              "finding_id": "CVE-2026-34477",
+              "priority": "review",
+              "reasons": [
+                "affected_version_source_reported",
+                "exposure_is_caller_assertion",
+                "reported_public_production_runtime_path",
+                "some_cve_context_not_requested"
+              ]
+            },
+            {
+              "asset_id": "public-api",
+              "context_cves": [],
+              "exploitability": "not_verified",
+              "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+              "exposure_fresh": true,
+              "exposure_observed_at": "2026-11-03T00:00:00Z",
+              "finding_id": "CVE-2026-34479",
+              "priority": "review",
+              "reasons": [
+                "affected_version_source_reported",
+                "exposure_is_caller_assertion",
+                "reported_public_production_runtime_path",
+                "some_cve_context_not_requested"
+              ]
+            },
+            {
+              "asset_id": "public-api",
+              "context_cves": [],
+              "exploitability": "not_verified",
+              "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+              "exposure_fresh": true,
+              "exposure_observed_at": "2026-11-03T00:00:00Z",
+              "finding_id": "CVE-2026-34480",
+              "priority": "review",
+              "reasons": [
+                "affected_version_source_reported",
+                "exposure_is_caller_assertion",
+                "reported_public_production_runtime_path",
+                "some_cve_context_not_requested"
+              ]
+            }
+          ],
+          "exposure_origin": "caller_assertions",
+          "incidents": [
+            {
+              "assessment": "availability_report_not_compromise_evidence",
+              "asset_ids": [
+                "public-api"
+              ],
+              "category": "availability",
+              "evidence_ref": "synthetic-status-event",
+              "id": "status-report",
+              "observed_at": "2026-11-03T00:00:00Z",
+              "state": "reported"
+            }
+          ],
+          "limits": "At most ten supplied assets, five explicitly matched context CVEs, twenty seconds total. Exposure freshness seven days. EPSS is contextual only; it never clears or independently raises a finding. No independent exploit or incident confirmation.",
+          "policy": "project-triage-v1",
+          "selected_context_cves": [
+            "CVE-2021-44228"
+          ],
+          "unselected_context_cves": [
+            "CVE-2021-44832",
+            "CVE-2021-45046",
+            "CVE-2021-45105",
+            "CVE-2025-68161",
+            "CVE-2026-34477",
+            "CVE-2026-34479",
+            "CVE-2026-34480"
+          ]
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 8
+      },
+      "timestamp": "2026-11-03T22:17:46.352165763Z"
+    },
+    "result": {
+      "id": "e1c98875-b082-4852-8b78-2c154603cc8b",
+      "type": "direct",
+      "source": "user",
+      "status": "success",
+      "created_at": "2026-11-03T22:17:46.353153Z",
+      "signal_hash": "0xc5f538052c747671cff14d2514f50d5c73aeee1a40bc8153fc1ac7de0f2689d3",
+      "routing_mode": "auto",
+      "question": {
+        "hash": "d8f31e6deff7850bb8f64d91924b74e3ecf22651c8fa6b3df9995b6f184ec72c",
+        "text": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"project_triage\\\",\\\"assets\\\":[{\\\"id\\\":\\\"public-api\\\",\\\"package\\\":{\\\"ecosystem\\\":\\\"Maven\\\",\\\"name\\\":\\\"org.apache.logging.log4j:log4j-core\\\",\\\"version\\\":\\\"2.14.1\\\"},\\\"exposure\\\":{\\\"environment\\\":\\\"production\\\",\\\"network\\\":\\\"internet\\\",\\\"usage\\\":\\\"runtime\\\",\\\"reachability\\\":\\\"reported_reachable\\\",\\\"observed_at\\\":\\\"2026-11-03T00:00:00Z\\\",\\\"evidence_ref\\\":\\\"synthetic-postfix-recheck-20261103\\\"}}],\\\"context_cves\\\":[\\\"CVE-2021-44228\\\"],\\\"incidents\\\":[{\\\"id\\\":\\\"status-report\\\",\\\"asset_ids\\\":[\\\"public-api\\\"],\\\"category\\\":\\\"availability\\\",\\\"state\\\":\\\"reported\\\",\\\"observed_at\\\":\\\"2026-11-03T00:00:00Z\\\",\\\"evidence_ref\\\":\\\"synthetic-status-event\\\"}]}\"}",
+        "category": "",
+        "interest_score": 0,
+        "affected_pct": 0,
+        "audience_pct": 0,
+        "source_url": ""
+      },
+      "routing": {
+        "subnet_id": "905227",
+        "subnet_name": "Evidence Security Review",
+        "miner_slug": "evidence-security-review",
+        "reasoning": "Intent: miner evidence-security-review given by the caller\nMiner: input schema v3 mapped in code to POST /review",
+        "intent": "SECURITY_REVIEW_GENERAL"
+      },
+      "execution": {
+        "result": {
+          "coverage": {
+            "checked": [
+              "Source-reported advisory matches for every supplied exact package version",
+              "CISA KEV/FIRST EPSS joined only by exact matched CVE aliases",
+              "Versioned review priorities combining advisory evidence and dated caller exposure facts",
+              "Availability reports kept separate from security alerts and vulnerability counts"
+            ],
+            "not_checked": [
+              "inventory completeness or actual installed artifacts",
+              "PHP/runtime engine versions or vendor-backported fixes",
+              "actual network reachability, account access or approvals",
+              "code execution, exploitable call paths or sanitizer effectiveness",
+              "incident truth, intrusion or compromise",
+              "complete current exploitation activity",
+              "source code analysis outside separate supported profiles"
+            ],
+            "uncertainty": "OSV uses ecosystem-specific version matching that may be fuzzy; an advisory match is source-reported, not an independently confirmed vulnerability. No KEV listing, missing EPSS or reported isolation never clears a finding. Priorities are review guidance, not severity changes or execution approvals. No findings remains unknown."
+          },
+          "findings": [
+            {
+              "aliases": [
+                "CVE-2021-44228",
+                "GHSA-jfh8-c2jp-5v3q"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-jfh8-c2jp-5v3q",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+                  "asset_id": "public-api",
+                  "cwe_ids": [
+                    "CWE-20",
+                    "CWE-400",
+                    "CWE-502",
+                    "CWE-917"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.15.0",
+                    "2.3.1",
+                    "2.12.2"
+                  ],
+                  "modified": "2025-10-22T19:37:02.616807Z",
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.logging.log4j:log4j-core",
+                    "version": "2.14.1"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/apache/logging-log4j2/pull/608"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/github/advisory-database/pull/5501"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://seclists.org/fulldisclosure/2022/Dec/2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://seclists.org/fulldisclosure/2022/Jul/11"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://seclists.org/fulldisclosure/2022/Mar/23"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://security.netapp.com/advisory/ntap-20211210-0007"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://support.apple.com/kb/HT213189"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://twitter.com/kurtseifried/status/1469345530182455296"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.bentley.com/en/common-vulnerability-exposure/be-2022-0001"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-44228"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.debian.org/security/2021/dsa-5020"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.kb.cert.org/vuls/id/930724"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.nu11secur1ty.com/2021/12/cve-2021-44228.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+                    },
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://github.com/advisories/GHSA-7rjr-3q55-vv33"
+                    },
+                    {
+                      "type": "PACKAGE",
+                      "url": "https://github.com/apache/logging-log4j2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/cisagov/log4j-affected-db"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/cisagov/log4j-affected-db/blob/develop/SOFTWARE-LIST.md"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/nu11secur1ty/CVE-mitre/tree/main/CVE-2021-44228"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/tangxiaofeng7/apache-log4j-poc"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://issues.apache.org/jira/browse/LOG4J2-3198"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://issues.apache.org/jira/browse/LOG4J2-3201"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://issues.apache.org/jira/browse/LOG4J2-3214"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://issues.apache.org/jira/browse/LOG4J2-3221"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00007.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/changes-report.html#a2.15.0"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/manual/lookups.html#JndiLookup"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/manual/migration.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/security.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://msrc-blog.microsoft.com/2021/12/11/microsofts-response-to-cve-2021-44228-apache-log4j2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165225/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165260/VMware-Security-Advisory-2021-0028.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165261/Apache-Log4j2-2.14.1-Information-Disclosure.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165270/Apache-Log4j2-2.14.1-Remote-Code-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165281/Log4j2-Log4Shell-Regexes.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165282/Log4j-Payload-Generator.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165306/L4sh-Log4j-Remote-Code-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165307/Log4j-Remote-Code-Execution-Word-Bypassing.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165311/log4j-scan-Extensive-Scanner.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165371/VMware-Security-Advisory-2021-0028.4.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165532/Log4Shell-HTTP-Header-Injection.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165642/VMware-vCenter-Server-Unauthenticated-Log4Shell-JNDI-Injection-Remote-Code-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://seclists.org/fulldisclosure/2022/Dec/2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://seclists.org/fulldisclosure/2022/Jul/11"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://seclists.org/fulldisclosure/2022/Mar/23"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/10/1"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/10/2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/10/3"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/13/1"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/13/2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/14/4"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/15/3"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H",
+                      "type": "CVSS_V3"
+                    }
+                  ],
+                  "summary": "Remote code injection in Log4j"
+                }
+              ],
+              "id": "CVE-2021-44228",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "critical",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            },
+            {
+              "aliases": [
+                "CVE-2021-45046",
+                "GHSA-7rjr-3q55-vv33"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-7rjr-3q55-vv33",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-7rjr-3q55-vv33",
+                  "asset_id": "public-api",
+                  "cwe_ids": [
+                    "CWE-502",
+                    "CWE-917"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.16.0",
+                    "2.12.2",
+                    "2.3.1"
+                  ],
+                  "modified": "2026-10-02T20:30:05.438504645Z",
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.logging.log4j:log4j-core",
+                    "version": "2.14.1"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45046"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.openwall.com/lists/oss-security/2021/12/18/1"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.openwall.com/lists/oss-security/2021/12/15/3"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.openwall.com/lists/oss-security/2021/12/14/4"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.kb.cert.org/vuls/id/930724"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.debian.org/security/2021/dsa-5022"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.cve.org/CVERecord?id=CVE-2021-44228"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-45046"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://security.gentoo.org/glsa/202310-16"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/security.html#CVE-2021-45046"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/security.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/apache/logging-log4j2/compare/rel/2.3...rel/2.3.1"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                      "type": "CVSS_V3"
+                    }
+                  ],
+                  "summary": "Incomplete fix for Apache Log4j vulnerability"
+                }
+              ],
+              "id": "CVE-2021-45046",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "critical",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            },
+            {
+              "aliases": [
+                "CVE-2021-45105",
+                "GHSA-p6xc-xr62-6r2g"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-p6xc-xr62-6r2g",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-p6xc-xr62-6r2g",
+                  "asset_id": "public-api",
+                  "cwe_ids": [
+                    "CWE-20",
+                    "CWE-674"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.12.3",
+                    "2.17.0",
+                    "2.3.1"
+                  ],
+                  "modified": "2026-06-09T10:30:14.432177927Z",
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.logging.log4j:log4j-core",
+                    "version": "2.14.1"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45105"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.zerodayinitiative.com/advisories/ZDI-21-1541"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.kb.cert.org/vuls/id/930724"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.debian.org/security/2021/dsa-5024"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://security.netapp.com/advisory/ntap-20211218-0001"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/security.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00017.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-501673.pdf"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/19/1"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+                      "type": "CVSS_V3"
+                    }
+                  ],
+                  "summary": "Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled Recursion"
+                }
+              ],
+              "id": "CVE-2021-45105",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "high",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            },
+            {
+              "aliases": [
+                "CVE-2021-44832",
+                "GHSA-8489-44mv-ggj8"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-8489-44mv-ggj8",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-8489-44mv-ggj8",
+                  "asset_id": "public-api",
+                  "cwe_ids": [
+                    "CWE-20",
+                    "CWE-74"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.3.2",
+                    "2.12.4",
+                    "2.17.1"
+                  ],
+                  "modified": "2026-06-09T10:45:14.253296471Z",
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.logging.log4j:log4j-core",
+                    "version": "2.14.1"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44832"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-784507.pdf"
+                    },
+                    {
+                      "type": "PACKAGE",
+                      "url": "https://github.com/apache/logging-log4j2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://issues.apache.org/jira/browse/LOG4J2-3293"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.apache.org/thread/s1o5vlo78ypqxnzn6p8zf6t9shtq5143"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.debian.org/debian-lts-announce/2021/12/msg00036.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/EVV25FXL4FU5X6X5BSL7RLQ7T6F65MRA"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/T57MPJUW3MA6QGWZRTMCHHMMPQNVKGFC"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EVV25FXL4FU5X6X5BSL7RLQ7T6F65MRA"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/T57MPJUW3MA6QGWZRTMCHHMMPQNVKGFC"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://security.netapp.com/advisory/ntap-20220104-0001"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2021/12/28/1"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+                      "type": "CVSS_V3"
+                    }
+                  ],
+                  "summary": "Improper Input Validation and Injection in Apache Log4j2"
+                }
+              ],
+              "id": "CVE-2021-44832",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "medium",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            },
+            {
+              "aliases": [
+                "CVE-2025-68161",
+                "GHSA-vc5p-v9hr-52mj"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-vc5p-v9hr-52mj",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-vc5p-v9hr-52mj",
+                  "asset_id": "public-api",
+                  "cwe_ids": [
+                    "CWE-297"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.25.3"
+                  ],
+                  "modified": "2026-09-10T03:50:32.126499218Z",
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.logging.log4j:log4j-core",
+                    "version": "2.14.1"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68161"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/apache/logging-log4j2/pull/4002"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/apache/logging-log4j2/commit/3b93748497e1adbbd027fda8a5e7268ec5d0d578"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/apache/logging-log4j2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.apache.org/thread/xr33kyxq3sl67lwb61ggvm1fzc8k7dvx"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/manual/appenders/network.html#SslConfiguration-attr-verifyHostName"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/manual/systemproperties.html#log4j2.sslVerifyHostName"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/security.html#CVE-2025-68161"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2025/12/18/1"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N",
+                      "type": "CVSS_V4"
+                    }
+                  ],
+                  "summary": "Apache Log4j does not verify the TLS hostname in its Socket Appender"
+                }
+              ],
+              "id": "CVE-2025-68161",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "medium",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            },
+            {
+              "aliases": [
+                "CVE-2026-34477",
+                "GHSA-6hg6-v5c8-fphq"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-6hg6-v5c8-fphq",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-6hg6-v5c8-fphq",
+                  "asset_id": "public-api",
+                  "cwe_ids": [
+                    "CWE-297"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.25.4"
+                  ],
+                  "modified": "2026-09-10T03:50:43.570169134Z",
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.logging.log4j:log4j-core",
+                    "version": "2.14.1"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34477"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/apache/logging-log4j2/pull/4075"
+                    },
+                    {
+                      "type": "PACKAGE",
+                      "url": "https://github.com/apache/logging-log4j2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.apache.org/thread/lkx8cl46t2bvkcwfcb2pd43ygc097lq4"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/manual/appenders/network.html#SslConfiguration-attr-verifyHostName"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/security.html#CVE-2026-34477"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N",
+                      "type": "CVSS_V4"
+                    }
+                  ],
+                  "summary": "Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS configuration"
+                }
+              ],
+              "id": "CVE-2026-34477",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "medium",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            },
+            {
+              "aliases": [
+                "CVE-2026-34479",
+                "GHSA-h383-gmxw-35v2"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-h383-gmxw-35v2",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-h383-gmxw-35v2",
+                  "asset_id": "public-api",
+                  "cwe_ids": [
+                    "CWE-116"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.25.4"
+                  ],
+                  "modified": "2026-10-26T15:30:05.719203570Z",
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.logging.log4j:log4j-core",
+                    "version": "2.14.1"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34479"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/apache/logging-log4j2/pull/4078"
+                    },
+                    {
+                      "type": "PACKAGE",
+                      "url": "https://github.com/apache/logging-log4j2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.apache.org/thread/gd0hp6mj17rn3kj279vgy4p7kd4zz5on"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/migrate-from-log4j1.html"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/security.html#CVE-2026-34479"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2026/04/10/8"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+                      "type": "CVSS_V4"
+                    }
+                  ],
+                  "summary": "Apache Log4j 1 to Log4j 2 bridge: silent log event loss in Log4j1XmlLayout due to unescaped XML 1.0 forbidden characters"
+                }
+              ],
+              "id": "CVE-2026-34479",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "medium",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            },
+            {
+              "aliases": [
+                "CVE-2026-34480",
+                "GHSA-3pxv-7cmr-fjr4"
+              ],
+              "confidence": "source_reported",
+              "evidence": [
+                {
+                  "advisory_id": "GHSA-3pxv-7cmr-fjr4",
+                  "advisory_url": "https://osv.dev/vulnerability/GHSA-3pxv-7cmr-fjr4",
+                  "asset_id": "public-api",
+                  "cwe_ids": [
+                    "CWE-116"
+                  ],
+                  "fixed_versions_reported": [
+                    "2.25.4"
+                  ],
+                  "modified": "2026-09-10T03:50:42.492278990Z",
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.logging.log4j:log4j-core",
+                    "version": "2.14.1"
+                  },
+                  "references": [
+                    {
+                      "type": "ADVISORY",
+                      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34480"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://github.com/apache/logging-log4j2/pull/4077"
+                    },
+                    {
+                      "type": "PACKAGE",
+                      "url": "https://github.com/apache/logging-log4j2"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://lists.apache.org/thread/5x0hcnng0chhghp6jgjdp3qmbbhfjzhb"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/cyclonedx/vdr.xml"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/log4j/2.x/manual/layouts.html#XmlLayout"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "https://logging.apache.org/security.html#CVE-2026-34480"
+                    },
+                    {
+                      "type": "WEB",
+                      "url": "http://www.openwall.com/lists/oss-security/2026/04/10/9"
+                    }
+                  ],
+                  "reported_severity": [
+                    {
+                      "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+                      "type": "CVSS_V4"
+                    }
+                  ],
+                  "summary": "Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters"
+                }
+              ],
+              "id": "CVE-2026-34480",
+              "kind": "advisory",
+              "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.",
+              "severity": "medium",
+              "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed."
+            }
+          ],
+          "intent": "SECURITY_REVIEW_GENERAL",
+          "intent_schema_version": 3,
+          "issues": [
+            "CVE-2021-44228",
+            "CVE-2021-45046",
+            "CVE-2021-45105",
+            "CVE-2021-44832",
+            "CVE-2025-68161",
+            "CVE-2026-34477",
+            "CVE-2026-34479",
+            "CVE-2026-34480"
+          ],
+          "risk_context": [
+            {
+              "cve": "CVE-2021-44228",
+              "epss": {
+                "date": "2026-11-03",
+                "percentile": "1.000000000",
+                "score": "0.999990000"
+              },
+              "kev": {
+                "catalog_version": "2026.11.03",
+                "date_added": "2021-12-10",
+                "listed": true,
+                "ransomware_use": "Known",
+                "released_at": "2026-11-03T20:00:24.8741Z",
+                "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+                "retrieved_at": "2026-11-03T22:17:44.259Z"
+              }
+            }
+          ],
+          "source": {
+            "endpoint": null,
+            "name": "OSV.dev + CISA KEV + FIRST EPSS + caller exposure assertions",
+            "pages": [
+              {
+                "bytes": 56393,
+                "sha256": "ff23282fae554328a2fdec6ebebdf6bea696901629350e697d858e823a0aa455"
+              },
+              {
+                "bytes": 1828704,
+                "sha256": "0e7e91681f2207c7920a338f0d2b14c67933473ecf9550153627efaaba8d2e4c"
+              },
+              {
+                "bytes": 203,
+                "sha256": "77d22c5fed25433bf528025cbbf529516236d614ae9d89ae1c8143c96f93e236"
+              }
+            ],
+            "queries": [
+              {
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                },
+                "retrieved_at": "2026-11-03T22:17:42.604Z"
+              },
+              {
+                "advisory_url": "https://api.osv.dev/v1/query",
+                "cves": [
+                  "CVE-2021-44228"
+                ],
+                "epss_url": "https://api.first.org/data/v1/epss",
+                "kev_url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+              }
+            ],
+            "retrieved_at": "2026-11-03T22:17:41.788Z"
+          },
+          "status": "complete_for_supported_scope",
+          "summary": "Reviewed 1 supplied asset(s), 1 unique exact package versions and 1 matched CVE context(s). Found 8 distinct known advisory group(s); 1 asset/finding pair(s) need urgent review under project-triage-v1. Exposure/incident facts are caller assertions; no exploitability or compromise was verified.",
+          "target": {
+            "assets": [
+              {
+                "exposure": {
+                  "environment": "production",
+                  "evidence_ref": "synthetic-postfix-recheck-20261103",
+                  "network": "internet",
+                  "observed_at": "2026-11-03T00:00:00Z",
+                  "reachability": "reported_reachable",
+                  "usage": "runtime"
+                },
+                "id": "public-api",
+                "package": {
+                  "ecosystem": "Maven",
+                  "name": "org.apache.logging.log4j:log4j-core",
+                  "version": "2.14.1"
+                }
+              }
+            ],
+            "kind": "project_triage"
+          },
+          "triage": {
+            "entries": [
+              {
+                "asset_id": "public-api",
+                "context_cves": [
+                  "CVE-2021-44228"
+                ],
+                "exploitability": "not_verified",
+                "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+                "exposure_fresh": true,
+                "exposure_observed_at": "2026-11-03T00:00:00Z",
+                "finding_id": "CVE-2021-44228",
+                "priority": "urgent_review",
+                "reasons": [
+                  "affected_version_source_reported",
+                  "exposure_is_caller_assertion",
+                  "reported_public_production_runtime_path",
+                  "matched_cve_listed_in_kev",
+                  "epss_prediction_available_not_project_probability"
+                ]
+              },
+              {
+                "asset_id": "public-api",
+                "context_cves": [],
+                "exploitability": "not_verified",
+                "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+                "exposure_fresh": true,
+                "exposure_observed_at": "2026-11-03T00:00:00Z",
+                "finding_id": "CVE-2021-45046",
+                "priority": "high_review",
+                "reasons": [
+                  "affected_version_source_reported",
+                  "exposure_is_caller_assertion",
+                  "reported_public_production_runtime_path",
+                  "source_severity_and_reported_exposure",
+                  "some_cve_context_not_requested"
+                ]
+              },
+              {
+                "asset_id": "public-api",
+                "context_cves": [],
+                "exploitability": "not_verified",
+                "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+                "exposure_fresh": true,
+                "exposure_observed_at": "2026-11-03T00:00:00Z",
+                "finding_id": "CVE-2021-45105",
+                "priority": "high_review",
+                "reasons": [
+                  "affected_version_source_reported",
+                  "exposure_is_caller_assertion",
+                  "reported_public_production_runtime_path",
+                  "source_severity_and_reported_exposure",
+                  "some_cve_context_not_requested"
+                ]
+              },
+              {
+                "asset_id": "public-api",
+                "context_cves": [],
+                "exploitability": "not_verified",
+                "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+                "exposure_fresh": true,
+                "exposure_observed_at": "2026-11-03T00:00:00Z",
+                "finding_id": "CVE-2021-44832",
+                "priority": "review",
+                "reasons": [
+                  "affected_version_source_reported",
+                  "exposure_is_caller_assertion",
+                  "reported_public_production_runtime_path",
+                  "some_cve_context_not_requested"
+                ]
+              },
+              {
+                "asset_id": "public-api",
+                "context_cves": [],
+                "exploitability": "not_verified",
+                "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+                "exposure_fresh": true,
+                "exposure_observed_at": "2026-11-03T00:00:00Z",
+                "finding_id": "CVE-2025-68161",
+                "priority": "review",
+                "reasons": [
+                  "affected_version_source_reported",
+                  "exposure_is_caller_assertion",
+                  "reported_public_production_runtime_path",
+                  "some_cve_context_not_requested"
+                ]
+              },
+              {
+                "asset_id": "public-api",
+                "context_cves": [],
+                "exploitability": "not_verified",
+                "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+                "exposure_fresh": true,
+                "exposure_observed_at": "2026-11-03T00:00:00Z",
+                "finding_id": "CVE-2026-34477",
+                "priority": "review",
+                "reasons": [
+                  "affected_version_source_reported",
+                  "exposure_is_caller_assertion",
+                  "reported_public_production_runtime_path",
+                  "some_cve_context_not_requested"
+                ]
+              },
+              {
+                "asset_id": "public-api",
+                "context_cves": [],
+                "exploitability": "not_verified",
+                "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+                "exposure_fresh": true,
+                "exposure_observed_at": "2026-11-03T00:00:00Z",
+                "finding_id": "CVE-2026-34479",
+                "priority": "review",
+                "reasons": [
+                  "affected_version_source_reported",
+                  "exposure_is_caller_assertion",
+                  "reported_public_production_runtime_path",
+                  "some_cve_context_not_requested"
+                ]
+              },
+              {
+                "asset_id": "public-api",
+                "context_cves": [],
+                "exploitability": "not_verified",
+                "exposure_evidence_ref": "synthetic-postfix-recheck-20261103",
+                "exposure_fresh": true,
+                "exposure_observed_at": "2026-11-03T00:00:00Z",
+                "finding_id": "CVE-2026-34480",
+                "priority": "review",
+                "reasons": [
+                  "affected_version_source_reported",
+                  "exposure_is_caller_assertion",
+                  "reported_public_production_runtime_path",
+                  "some_cve_context_not_requested"
+                ]
+              }
+            ],
+            "exposure_origin": "caller_assertions",
+            "incidents": [
+              {
+                "assessment": "availability_report_not_compromise_evidence",
+                "asset_ids": [
+                  "public-api"
+                ],
+                "category": "availability",
+                "evidence_ref": "synthetic-status-event",
+                "id": "status-report",
+                "observed_at": "2026-11-03T00:00:00Z",
+                "state": "reported"
+              }
+            ],
+            "limits": "At most ten supplied assets, five explicitly matched context CVEs, twenty seconds total. Exposure freshness seven days. EPSS is contextual only; it never clears or independently raises a finding. No independent exploit or incident confirmation.",
+            "policy": "project-triage-v1",
+            "selected_context_cves": [
+              "CVE-2021-44228"
+            ],
+            "unselected_context_cves": [
+              "CVE-2021-44832",
+              "CVE-2021-45046",
+              "CVE-2021-45105",
+              "CVE-2025-68161",
+              "CVE-2026-34477",
+              "CVE-2026-34479",
+              "CVE-2026-34480"
+            ]
+          },
+          "verdict": "Needs changes",
+          "vulnerability_count": 8
+        },
+        "cost_usd": 0.01,
+        "duration_ms": 4772,
+        "timestamp": "2026-11-03T22:17:46.352165763Z"
+      }
+    },
+    "verification": {
+      "algorithm": "keccak256",
+      "commitment": "payload",
+      "verified": true
+    }
+  }
+}

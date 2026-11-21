@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-11-03T07:43:09.362048+00:00",
+  "artifact": "dist/release/security-intelligence-miner-triage-2026-11-03.tar.gz",
+  "sha256": "59cb0194de4e7e13042a456bdaa7d34aab2aa24577c737e4a0f4cd9d0f25f642",
+  "bytes": 1092003,
+  "manifest_files": 183,
+  "all_manifest_hashes_verified_against_archive_and_current_tree": true,
+  "private_context_wallet_env_dependencies_generated_and_mac_metadata_paths_absent": true,
+  "extracted_locked_install": "npm ci --ignore-scripts --offline passed",
+  "extracted_tests": {
+    "total": 90,
+    "passed": 90,
+    "failed": 0
+  },
+  "extracted_typecheck": "passed",
+  "extracted_build": "passed",
+  "operator_run_not_independent_external_audit": true,
+  "official_submission_made": false,
+  "canonical_project_conversion_complete": false,
+  "current_readiness": "docs/evidence/project-triage-readiness-2026-11-03.json",
+  "limitations": [
+    "Archive validation excludes private filesystem paths and verifies an explicit public-source/evidence manifest; this is not a universal secret scanner.",
+    "The archive snapshot precedes this external verification sidecar; every archived file hash matches current source.",
+    "Actual Docker image build, independent external review, recorded/public demo and official submission remain unverified/not performed.",
+    "Two paid project reports retain canonical issues=rejected; no finding was truncated and no settled journal was replayed."
+  ]
+}

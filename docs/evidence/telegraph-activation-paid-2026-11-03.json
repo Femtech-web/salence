@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-11-03T00:10:26.854Z",
+  "passed": true,
+  "registration_id": 4892,
+  "node_http_status": 200,
+  "activation_status": "active",
+  "hosted_yaml_http_status": 200,
+  "hosted_yaml_sha256": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+  "node_yaml_sha256": "f95dd4e80ae5fe392e6bc7a60cf2056ff5953ab9199622a729d849dda0b24bf7",
+  "note": "Read-only post-upgrade verification; no new payment or registration update required because committed YAML is unchanged."
+}

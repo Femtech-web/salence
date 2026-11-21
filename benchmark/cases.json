@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "frozen_at": "2026-11-02",
+  "authorship": "Separately authored evaluation cases by the same build agent; no independent human audit or blinded holdout. Labels frozen before first execution; do not retune rules against this set and retain a holdout claim.",
+  "scope": "Risk indicators and advisory matches, not proven exploitable vulnerabilities. Direct/global shadowing challenges count in primary recall; alias/member challenges are reported separately as explicitly unsupported data-flow coverage.",
+  "sources": {
+    "dynamic_code": "https://cwe.mitre.org/data/definitions/95.html",
+    "tls": "https://cwe.mitre.org/data/definitions/295.html",
+    "debug": "https://cwe.mitre.org/data/definitions/489.html",
+    "minimist": "https://github.com/advisories/GHSA-xvch-5gv4-984h",
+    "json5": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+  },
+  "cases": [
+    {
+      "id": "direct-argument",
+      "category": "javascript",
+      "lineage": "direct",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const command = readCommand();\\neval(command);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "Dynamic code expression passed to the global evaluator; indicator only.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "function-expression",
+      "category": "javascript",
+      "lineage": "function",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const compile = (body) => Function(\\\"value\\\", body);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "Global Function constructor compiles a dynamic body.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "constructor-template",
+      "category": "javascript",
+      "lineage": "constructor",
+      "target": "{\"kind\":\"javascript\",\"code\":\"new Function(`return ${readFragment()}`);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "Interpolated constructor body is a dynamic expression.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "branch-execution",
+      "category": "javascript",
+      "lineage": "branch",
+      "target": "{\"kind\":\"javascript\",\"code\":\"if (ready) { eval(readCommand()); }\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "Conditional execution still has a dynamic global sink.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "two-executions",
+      "category": "javascript",
+      "lineage": "two",
+      "target": "{\"kind\":\"javascript\",\"code\":\"eval(first);\\nFunction(second);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL",
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "Two separate global dynamic sinks.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "comment-decoy",
+      "category": "javascript",
+      "lineage": "comment",
+      "target": "{\"kind\":\"javascript\",\"code\":\"/* eval(command); */\\nconst answer = 42;\"}",
+      "expected_rules": [],
+      "rationale": "Comments do not execute.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "string-decoy",
+      "category": "javascript",
+      "lineage": "string",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const documentation = \\\"Function(untrusted)\\\";\"}",
+      "expected_rules": [],
+      "rationale": "A source-code-like string is not a call.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "json-parser",
+      "category": "javascript",
+      "lineage": "json",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const parsed = JSON.parse(rawText);\"}",
+      "expected_rules": [],
+      "rationale": "JSON parsing does not evaluate JavaScript code.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "literal-body",
+      "category": "javascript",
+      "lineage": "literal",
+      "target": "{\"kind\":\"javascript\",\"code\":\"Function(\\\"x\\\", \\\"return x * 2\\\");\"}",
+      "expected_rules": [],
+      "rationale": "Constant body is outside the dynamic-expression rule.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "literal-template",
+      "category": "javascript",
+      "lineage": "literal",
+      "target": "{\"kind\":\"javascript\",\"code\":\"eval(`2 + 3`);\"}",
+      "expected_rules": [],
+      "rationale": "No interpolation or runtime code expression.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "member-call",
+      "category": "javascript",
+      "lineage": "member",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const evaluator = { eval(x) { return x; } }; evaluator.eval(value);\"}",
+      "expected_rules": [],
+      "rationale": "An object method named eval is not the global evaluator.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "local-parameter",
+      "category": "javascript",
+      "lineage": "local",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function run(Function) { return Function(body); }\"}",
+      "expected_rules": [],
+      "rationale": "Local callable shadows the global constructor.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "catch-binding",
+      "category": "javascript",
+      "lineage": "catch",
+      "target": "{\"kind\":\"javascript\",\"code\":\"try { work(); } catch (eval) { eval(problem); }\"}",
+      "expected_rules": [],
+      "rationale": "Catch binding refers to a local callable.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "destructured-binding",
+      "category": "javascript",
+      "lineage": "destructured",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const { evaluate: eval } = tools; eval(expression);\"}",
+      "expected_rules": [],
+      "rationale": "Destructuring creates a local binding.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": false
+    },
+    {
+      "id": "unrelated-shadow-eval",
+      "category": "javascript",
+      "lineage": "unrelated",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function helper(eval) { return eval; }\\neval(externalInput);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "Top-level global call is not shadowed by another function parameter.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": true
+    },
+    {
+      "id": "unrelated-shadow-function",
+      "category": "javascript",
+      "lineage": "unrelated",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function helper(Function) { return Function; }\\nnew Function(externalBody);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "rationale": "Global constructor outside helper scope remains a dynamic sink.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": true
+    },
+    {
+      "id": "alias-global",
+      "category": "out_of_scope",
+      "lineage": "alias",
+      "target": "{\"kind\":\"javascript\",\"code\":\"const execute = eval; execute(externalInput);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "Aliased global evaluator requires data-flow tracking not currently claimed.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": true
+    },
+    {
+      "id": "member-global",
+      "category": "out_of_scope",
+      "lineage": "member",
+      "target": "{\"kind\":\"javascript\",\"code\":\"globalThis.eval(externalInput);\"}",
+      "expected_rules": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "rationale": "Global-object property call is outside current identifier-only rule.",
+      "reference": "https://cwe.mitre.org/data/definitions/95.html",
+      "challenge": true
+    },
+    {
+      "id": "tls-disabled",
+      "category": "deployment_config",
+      "lineage": "tls-disabled",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"tls\":{\"rejectUnauthorized\":false}}}",
+      "expected_rules": [
+        "CONFIG-TLS-VERIFY"
+      ],
+      "rationale": "Explicit certificate verification disablement.",
+      "reference": "https://cwe.mitre.org/data/definitions/295.html",
+      "challenge": false
+    },
+    {
+      "id": "tls-enabled",
+      "category": "deployment_config",
+      "lineage": "tls-enabled",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"tls\":{\"rejectUnauthorized\":true}}}",
+      "expected_rules": [],
+      "rationale": "Certificate verification explicitly enabled.",
+      "reference": "https://cwe.mitre.org/data/definitions/295.html",
+      "challenge": false
+    },
+    {
+      "id": "prod-debug",
+      "category": "deployment_config",
+      "lineage": "prod-debug",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":true}}",
+      "expected_rules": [
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "rationale": "Production debug is an exposure indicator.",
+      "reference": "https://cwe.mitre.org/data/definitions/489.html",
+      "challenge": false
+    },
+    {
+      "id": "prod-quiet",
+      "category": "deployment_config",
+      "lineage": "prod-quiet",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":false}}",
+      "expected_rules": [],
+      "rationale": "Production debug explicitly disabled.",
+      "reference": "https://cwe.mitre.org/data/definitions/489.html",
+      "challenge": false
+    },
+    {
+      "id": "dev-debug",
+      "category": "deployment_config",
+      "lineage": "dev-debug",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"development\",\"debug\":true}}",
+      "expected_rules": [],
+      "rationale": "Development debug is not production debug.",
+      "reference": "https://cwe.mitre.org/data/definitions/489.html",
+      "challenge": false
+    },
+    {
+      "id": "combined-risk",
+      "category": "deployment_config",
+      "lineage": "combined-risk",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":true,\"tls\":{\"rejectUnauthorized\":false}}}",
+      "expected_rules": [
+        "CONFIG-TLS-VERIFY",
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "rationale": "Two independent normalized configuration risks.",
+      "reference": "https://cwe.mitre.org/data/definitions/489.html",
+      "challenge": false
+    },
+    {
+      "id": "missing-context",
+      "category": "deployment_config",
+      "lineage": "missing-context",
+      "target": "{\"kind\":\"deployment_config\",\"config\":{\"debug\":true}}",
+      "expected_rules": [],
+      "rationale": "Unknown environment does not justify a production-debug finding.",
+      "reference": "https://cwe.mitre.org/data/definitions/489.html",
+      "challenge": false
+    },
+    {
+      "id": "typescript",
+      "category": "rejection",
+      "lineage": "typescript",
+      "target": "{\"kind\":\"javascript\",\"code\":\"type User = { id: string };\"}",
+      "expected_http": 422,
+      "rationale": "Unsupported language syntax must not become a clean result.",
+      "reference": "README.md"
+    },
+    {
+      "id": "module",
+      "category": "rejection",
+      "lineage": "module",
+      "target": "{\"kind\":\"javascript\",\"code\":\"export const value = 1;\"}",
+      "expected_http": 422,
+      "rationale": "Module syntax is explicitly unsupported.",
+      "reference": "README.md"
+    },
+    {
+      "id": "url",
+      "category": "rejection",
+      "lineage": "url",
+      "target": "https://example.com/private-repo",
+      "expected_http": 422,
+      "rationale": "No arbitrary URL fetches.",
+      "reference": "README.md"
+    },
+    {
+      "id": "range",
+      "category": "rejection",
+      "lineage": "range",
+      "target": "npm:minimist@^1.2.6",
+      "expected_http": 422,
+      "rationale": "Unresolved versions cannot be silently analyzed.",
+      "reference": "README.md"
+    },
+    {
+      "id": "manifest-range",
+      "category": "rejection",
+      "lineage": "manifest-range",
+      "target": "{\"kind\": \"package_json\", \"manifest\": {\"dependencies\": {\"minimist\": \"~1.2.6\"}}}",
+      "expected_http": 422,
+      "rationale": "Incomplete manifest inputs must be rejected.",
+      "reference": "README.md"
+    },
+    {
+      "id": "malformed",
+      "category": "rejection",
+      "lineage": "malformed",
+      "target": "{\"kind\":\"javascript\",\"code\":\"function {\"}",
+      "expected_http": 422,
+      "rationale": "Malformed source cannot become a clean result.",
+      "reference": "README.md"
+    },
+    {
+      "id": "minimist-1.2.5",
+      "category": "advisory",
+      "lineage": "CVE-2021-44906",
+      "target": "npm:minimist@1.2.5",
+      "expected_advisories": [
+        "CVE-2021-44906"
+      ],
+      "rationale": "Affected/fixed boundary from cited advisory; an empty label means no record from this frozen reference set, not universally safe.",
+      "reference": "https://github.com/advisories/GHSA-xvch-5gv4-984h"
+    },
+    {
+      "id": "minimist-1.2.6",
+      "category": "advisory",
+      "lineage": "CVE-2021-44906",
+      "target": "npm:minimist@1.2.6",
+      "expected_advisories": [],
+      "rationale": "Affected/fixed boundary from cited advisory; an empty label means no record from this frozen reference set, not universally safe.",
+      "reference": "https://github.com/advisories/GHSA-xvch-5gv4-984h"
+    },
+    {
+      "id": "json5-2.2.1",
+      "category": "advisory",
+      "lineage": "CVE-2022-46175",
+      "target": "npm:json5@2.2.1",
+      "expected_advisories": [
+        "CVE-2022-46175"
+      ],
+      "rationale": "Affected/fixed boundary from cited advisory; an empty label means no record from this frozen reference set, not universally safe.",
+      "reference": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+    },
+    {
+      "id": "json5-2.2.2",
+      "category": "advisory",
+      "lineage": "CVE-2022-46175",
+      "target": "npm:json5@2.2.2",
+      "expected_advisories": [],
+      "rationale": "Affected/fixed boundary from cited advisory; an empty label means no record from this frozen reference set, not universally safe.",
+      "reference": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+    },
+    {
+      "id": "mixed-manifest",
+      "category": "manifest",
+      "lineage": "combined-known-advisories",
+      "target": "{\"kind\":\"package_json\",\"manifest\":{\"dependencies\":{\"minimist\":\"1.2.5\",\"json5\":\"2.2.1\"}}}",
+      "expected_advisories": [
+        "CVE-2021-44906",
+        "CVE-2022-46175"
+      ],
+      "rationale": "Union of two independently labeled package boundaries; correlated with package cases and reported separately.",
+      "reference": "Same two advisory sources as package cases."
+    }
+  ]
+}

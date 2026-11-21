@@ -1,0 +1,3 @@
+{
+  "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":true,\"tls\":{\"rejectUnauthorized\":false}}}"
+}

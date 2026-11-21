@@ -1,0 +1,507 @@
+{
+  "evidence_kind": "direct_osv_lookup_not_a_telegraph_purchase",
+  "report": {
+    "status": "complete_for_supported_scope",
+    "intent": "SECURITY_REVIEW_GENERAL",
+    "intent_schema_version": 3,
+    "target": {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.15"
+    },
+    "verdict": "Needs changes",
+    "vulnerability_count": 6,
+    "issues": [
+      "CVE-2020-8203",
+      "CVE-2021-23337",
+      "CVE-2026-4800",
+      "CVE-2020-28500",
+      "CVE-2025-13465",
+      "CVE-2026-2950"
+    ],
+    "summary": "OSV returned 6 distinct known vulnerability group(s) for lodash@4.17.15. Review the cited advisories before use; this is a dependency-only review.",
+    "findings": [
+      {
+        "id": "CVE-2020-8203",
+        "aliases": [
+          "CVE-2020-8203",
+          "GHSA-p6mc-m468-83gw"
+        ],
+        "severity": "high",
+        "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+        "evidence": [
+          {
+            "advisory_id": "GHSA-p6mc-m468-83gw",
+            "advisory_url": "https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw",
+            "modified": "2025-08-12T21:56:17.174859Z",
+            "summary": "Prototype Pollution in lodash",
+            "cwe_ids": [
+              "CWE-1321",
+              "CWE-770"
+            ],
+            "reported_severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H"
+              }
+            ],
+            "references": [
+              {
+                "type": "ADVISORY",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8203"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/issues/4744"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/issues/4874"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/github/advisory-database/pull/2884"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/commit/c84fe82760fb2d3e03a63379b297a1cc1a2fce12"
+              },
+              {
+                "type": "WEB",
+                "url": "https://hackerone.com/reports/712065"
+              },
+              {
+                "type": "WEB",
+                "url": "https://hackerone.com/reports/864701"
+              },
+              {
+                "type": "PACKAGE",
+                "url": "https://github.com/lodash/lodash"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/wiki/Changelog#v41719"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/lodash-rails/CVE-2020-8203.yml"
+              },
+              {
+                "type": "WEB",
+                "url": "https://security.netapp.com/advisory/ntap-20200724-0006"
+              },
+              {
+                "type": "WEB",
+                "url": "https://web.archive.org/web/20210914001339/https://github.com/lodash/lodash/issues/4744"
+              }
+            ],
+            "fixed_versions_reported": [
+              "4.17.19"
+            ]
+          }
+        ],
+        "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+      },
+      {
+        "id": "CVE-2021-23337",
+        "aliases": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ],
+        "severity": "high",
+        "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+        "evidence": [
+          {
+            "advisory_id": "GHSA-35jh-r3h4-6jhm",
+            "advisory_url": "https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm",
+            "modified": "2026-10-17T02:55:38.085813876Z",
+            "summary": "Command Injection in lodash",
+            "cwe_ids": [
+              "CWE-77",
+              "CWE-94"
+            ],
+            "reported_severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+              }
+            ],
+            "references": [
+              {
+                "type": "ADVISORY",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/commit/3469357cff396a26c363f8c1b5a91dde28ba4b1c"
+              },
+              {
+                "type": "WEB",
+                "url": "https://www.oracle.com/security-alerts/cpuoct2021.html"
+              },
+              {
+                "type": "WEB",
+                "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+              },
+              {
+                "type": "WEB",
+                "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+              },
+              {
+                "type": "WEB",
+                "url": "https://www.oracle.com//security-alerts/cpujul2021.html"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JS-LODASH-1040724"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-1074929"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWERGITHUBLODASH-1074931"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWER-1074928"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARS-1074930"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGFUJIONWEBJARS-1074932"
+              },
+              {
+                "type": "WEB",
+                "url": "https://security.netapp.com/advisory/ntap-20210312-0006"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/lodash-rails/CVE-2021-23337.yml"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/blob/ddfd9b11a0126db2302cb70ec9973b66baec0975/lodash.js#L14851"
+              },
+              {
+                "type": "PACKAGE",
+                "url": "https://github.com/lodash/lodash"
+              },
+              {
+                "type": "WEB",
+                "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-637483.pdf"
+              }
+            ],
+            "fixed_versions_reported": [
+              "4.17.21"
+            ]
+          }
+        ],
+        "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+      },
+      {
+        "id": "CVE-2026-4800",
+        "aliases": [
+          "CVE-2026-4800",
+          "GHSA-r5fr-rjxr-66jc"
+        ],
+        "severity": "high",
+        "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+        "evidence": [
+          {
+            "advisory_id": "GHSA-r5fr-rjxr-66jc",
+            "advisory_url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc",
+            "modified": "2026-10-17T02:56:15.633068434Z",
+            "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+            "cwe_ids": [
+              "CWE-94"
+            ],
+            "reported_severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+              }
+            ],
+            "references": [
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/security/advisories/GHSA-r5fr-rjxr-66jc"
+              },
+              {
+                "type": "ADVISORY",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-4800"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/commit/3469357cff396a26c363f8c1b5a91dde28ba4b1c"
+              },
+              {
+                "type": "WEB",
+                "url": "https://cna.openjsf.org/security-advisories.html"
+              },
+              {
+                "type": "ADVISORY",
+                "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
+              },
+              {
+                "type": "PACKAGE",
+                "url": "https://github.com/lodash/lodash"
+              }
+            ],
+            "fixed_versions_reported": [
+              "4.18.0"
+            ]
+          }
+        ],
+        "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+      },
+      {
+        "id": "CVE-2020-28500",
+        "aliases": [
+          "CVE-2020-28500",
+          "GHSA-29mw-wpgm-hmr9"
+        ],
+        "severity": "medium",
+        "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+        "evidence": [
+          {
+            "advisory_id": "GHSA-29mw-wpgm-hmr9",
+            "advisory_url": "https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9",
+            "modified": "2025-09-29T21:12:31.102523Z",
+            "summary": "Regular Expression Denial of Service (ReDoS) in lodash",
+            "cwe_ids": [
+              "CWE-1333",
+              "CWE-400"
+            ],
+            "reported_severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              }
+            ],
+            "references": [
+              {
+                "type": "ADVISORY",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-28500"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/github/advisory-database/pull/6139"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/pull/5065"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/pull/5065/commits/02906b8191d3c100c193fe6f7b27d1c40f200bb7"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/commit/c4847ebe7d14540bb28a8b932a9ce1b9ecbfee1a"
+              },
+              {
+                "type": "WEB",
+                "url": "https://www.oracle.com/security-alerts/cpuoct2021.html"
+              },
+              {
+                "type": "WEB",
+                "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+              },
+              {
+                "type": "WEB",
+                "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+              },
+              {
+                "type": "WEB",
+                "url": "https://www.oracle.com//security-alerts/cpujul2021.html"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JS-LODASH-1018905"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-1074893"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWERGITHUBLODASH-1074895"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWER-1074892"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARS-1074894"
+              },
+              {
+                "type": "WEB",
+                "url": "https://snyk.io/vuln/SNYK-JAVA-ORGFUJIONWEBJARS-1074896"
+              },
+              {
+                "type": "WEB",
+                "url": "https://security.netapp.com/advisory/ntap-20210312-0006"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/lodash-rails/CVE-2020-28500.yml"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/blob/npm/trimEnd.js%23L8"
+              },
+              {
+                "type": "PACKAGE",
+                "url": "https://github.com/lodash/lodash"
+              },
+              {
+                "type": "WEB",
+                "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-637483.pdf"
+              }
+            ],
+            "fixed_versions_reported": [
+              "4.17.21"
+            ]
+          }
+        ],
+        "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+      },
+      {
+        "id": "CVE-2025-13465",
+        "aliases": [
+          "CVE-2025-13465",
+          "GHSA-xxjr-mmjv-4gpg"
+        ],
+        "severity": "medium",
+        "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+        "evidence": [
+          {
+            "advisory_id": "GHSA-xxjr-mmjv-4gpg",
+            "advisory_url": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg",
+            "modified": "2026-10-17T02:55:54.229635593Z",
+            "summary": "Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions",
+            "cwe_ids": [
+              "CWE-1321"
+            ],
+            "reported_severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+              },
+              {
+                "type": "CVSS_V4",
+                "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P"
+              }
+            ],
+            "references": [
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg"
+              },
+              {
+                "type": "ADVISORY",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-13465"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/commit/edadd452146f7e4bad4ea684e955708931d84d81"
+              },
+              {
+                "type": "WEB",
+                "url": "https://cert-portal.siemens.com/productcert/html/ssa-253495.html"
+              },
+              {
+                "type": "PACKAGE",
+                "url": "https://github.com/lodash/lodash"
+              }
+            ],
+            "fixed_versions_reported": [
+              "4.17.23"
+            ]
+          }
+        ],
+        "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+      },
+      {
+        "id": "CVE-2026-2950",
+        "aliases": [
+          "CVE-2026-2950",
+          "GHSA-f23m-r3pf-42rh"
+        ],
+        "severity": "medium",
+        "severity_basis": "OSV database_specific.severity when present; CVSS vectors are preserved but not converted or guessed.",
+        "evidence": [
+          {
+            "advisory_id": "GHSA-f23m-r3pf-42rh",
+            "advisory_url": "https://osv.dev/vulnerability/GHSA-f23m-r3pf-42rh",
+            "modified": "2026-10-17T02:56:13.084362346Z",
+            "summary": "lodash vulnerable to Prototype Pollution via array path bypass in `_.unset` and `_.omit`",
+            "cwe_ids": [
+              "CWE-1321"
+            ],
+            "reported_severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+              }
+            ],
+            "references": [
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh"
+              },
+              {
+                "type": "WEB",
+                "url": "https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg"
+              },
+              {
+                "type": "ADVISORY",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-2950"
+              },
+              {
+                "type": "PACKAGE",
+                "url": "https://github.com/lodash/lodash"
+              }
+            ],
+            "fixed_versions_reported": [
+              "4.18.0"
+            ]
+          }
+        ],
+        "remediation": "Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation."
+      }
+    ],
+    "coverage": {
+      "checked": [
+        "OSV known advisories for the supplied exact npm package version"
+      ],
+      "not_checked": [
+        "package existence or publisher identity",
+        "malicious packages",
+        "transitive dependencies",
+        "source code",
+        "configuration",
+        "credential exposure",
+        "exploitability in the calling application"
+      ],
+      "uncertainty": "OSV reports version matches; its matching can be fuzzy and its coverage can be incomplete. Absence of advisories is not a security guarantee."
+    },
+    "source": {
+      "name": "OSV.dev",
+      "endpoint": "https://api.osv.dev/v1/query",
+      "retrieved_at": "2026-11-02T11:04:06.100Z",
+      "pages": [
+        {
+          "sha256": "aea0d05ae1fd456881ce0c250458406808bc8b03f05aaff838b5dd8513922969",
+          "bytes": 23687
+        }
+      ]
+    }
+  }
+}

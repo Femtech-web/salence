@@ -1,0 +1,1964 @@
+{
+  "checked_at": "2026-11-02T20:22:58.200Z",
+  "mode": "offline",
+  "suite_file": "benchmark/assessment-v2.json",
+  "suite_sha256": "ea4337d99f0832d36a0d4722a6ecb6b757e8d7f510f40f282d490b94c9b98acc",
+  "node_version": "v22.23.1",
+  "code_sha256": {
+    "src/review/static-checks.ts": "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb",
+    "src/review/javascript-scope.ts": "97383c9c608c964d0717124e1b8f5272798ae6812bc37b481b033bb607ce9d9e",
+    "src/review/target.ts": "49268f2cdea5b059ede8c6acb95f0f212f00bcf0f6abc450143317c827435e43",
+    "src/review/review.ts": "a56f3082364b1a65422691ade41e1dd5b37317d67c0dc815e5c387abf017871c",
+    "src/advisories/osv.ts": "c2c44e5a33093eabc2c3de0f4682c6228f44ca939ba2a8e7d2e6b7bf04f89fa4",
+    "scripts/benchmark.ts": "4304b0e2ee8bf4c82304e984874b73f2a91a1ae204e96076b09f91536654668f"
+  },
+  "rules_sha256": "5f50a7008c40292a2444e233a5c7e56b71523ae734899fbf51e0d8331aa333cb",
+  "methodology": {
+    "version": 1,
+    "cases": [
+      {
+        "id": "request-handler",
+        "category": "javascript",
+        "lineage": "request-handler",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function handle(request) { const action = request.body.action; return eval(action); }\"}",
+        "rationale": "A dynamic global sink in a request handler needs review; exploitability is not asserted.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ]
+      },
+      {
+        "id": "formula-compiler",
+        "category": "javascript",
+        "lineage": "formula-compiler",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function compileFormula(expression) { return new Function(\\\"record\\\", \\\"return \\\" + expression); }\"}",
+        "rationale": "Dynamic constructor body, including a literal prefix, requires review.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-FUNCTION"
+        ]
+      },
+      {
+        "id": "nested-ui-handler",
+        "category": "javascript",
+        "lineage": "nested-ui-handler",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function attach() { return function onMessage(event) { eval(event.data); }; }\"}",
+        "rationale": "An unshadowed sink in a nested handler remains global.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ]
+      },
+      {
+        "id": "parameter-default-closure",
+        "category": "javascript",
+        "lineage": "parameter-default-closure",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function build(transform = () => Function(template)) { const Function = localCompiler; return transform; }\"}",
+        "rationale": "Default-parameter closure resolves outside the function body lexical environment.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-FUNCTION"
+        ]
+      },
+      {
+        "id": "computed-destructure",
+        "category": "javascript",
+        "lineage": "computed-destructure",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const { [eval(keySource)]: value } = input;\"}",
+        "rationale": "A computed destructuring key is an evaluated expression, not a declaration for eval.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ]
+      },
+      {
+        "id": "optional-global-call",
+        "category": "javascript",
+        "lineage": "optional-global-call",
+        "target": "{\"kind\":\"javascript\",\"code\":\"eval?.(message);\"}",
+        "rationale": "Optional direct identifier invocation remains a dynamic code risk indicator, even though eval semantics are indirect.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ]
+      },
+      {
+        "id": "class-computed-key",
+        "category": "javascript",
+        "lineage": "class-computed-key",
+        "target": "{\"kind\":\"javascript\",\"code\":\"class Handler { [Function(methodName)]() { return 1; } }\"}",
+        "rationale": "A computed class member key invokes global Function.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-FUNCTION"
+        ]
+      },
+      {
+        "id": "generator-yield",
+        "category": "javascript",
+        "lineage": "generator-yield",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function* tasks() { yield eval(command); }\"}",
+        "rationale": "Generator context does not bind the evaluator.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ]
+      },
+      {
+        "id": "async-body",
+        "category": "javascript",
+        "lineage": "async-body",
+        "target": "{\"kind\":\"javascript\",\"code\":\"async function dispatch() { const body = await read(); return Function(body); }\"}",
+        "rationale": "Async context does not change the global identifier binding.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-FUNCTION"
+        ]
+      },
+      {
+        "id": "callback-destructure",
+        "category": "javascript",
+        "lineage": "callback-destructure",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const run = ({ engine: Function }, payload) => Function(payload);\"}",
+        "rationale": "An injected callable named Function is locally bound.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": []
+      },
+      {
+        "id": "recursive-named-expression",
+        "category": "javascript",
+        "lineage": "recursive-named-expression",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const compile = function Function(body) { return () => Function(body); };\"}",
+        "rationale": "Named function expression binding is visible to nested closures.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": []
+      },
+      {
+        "id": "array-rest-binding",
+        "category": "javascript",
+        "lineage": "array-rest-binding",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function run([eval, ...rest]) { return eval(rest[0]); }\"}",
+        "rationale": "Array-pattern parameter binds eval locally.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": []
+      },
+      {
+        "id": "assignment-default-binding",
+        "category": "javascript",
+        "lineage": "assignment-default-binding",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const { execute: Function = localCompiler } = tools; Function(payload);\"}",
+        "rationale": "Destructuring assignment default still creates a binding.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": []
+      },
+      {
+        "id": "class-method-binding",
+        "category": "javascript",
+        "lineage": "class-method-binding",
+        "target": "{\"kind\":\"javascript\",\"code\":\"class Runner { run(Function) { return () => Function(payload); } }\"}",
+        "rationale": "Method parameter binding is visible in its returned closure.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": []
+      },
+      {
+        "id": "parser-and-decoys",
+        "category": "javascript",
+        "lineage": "parser-and-decoys",
+        "target": "{\"kind\":\"javascript\",\"code\":\"function parse(raw) { const docs = \\\"eval(raw)\\\"; /* Function(raw) */ return JSON.parse(raw); }\"}",
+        "rationale": "Code-like comments/text must not be treated as invocation.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": []
+      },
+      {
+        "id": "constant-generator",
+        "category": "javascript",
+        "lineage": "constant-generator",
+        "target": "{\"kind\":\"javascript\",\"code\":\"const make = () => Function(\\\"record\\\", \\\"return record.id\\\");\"}",
+        "rationale": "Static constructor code is outside the dynamic-body indicator.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": []
+      },
+      {
+        "id": "sibling-loop-binding",
+        "category": "javascript",
+        "lineage": "sibling-loop-binding",
+        "target": "{\"kind\":\"javascript\",\"code\":\"for (const Function of helpers) { Function(sample); }\\nfunction compile(body) { return Function(body); }\"}",
+        "rationale": "Loop-local binding cannot hide a global call in a separate function.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-FUNCTION"
+        ]
+      },
+      {
+        "id": "catch-sibling",
+        "category": "javascript",
+        "lineage": "catch-sibling",
+        "target": "{\"kind\":\"javascript\",\"code\":\"try { process(); } catch ({ handler: eval }) { eval(local); }\\nfunction receive(message) { eval(message); }\"}",
+        "rationale": "Catch-pattern binding is local to catch, not another handler.",
+        "reference": "https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-functiondeclarationinstantiation",
+        "expected_rules": [
+          "JS-DYNAMIC-EVAL"
+        ]
+      },
+      {
+        "id": "staging-debug",
+        "category": "deployment_config",
+        "lineage": "staging-debug",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"test\",\"debug\":true}}",
+        "rationale": "Test debug is not production debug.",
+        "reference": "https://cwe.mitre.org/data/definitions/489.html",
+        "expected_rules": []
+      },
+      {
+        "id": "production-tls",
+        "category": "deployment_config",
+        "lineage": "production-tls",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":false,\"tls\":{\"rejectUnauthorized\":false}}}",
+        "rationale": "Production disables certificate verification without enabling debug.",
+        "reference": "https://cwe.mitre.org/data/definitions/295.html",
+        "expected_rules": [
+          "CONFIG-TLS-VERIFY"
+        ]
+      },
+      {
+        "id": "production-debug-tls-safe",
+        "category": "deployment_config",
+        "lineage": "production-debug-tls-safe",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":true,\"tls\":{\"rejectUnauthorized\":true}}}",
+        "rationale": "TLS enabled does not cancel production debug indicator.",
+        "reference": "https://cwe.mitre.org/data/definitions/295.html",
+        "expected_rules": [
+          "CONFIG-PRODUCTION-DEBUG"
+        ]
+      },
+      {
+        "id": "production-safe-settings",
+        "category": "deployment_config",
+        "lineage": "production-safe-settings",
+        "target": "{\"kind\":\"deployment_config\",\"config\":{\"environment\":\"production\",\"debug\":false,\"tls\":{\"rejectUnauthorized\":true}}}",
+        "rationale": "Neither supported risk is enabled.",
+        "reference": "https://cwe.mitre.org/data/definitions/489.html",
+        "expected_rules": []
+      },
+      {
+        "id": "jsx-view",
+        "category": "rejection",
+        "lineage": "jsx-view",
+        "target": "{\"kind\": \"javascript\", \"code\": \"const view = <Card />;\"}",
+        "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "with-tool",
+        "category": "rejection",
+        "lineage": "with-tool",
+        "target": "{\"kind\": \"javascript\", \"code\": \"with (tools) { eval(command); }\"}",
+        "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "legacy-block-function",
+        "category": "rejection",
+        "lineage": "legacy-block-function",
+        "target": "{\"kind\": \"javascript\", \"code\": \"if (ready) { function Function(body) { return body; } } Function(input);\"}",
+        "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "config-typo",
+        "category": "rejection",
+        "lineage": "config-typo",
+        "target": "{\"kind\": \"deployment_config\", \"config\": {\"tls\": {\"rejectUnauthorised\": false}}}",
+        "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+        "reference": "README.md",
+        "expected_http": 422
+      },
+      {
+        "id": "manifest-mixed-version",
+        "category": "rejection",
+        "lineage": "manifest-mixed-version",
+        "target": "{\"kind\": \"package_json\", \"manifest\": {\"dependencies\": {\"json5\": \"2.2.2\", \"minimist\": \"latest\"}}}",
+        "rationale": "Unsupported/ambiguous input must be refused without a success verdict.",
+        "reference": "README.md",
+        "expected_http": 422
+      }
+    ],
+    "frozen_at": "2026-11-02",
+    "authorship": "Fresh cases authored after the scope fix and before running this set, by the same agent with implementation visibility. No blinded holdout or independent reviewer. Do not tune against this set and continue calling it fresh.",
+    "scope": "Realistic source-shaped inputs and configuration; static review indicators only, not exploitability. No submitted code is executed."
+  },
+  "summary": {
+    "primary_rules": {
+      "cases": 22,
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 13,
+        "denominator": 13,
+        "value": 1,
+        "wilson95": [
+          0.7718981569447083,
+          1
+        ]
+      },
+      "recall": {
+        "numerator": 13,
+        "denominator": 13,
+        "value": 1,
+        "wilson95": [
+          0.7718981569447083,
+          1
+        ]
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0,
+        "wilson95": [
+          0,
+          0.2991527535509594
+        ]
+      },
+      "exact_case_matches": {
+        "numerator": 22,
+        "denominator": 22,
+        "value": 1,
+        "wilson95": [
+          0.8513404742740388,
+          1
+        ]
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": 0.3,
+        "p95": 1.26,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "advisory_boundaries": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "correlated_manifest": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "out_of_scope_challenges": {
+      "cases": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "negative_cases_flagged": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "exact_case_matches": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "execution_errors": 0,
+      "latency_ms": {
+        "median": null,
+        "p95": null,
+        "scope": "Sequential local reviewer calls; not deployed capacity or availability."
+      }
+    },
+    "rejection_cases": {
+      "cases": 5,
+      "passed": 5
+    },
+    "synthetic_failure_checks": [
+      {
+        "id": "source_failure",
+        "synthetic": true,
+        "failed_with_unknown": true
+      },
+      {
+        "id": "partial_manifest",
+        "synthetic": true,
+        "failed_with_unknown": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "request-handler",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 6.23,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "790d0a4a8a30869e45a7f273a75bbe6fd7f428547340f630470db11acb293002",
+          "bytes": 85
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:1:71",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 1,
+                "column": 71,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.177Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "formula-compiler",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1.12,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "8349222629efdde48e564c50153976130d7cc78f069c3c4a7e65963b6ff9ab44",
+          "bytes": 94
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-FUNCTION:1:46",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-FUNCTION",
+                "line": 1,
+                "column": 46,
+                "observed": "Unshadowed Function receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.180Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "nested-ui-handler",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.72,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "17989c72f04f89ebc7206c5b327e894db34f51088c6352fea7047e41be2e49fb",
+          "bytes": 77
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:1:56",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 1,
+                "column": 56,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.182Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "parameter-default-closure",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.68,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "ed28ae11726ba019dac8f5d6cebe52c24f7b5b44ef1d4fb2fe0f01063cf2122d",
+          "bytes": 106
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-FUNCTION:1:34",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-FUNCTION",
+                "line": 1,
+                "column": 34,
+                "observed": "Unshadowed Function receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.182Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "computed-destructure",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.35,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "3985573c2603860fb36a9917d9a28bd456a3c6ce79fabd27333fe534d737fef2",
+          "bytes": 43
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:1:10",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 1,
+                "column": 10,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.183Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "optional-global-call",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.21,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "1dea34826b1ab5d7bf8132b2adf96a561071b369ac799e5099b33a6990b88db3",
+          "bytes": 16
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:1:1",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 1,
+                "column": 1,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.183Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "class-computed-key",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.67,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "03fb0562c0e4e2b78af69d5e5e3ecf026e3e14878433f92c0f079ff70fe21db2",
+          "bytes": 56
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-FUNCTION:1:18",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-FUNCTION",
+                "line": 1,
+                "column": 18,
+                "observed": "Unshadowed Function receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.184Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "generator-yield",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.44,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "a738493875ca92765b5c732f4f22128c37496dcdfe594505b0cb326760e8780e",
+          "bytes": 42
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:1:27",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 1,
+                "column": 27,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.184Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "async-body",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 1.26,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "77f89618b78c9a871515a6c6f86a8a62260deef1cc95a0d8c9ba5373347d15c7",
+          "bytes": 79
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-FUNCTION:1:63",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-FUNCTION",
+                "line": 1,
+                "column": 63,
+                "observed": "Unshadowed Function receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.184Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "callback-destructure",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.38,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "e71798c59d18769ecff9f609f5227c59f4e910a8cd250a2ad07e46588473427b",
+          "bytes": 65
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.186Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "recursive-named-expression",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.22,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "b82da837d8e67bcfbded724c15cb87711086035088859d2524dfd14dbfe494d8",
+          "bytes": 73
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.186Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "array-rest-binding",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.25,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "add0d4aec1af2f2be408a63f35be309f07a9aa3e7f6038eb07a96360f03646bc",
+          "bytes": 55
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.186Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "assignment-default-binding",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.12,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "1b5558c2138d681341b4da2562b4d4e65c78834f168865927e2670f1703e1891",
+          "bytes": 71
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.186Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "class-method-binding",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.25,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "3783c23d206c759e177e6da5222320cf2dcc2d7c82e319ee031ee6fc1b7daf86",
+          "bytes": 66
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.186Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "parser-and-decoys",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.19,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "6d0f30ad58ea1cb5bbec2fbc5933d28b99ecc07059fc14ecf3e589acd182f7ea",
+          "bytes": 93
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.187Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "constant-generator",
+      "category": "javascript",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.15,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "3b3ed893b26036edfd17e9cf84d4bc9216f3fdbc0314c2d676d97675699fb584",
+          "bytes": 58
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.187Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "sibling-loop-binding",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "observed": [
+        "JS-DYNAMIC-FUNCTION"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.35,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "c1bba09b6138056159f36f15ef9fb5b76c09d863675a7139f43789147375204c",
+          "bytes": 103
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-FUNCTION:2:33",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-FUNCTION",
+                "line": 2,
+                "column": 33,
+                "observed": "Unshadowed Function receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.187Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "catch-sibling",
+      "category": "javascript",
+      "expected": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "observed": [
+        "JS-DYNAMIC-EVAL"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.3,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "javascript",
+          "sha256": "3f05fabffb751ae0af039b0db0fc8964dd1bddbd11941098612803ae08f56933",
+          "bytes": 106
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-95"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "JS-DYNAMIC-EVAL:2:29",
+            "aliases": [
+              "CWE-95"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "JS-DYNAMIC-EVAL",
+                "line": 2,
+                "column": 29,
+                "observed": "Unshadowed eval receives a non-literal code expression.",
+                "limitation": "This is a review indicator, not proof of attacker-controlled data. No code was run and no full data-flow analysis was performed.",
+                "rule_version": "2",
+                "reference": "https://cwe.mitre.org/data/definitions/95.html"
+              }
+            ],
+            "remediation": "Replace dynamic code execution with a parser or explicit allowlisted operations. Trace whether untrusted input can reach this expression."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Unshadowed direct eval and Function calls with dynamic code expressions in ECMAScript 2024 script syntax"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in JavaScript rules v2",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.187Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "staging-debug",
+      "category": "deployment_config",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.48,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "test",
+            "debug": true
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in configuration rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.188Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "production-tls",
+      "category": "deployment_config",
+      "expected": [
+        "CONFIG-TLS-VERIFY"
+      ],
+      "observed": [
+        "CONFIG-TLS-VERIFY"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.17,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "production",
+            "debug": false,
+            "tls": {
+              "rejectUnauthorized": false
+            }
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-295"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "CONFIG-TLS-VERIFY",
+            "aliases": [
+              "CWE-295"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "high",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "CONFIG-TLS-VERIFY",
+                "config_path": "tls.rejectUnauthorized",
+                "observed": false,
+                "limitation": "Applies if this normalized setting controls the actual TLS client; deployment wiring is not independently checked.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/295.html"
+              }
+            ],
+            "remediation": "Enable certificate verification and configure the intended trusted CA instead of accepting arbitrary certificates."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in configuration rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.188Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "production-debug-tls-safe",
+      "category": "deployment_config",
+      "expected": [
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "observed": [
+        "CONFIG-PRODUCTION-DEBUG"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.04,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "production",
+            "debug": true,
+            "tls": {
+              "rejectUnauthorized": true
+            }
+          }
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 1,
+        "issues": [
+          "CWE-489"
+        ],
+        "summary": "The bounded rule set found 1 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [
+          {
+            "id": "CONFIG-PRODUCTION-DEBUG",
+            "aliases": [
+              "CWE-489"
+            ],
+            "kind": "static_rule",
+            "confidence": "risk_indicator",
+            "severity": "medium",
+            "severity_basis": "Severity of the observed risky construct; exploitability and input provenance are not established.",
+            "evidence": [
+              {
+                "rule_id": "CONFIG-PRODUCTION-DEBUG",
+                "config_path": "debug",
+                "observed": true,
+                "limitation": "Debug mode may expose internals; this check does not prove sensitive data is present or reachable.",
+                "rule_version": "1",
+                "reference": "https://cwe.mitre.org/data/definitions/489.html"
+              }
+            ],
+            "remediation": "Disable production debug behavior and inspect logging/error responses for sensitive information."
+          }
+        ],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in configuration rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.188Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "production-safe-settings",
+      "category": "deployment_config",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.03,
+      "report": {
+        "status": "complete_for_supported_scope",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "target": {
+          "kind": "deployment_config",
+          "config": {
+            "environment": "production",
+            "debug": false,
+            "tls": {
+              "rejectUnauthorized": true
+            }
+          }
+        },
+        "verdict": null,
+        "vulnerability_count": 0,
+        "issues": [],
+        "summary": "The bounded rule set found 0 security review indicator(s). Indicators need human review; no findings does not establish security.",
+        "findings": [],
+        "coverage": {
+          "checked": [
+            "Explicitly disabled TLS verification and production debug mode in normalized deployment settings"
+          ],
+          "not_checked": [
+            "full data-flow or exploitability analysis",
+            "credential scanning",
+            "dependency advisories",
+            "repository-wide analysis",
+            "execution or runtime verification"
+          ],
+          "uncertainty": "Syntax and configuration rules are intentionally narrow. Lexically bound eval/Function calls are excluded; aliases, global-object property calls, runtime rebinding and full data flow are not analyzed. Dynamic with scopes and ambiguous legacy block declarations are refused. No code was executed."
+        },
+        "source": {
+          "name": "Built-in configuration rules v1",
+          "endpoint": null,
+          "retrieved_at": "2026-11-02T20:22:58.188Z",
+          "pages": [],
+          "queries": []
+        }
+      },
+      "known_reference_only": false
+    },
+    {
+      "id": "jsx-view",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.27,
+      "known_reference_only": false
+    },
+    {
+      "id": "with-tool",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.26,
+      "known_reference_only": false
+    },
+    {
+      "id": "legacy-block-function",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.16,
+      "known_reference_only": false
+    },
+    {
+      "id": "config-typo",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.08,
+      "known_reference_only": false
+    },
+    {
+      "id": "manifest-mixed-version",
+      "category": "rejection",
+      "expected": [],
+      "observed": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "passed": true,
+      "elapsed_ms": 0.52,
+      "known_reference_only": false
+    }
+  ],
+  "source_captures": [],
+  "limitations": [
+    "Self-authored evaluation, not an independent human audit or blinded holdout.",
+    "Cases were frozen before first execution; the existing implementation was visible to the author. Future tuning turns this suite into regression material.",
+    "Package labels cover two cited historical advisories; new source findings are unresolved label drift until independently reviewed, not automatically false positives.",
+    "The manifest shares advisory lineages with package cases and is not pooled into headline metrics.",
+    "Wilson intervals are descriptive for this convenience sample, not population accuracy guarantees.",
+    "No finding here establishes attacker control, exploitability, whole-repository security, production capacity or Telegraph payment success."
+  ]
+}

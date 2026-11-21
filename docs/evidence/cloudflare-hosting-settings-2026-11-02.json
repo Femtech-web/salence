@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-02T20:41:48.263Z",
+  "http_status": 200,
+  "success": true,
+  "usage_model": "standard",
+  "errors": [],
+  "cpu_cap_deployment": {
+    "requested_cpu_ms": 1000,
+    "accepted": false,
+    "cloudflare_error_code": 100328,
+    "cloudflare_error_message": "CPU limits are not supported for the Free plan. Switch to a paid plan to set CPU limits.",
+    "result": "Existing deployment remains unchanged; no subscription change made."
+  }
+}

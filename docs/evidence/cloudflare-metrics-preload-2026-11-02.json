@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-02T20:23:00.186Z",
+  "worker": "telegraph-evidence-security",
+  "start": "2026-11-02T15:00:00.000Z",
+  "end": "2026-11-02T20:23:00.186Z",
+  "http_status": 200,
+  "query": "query Metrics($accountTag: string, $start: string, $end: string, $script: string) {\n    viewer { accounts(filter: {accountTag: $accountTag}) {\n      workersInvocationsAdaptive(limit: 100, filter: {scriptName: $script, datetime_geq: $start, datetime_leq: $end}) {\n        sum { requests errors subrequests }\n        quantiles { cpuTimeP50 cpuTimeP99 }\n        dimensions { status }\n      }\n    } }\n  }",
+  "result": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {
+            "workersInvocationsAdaptive": [
+              {
+                "dimensions": {
+                  "status": "success"
+                },
+                "quantiles": {
+                  "cpuTimeP50": 4446,
+                  "cpuTimeP99": 25024
+                },
+                "sum": {
+                  "errors": 0,
+                  "requests": 17,
+                  "subrequests": 3
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": null
+  },
+  "limitations": [
+    "Cloudflare adaptive analytics may be sampled/delayed.",
+    "Quantiles are reported per returned group; never average group percentiles into a global percentile.",
+    "All Worker traffic within this time window may be included; this is not an isolated per-request CPU profile.",
+    "Client round-trip time and Worker CPU time are separate measurements."
+  ]
+}

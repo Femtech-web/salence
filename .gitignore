@@ -1,0 +1,21 @@
+# Local context and secrets
+/private-notes/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Dependencies and generated output
+node_modules/
+.next/
+dist/
+coverage/
+.venv/
+__pycache__/
+.DS_Store
+
+# Dedicated local test signer and payment attempt journal
+/.local/
+/.wrangler/
+.dev.vars
+.dev.vars.*

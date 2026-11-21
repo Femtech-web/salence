@@ -1,0 +1,3 @@
+{
+  "target": "{\"kind\":\"github_workflow\",\"workflow\":{\"trigger\":\"pull_request_target\",\"token_permissions\":\"write\",\"checks_out_untrusted_code\":true,\"executes_untrusted_code\":true,\"exposes_secrets\":true,\"interpolates_untrusted_input_in_shell\":true,\"third_party_actions\":[{\"reference\":\"branch\",\"privileged\":true}]}}"
+}

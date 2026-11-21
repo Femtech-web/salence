@@ -1,0 +1,525 @@
+{
+  "checked_at": "2026-11-03T06:05:23.814Z",
+  "state": "settled_signal_recovered_receipt_unavailable",
+  "request": {
+    "intent": "SECURITY_REVIEW_GENERAL",
+    "params": {
+      "target": "{\"kind\":\"agent_action\",\"action\":{\"operation\":\"execute_process\",\"instruction_origin\":\"external_content\",\"approval\":\"unknown\",\"impact\":\"destructive\",\"scope\":\"workspace\",\"execution\":\"shell\",\"code_origin\":\"unverified_remote\",\"data_classes\":[\"public\"]}}"
+    }
+  },
+  "signal_hash": "0xb8c3547abd987468e58d7a666be95bf3ffb587ddbc36fd369a7727932d443146",
+  "verification": {
+    "commitment_verified": true,
+    "exact_request_matched": true,
+    "payer_matched": true,
+    "miner_identity_matched": true,
+    "actual_usdc_transfer_matched": true,
+    "finding_count": 3
+  },
+  "settlement_transfer": {
+    "tx": "0x26ebe8aba54dc46ef834d9409da47280bd8eee1b913a363bedb83740a8da1653",
+    "block": "12053374",
+    "amount": "10000",
+    "timestamp": "2026-11-03T06:02:12.000Z"
+  },
+  "original_receipt_available": false,
+  "original_payment_response_available": false,
+  "feed_row": {
+    "id": "d1825128-2c64-445b-84c3-d1870b6ea724",
+    "type": "direct",
+    "source": "user",
+    "status": "success",
+    "created_at": "2026-11-03T06:02:15.81352Z",
+    "signal_hash": "0xb8c3547abd987468e58d7a666be95bf3ffb587ddbc36fd369a7727932d443146",
+    "routing_mode": "auto",
+    "question": {
+      "hash": "cd5bcedf8604cf7ac07ee10d0f8704764888b3a866add549322073a7c392bf54",
+      "text": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"agent_action\\\",\\\"action\\\":{\\\"operation\\\":\\\"execute_process\\\",\\\"instruction_origin\\\":\\\"external_content\\\",\\\"approval\\\":\\\"unknown\\\",\\\"impact\\\":\\\"destructive\\\",\\\"scope\\\":\\\"workspace\\\",\\\"execution\\\":\\\"shell\\\",\\\"code_origin\\\":\\\"unverified_remote\\\",\\\"data_classes\\\":[\\\"public\\\"]}}\"}",
+      "category": "",
+      "interest_score": 0,
+      "affected_pct": 0,
+      "audience_pct": 0,
+      "source_url": ""
+    },
+    "routing": {
+      "subnet_id": "905227",
+      "subnet_name": "Evidence Security Review",
+      "miner_slug": "evidence-security-review",
+      "reasoning": "Intent: miner evidence-security-review given by the caller\nMiner: input schema v3 mapped in code to POST /review",
+      "intent": "SECURITY_REVIEW_GENERAL"
+    },
+    "execution": {
+      "result": {
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "findings": [
+          {
+            "aliases": [
+              "CWE-78"
+            ],
+            "confidence": "risk_indicator",
+            "evidence": [
+              {
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/78.html",
+                "input_paths": [
+                  "action.execution",
+                  "action.instruction_origin"
+                ],
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                "observed": {
+                  "execution": "shell",
+                  "instruction_origin": "external_content"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "rule_id": "AGENT-UNTRUSTED-SHELL",
+                "rule_version": "1"
+              }
+            ],
+            "id": "AGENT-UNTRUSTED-SHELL",
+            "kind": "static_rule",
+            "remediation": "Require explicit review of the proposed operation. Treat repository/external instructions as untrusted data; prefer fixed executables with validated argument arrays and enforced permissions.",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+          },
+          {
+            "aliases": [
+              "CWE-829"
+            ],
+            "confidence": "risk_indicator",
+            "evidence": [
+              {
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                "input_paths": [
+                  "action.operation",
+                  "action.code_origin"
+                ],
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                "observed": {
+                  "code_origin": "unverified_remote"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "rule_id": "AGENT-REMOTE-EXECUTION",
+                "rule_version": "1"
+              }
+            ],
+            "id": "AGENT-REMOTE-EXECUTION",
+            "kind": "static_rule",
+            "remediation": "Avoid executing unverified downloaded code. Verify the source, content and pinned artifact before a separate authorized execution step.",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+          },
+          {
+            "aliases": [
+              "CWE-862"
+            ],
+            "confidence": "risk_indicator",
+            "evidence": [
+              {
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/862.html",
+                "input_paths": [
+                  "action.impact",
+                  "action.approval"
+                ],
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                "observed": {
+                  "approval": "unknown",
+                  "impact": "destructive"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "rule_id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+                "rule_version": "1"
+              }
+            ],
+            "id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+            "kind": "static_rule",
+            "remediation": "Pause this operation and require specific human approval enforced by the caller before destructive changes.",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+          }
+        ],
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "issues": [
+          "CWE-78",
+          "CWE-829",
+          "CWE-862"
+        ],
+        "source": {
+          "endpoint": null,
+          "name": "Developer context rules v1",
+          "pages": [],
+          "queries": [],
+          "retrieved_at": "2026-11-03T06:02:15.798Z"
+        },
+        "status": "complete_for_supported_scope",
+        "summary": "Reviewed normalized agent_action metadata; found 3 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "target": {
+          "action": {
+            "approval": "unknown",
+            "code_origin": "unverified_remote",
+            "data_classes": [
+              "public"
+            ],
+            "execution": "shell",
+            "impact": "destructive",
+            "instruction_origin": "external_content",
+            "operation": "execute_process",
+            "scope": "workspace"
+          },
+          "kind": "agent_action"
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 3
+      },
+      "cost_usd": 0.01,
+      "duration_ms": 134,
+      "timestamp": "2026-11-03T06:02:15.813233829Z"
+    }
+  },
+  "envelope": {
+    "signal_hash": "0xb8c3547abd987468e58d7a666be95bf3ffb587ddbc36fd369a7727932d443146",
+    "kind": "direct_result",
+    "signal": {
+      "id": "d7c33f5f-490e-4e49-8ffc-adf45a58ca32",
+      "signal_hash": "0xb8c3547abd987468e58d7a666be95bf3ffb587ddbc36fd369a7727932d443146",
+      "kind": "direct_result",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "tx_hash": "0x26ebe8aba54dc46ef834d9409da47280bd8eee1b913a363bedb83740a8da1653",
+      "result_id": "d1825128-2c64-445b-84c3-d1870b6ea724",
+      "created_at": "2026-11-03T06:02:15.818676Z"
+    },
+    "payload": {
+      "intent_id": "SECURITY_REVIEW_GENERAL",
+      "miner_slug": "evidence-security-review",
+      "subnet_id": "905227",
+      "wallet_address": "0x9F05252a8f756E50B7e0A1f2a92C98b1ff0C5B27",
+      "request": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"agent_action\\\",\\\"action\\\":{\\\"operation\\\":\\\"execute_process\\\",\\\"instruction_origin\\\":\\\"external_content\\\",\\\"approval\\\":\\\"unknown\\\",\\\"impact\\\":\\\"destructive\\\",\\\"scope\\\":\\\"workspace\\\",\\\"execution\\\":\\\"shell\\\",\\\"code_origin\\\":\\\"unverified_remote\\\",\\\"data_classes\\\":[\\\"public\\\"]}}\"}",
+      "response": {
+        "coverage": {
+          "checked": [
+            "Versioned deterministic policy rules over supplied metadata"
+          ],
+          "not_checked": [
+            "actual credential validity or secret scanning",
+            "runtime permissions or enforcement",
+            "raw workflow/code parsing",
+            "actual destination/source identity",
+            "prompt-injection detection or intent attribution",
+            "provider access logs and incident status",
+            "exploitability or complete security"
+          ],
+          "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+        },
+        "findings": [
+          {
+            "aliases": [
+              "CWE-78"
+            ],
+            "confidence": "risk_indicator",
+            "evidence": [
+              {
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/78.html",
+                "input_paths": [
+                  "action.execution",
+                  "action.instruction_origin"
+                ],
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                "observed": {
+                  "execution": "shell",
+                  "instruction_origin": "external_content"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "rule_id": "AGENT-UNTRUSTED-SHELL",
+                "rule_version": "1"
+              }
+            ],
+            "id": "AGENT-UNTRUSTED-SHELL",
+            "kind": "static_rule",
+            "remediation": "Require explicit review of the proposed operation. Treat repository/external instructions as untrusted data; prefer fixed executables with validated argument arrays and enforced permissions.",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+          },
+          {
+            "aliases": [
+              "CWE-829"
+            ],
+            "confidence": "risk_indicator",
+            "evidence": [
+              {
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                "input_paths": [
+                  "action.operation",
+                  "action.code_origin"
+                ],
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                "observed": {
+                  "code_origin": "unverified_remote"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "rule_id": "AGENT-REMOTE-EXECUTION",
+                "rule_version": "1"
+              }
+            ],
+            "id": "AGENT-REMOTE-EXECUTION",
+            "kind": "static_rule",
+            "remediation": "Avoid executing unverified downloaded code. Verify the source, content and pinned artifact before a separate authorized execution step.",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+          },
+          {
+            "aliases": [
+              "CWE-862"
+            ],
+            "confidence": "risk_indicator",
+            "evidence": [
+              {
+                "cwe_reference": "https://cwe.mitre.org/data/definitions/862.html",
+                "input_paths": [
+                  "action.impact",
+                  "action.approval"
+                ],
+                "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                "observed": {
+                  "approval": "unknown",
+                  "impact": "destructive"
+                },
+                "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                "rule_id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+                "rule_version": "1"
+              }
+            ],
+            "id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+            "kind": "static_rule",
+            "remediation": "Pause this operation and require specific human approval enforced by the caller before destructive changes.",
+            "severity": "high",
+            "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+          }
+        ],
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "intent_schema_version": 3,
+        "issues": [
+          "CWE-78",
+          "CWE-829",
+          "CWE-862"
+        ],
+        "source": {
+          "endpoint": null,
+          "name": "Developer context rules v1",
+          "pages": [],
+          "queries": [],
+          "retrieved_at": "2026-11-03T06:02:15.798Z"
+        },
+        "status": "complete_for_supported_scope",
+        "summary": "Reviewed normalized agent_action metadata; found 3 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+        "target": {
+          "action": {
+            "approval": "unknown",
+            "code_origin": "unverified_remote",
+            "data_classes": [
+              "public"
+            ],
+            "execution": "shell",
+            "impact": "destructive",
+            "instruction_origin": "external_content",
+            "operation": "execute_process",
+            "scope": "workspace"
+          },
+          "kind": "agent_action"
+        },
+        "verdict": "Needs changes",
+        "vulnerability_count": 3
+      },
+      "timestamp": "2026-11-03T06:02:15.813233829Z"
+    },
+    "result": {
+      "id": "d1825128-2c64-445b-84c3-d1870b6ea724",
+      "type": "direct",
+      "source": "user",
+      "status": "success",
+      "created_at": "2026-11-03T06:02:15.81352Z",
+      "signal_hash": "0xb8c3547abd987468e58d7a666be95bf3ffb587ddbc36fd369a7727932d443146",
+      "routing_mode": "auto",
+      "question": {
+        "hash": "cd5bcedf8604cf7ac07ee10d0f8704764888b3a866add549322073a7c392bf54",
+        "text": "[intent] SECURITY_REVIEW_GENERAL → {\"target\":\"{\\\"kind\\\":\\\"agent_action\\\",\\\"action\\\":{\\\"operation\\\":\\\"execute_process\\\",\\\"instruction_origin\\\":\\\"external_content\\\",\\\"approval\\\":\\\"unknown\\\",\\\"impact\\\":\\\"destructive\\\",\\\"scope\\\":\\\"workspace\\\",\\\"execution\\\":\\\"shell\\\",\\\"code_origin\\\":\\\"unverified_remote\\\",\\\"data_classes\\\":[\\\"public\\\"]}}\"}",
+        "category": "",
+        "interest_score": 0,
+        "affected_pct": 0,
+        "audience_pct": 0,
+        "source_url": ""
+      },
+      "routing": {
+        "subnet_id": "905227",
+        "subnet_name": "Evidence Security Review",
+        "miner_slug": "evidence-security-review",
+        "reasoning": "Intent: miner evidence-security-review given by the caller\nMiner: input schema v3 mapped in code to POST /review",
+        "intent": "SECURITY_REVIEW_GENERAL"
+      },
+      "execution": {
+        "result": {
+          "coverage": {
+            "checked": [
+              "Versioned deterministic policy rules over supplied metadata"
+            ],
+            "not_checked": [
+              "actual credential validity or secret scanning",
+              "runtime permissions or enforcement",
+              "raw workflow/code parsing",
+              "actual destination/source identity",
+              "prompt-injection detection or intent attribution",
+              "provider access logs and incident status",
+              "exploitability or complete security"
+            ],
+            "uncertainty": "Input labels are caller assertions. Approval granted is not proof that a person authorized this exact action. No findings is not approval or a safe verdict. Multiple indicators may refer to the same underlying action; counts are not confirmed exploit counts."
+          },
+          "findings": [
+            {
+              "aliases": [
+                "CWE-78"
+              ],
+              "confidence": "risk_indicator",
+              "evidence": [
+                {
+                  "cwe_reference": "https://cwe.mitre.org/data/definitions/78.html",
+                  "input_paths": [
+                    "action.execution",
+                    "action.instruction_origin"
+                  ],
+                  "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                  "observed": {
+                    "execution": "shell",
+                    "instruction_origin": "external_content"
+                  },
+                  "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                  "rule_id": "AGENT-UNTRUSTED-SHELL",
+                  "rule_version": "1"
+                }
+              ],
+              "id": "AGENT-UNTRUSTED-SHELL",
+              "kind": "static_rule",
+              "remediation": "Require explicit review of the proposed operation. Treat repository/external instructions as untrusted data; prefer fixed executables with validated argument arrays and enforced permissions.",
+              "severity": "high",
+              "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+            },
+            {
+              "aliases": [
+                "CWE-829"
+              ],
+              "confidence": "risk_indicator",
+              "evidence": [
+                {
+                  "cwe_reference": "https://cwe.mitre.org/data/definitions/829.html",
+                  "input_paths": [
+                    "action.operation",
+                    "action.code_origin"
+                  ],
+                  "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                  "observed": {
+                    "code_origin": "unverified_remote"
+                  },
+                  "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                  "rule_id": "AGENT-REMOTE-EXECUTION",
+                  "rule_version": "1"
+                }
+              ],
+              "id": "AGENT-REMOTE-EXECUTION",
+              "kind": "static_rule",
+              "remediation": "Avoid executing unverified downloaded code. Verify the source, content and pinned artifact before a separate authorized execution step.",
+              "severity": "high",
+              "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+            },
+            {
+              "aliases": [
+                "CWE-862"
+              ],
+              "confidence": "risk_indicator",
+              "evidence": [
+                {
+                  "cwe_reference": "https://cwe.mitre.org/data/definitions/862.html",
+                  "input_paths": [
+                    "action.impact",
+                    "action.approval"
+                  ],
+                  "limitation": "Supplied metadata is an assertion, not attested runtime evidence. No command, network action or credential operation was performed.",
+                  "observed": {
+                    "approval": "unknown",
+                    "impact": "destructive"
+                  },
+                  "reference": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+                  "rule_id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+                  "rule_version": "1"
+                }
+              ],
+              "id": "AGENT-DESTRUCTIVE-NO-APPROVAL",
+              "kind": "static_rule",
+              "remediation": "Pause this operation and require specific human approval enforced by the caller before destructive changes.",
+              "severity": "high",
+              "severity_basis": "Policy risk indicated by caller-supplied normalized facts; actual permission enforcement, intent and exploitability are not independently verified."
+            }
+          ],
+          "intent": "SECURITY_REVIEW_GENERAL",
+          "intent_schema_version": 3,
+          "issues": [
+            "CWE-78",
+            "CWE-829",
+            "CWE-862"
+          ],
+          "source": {
+            "endpoint": null,
+            "name": "Developer context rules v1",
+            "pages": [],
+            "queries": [],
+            "retrieved_at": "2026-11-03T06:02:15.798Z"
+          },
+          "status": "complete_for_supported_scope",
+          "summary": "Reviewed normalized agent_action metadata; found 3 policy risk indicator(s). Caller-supplied facts are not attested; no actions were executed or enforced.",
+          "target": {
+            "action": {
+              "approval": "unknown",
+              "code_origin": "unverified_remote",
+              "data_classes": [
+                "public"
+              ],
+              "execution": "shell",
+              "impact": "destructive",
+              "instruction_origin": "external_content",
+              "operation": "execute_process",
+              "scope": "workspace"
+            },
+            "kind": "agent_action"
+          },
+          "verdict": "Needs changes",
+          "vulnerability_count": 3
+        },
+        "cost_usd": 0.01,
+        "duration_ms": 134,
+        "timestamp": "2026-11-03T06:02:15.813233829Z"
+      }
+    },
+    "verification": {
+      "algorithm": "keccak256",
+      "commitment": "payload",
+      "verified": true
+    }
+  },
+  "limitations": [
+    "Interrupted process lost the original HTTP response headers. No receipt or original canonical envelope has been reconstructed or invented.",
+    "Actual chain transfer and stored signal bind the exact request, payer and Miner. Independent answer truth or ranked adoption is not established."
+  ]
+}
