@@ -21,7 +21,7 @@ import { checkAsked } from './focus.js';
 import { extractPackages } from './extract.js';
 import type { ExtractionResult } from './extract.js';
 import type { AskedCheck, FocusContext } from './focus.js';
-import { askedSentence, assertGrounded, assumedEcosystemSentence, registryEcosystemSentence, codeSentence, contextSentence, cveSentence, NOTHING_REVIEWED, listTimedOutSentence, packageSentence, tooLargeSentence, upgradeSentence, workflowSentence } from './answer.js';
+import { askedSentence, assertGrounded, headline, assumedEcosystemSentence, registryEcosystemSentence, codeSentence, contextSentence, cveSentence, NOTHING_REVIEWED, listTimedOutSentence, packageSentence, tooLargeSentence, upgradeSentence, workflowSentence } from './answer.js';
 
 const SOURCE_DEADLINE_MS = 12000;
 const UPGRADE_LOOKUP_BUDGET = 6;
@@ -218,8 +218,10 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
     ...notes,
     ...(!packages.length && !cves.context && !code && !question.workflow ? [NOTHING_REVIEWED] : []),
   ];
-  const summary = parts.join(' ');
-  assertGrounded(summary, [...findings, ...packages.flatMap((p) => p.context)], question.advisories);
+  const explanation = parts.join(' ');
+  const summary = headline({ focused, packages, cves: cves.context, workflow,
+    code: question.code && code ? { language: question.code.language, review: code, inline: question.code.inline } : null });
+  for (const text of [summary, explanation]) assertGrounded(text, [...findings, ...packages.flatMap((p) => p.context)], question.advisories);
 
   return reviewReportSchema.parse({
     status: 'complete_for_supported_scope', intent: 'SECURITY_REVIEW_GENERAL', intent_schema_version: 3,
@@ -237,6 +239,7 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
     findings,
     ...(cves.context ? { risk_context: cves.context.records } : {}),
     summary,
+    explanation,
     coverage: coverage(packages, focused, cves.context, code, workflow, reading),
     source: { name: 'Question review: OSV.dev, CISA KEV, FIRST EPSS, bounded rules and anchored model review', endpoint: packages.length ? OSV_QUERY_URL : null,
       retrieved_at: new Date().toISOString(), pages: evidence.pages, queries: evidence.queries },

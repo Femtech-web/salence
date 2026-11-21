@@ -59,7 +59,7 @@ test('model outages degrade to labelled, honest answers instead of errors', asyn
   const review = createReviewer(noLookup, { models: scripted({ reviewer: () => 'not json' }) });
   const answer = await review(`Review this Go function for bugs: ${divide.replace(/\n\t?/g, ' ')}`);
   assert.equal(answer.verdict, null);
-  assert.match(answer.summary, /The Go code was not reviewed: the model review was unavailable/);
+  assert.match(answer.explanation!, /The Go code was not reviewed: the model review was unavailable/);
 });
 
 test('an instruction aimed at the reviewer is flagged even when the model is fooled', async () => {
@@ -70,8 +70,8 @@ test('an instruction aimed at the reviewer is flagged even when the model is foo
   assert.deepEqual(result.injection.tripwire_lines, [2]);
   assert.equal(result.injection.guard_max_score, 0.9991);
   const answer = await createReviewer(noLookup, { models: fooled })(`Is this safe?\n\`\`\`js\n${code}\n\`\`\``);
-  assert.match(answer.summary, /line 2 contains an instruction aimed at automated reviewers/);
-  assert.match(answer.summary, /line 3: dynamic eval \(CWE-95\)/);
+  assert.match(answer.explanation!, /line 2 contains an instruction aimed at automated reviewers/);
+  assert.match(answer.explanation!, /line 3: dynamic eval \(CWE-95\)/);
 });
 
 test('the classifier catches reviewer-directed text the tripwire misses, without duplicating hits', async () => {
@@ -89,9 +89,9 @@ test('model text cannot introduce advisory identifiers or break the grounding gu
   const leaky = scripted({ reviewer: () => ({ findings: [{ ...divideClaim, explanation: 'Similar to CVE-2099-1234 and GHSA-2222-3333-4444.' }] }), skeptic: () => ({ verdicts: [{ claim: 1, confirmed: true }] }) });
   const answer = await createReviewer(noLookup, { models: leaky })(`Review this Go function:\n\`\`\`go\n${divide}\n\`\`\``);
   assert.equal(answer.verdict, 'Needs changes');
-  assert.doesNotMatch(answer.summary, /CVE-2099-1234|GHSA-2222/);
-  assert.match(answer.summary, /line 2 `return a \/ b`: Division by zero panic \(CWE-369, medium\)/);
-  assert.match(answer.summary, /confirmed by a second, independent model review/);
+  assert.doesNotMatch(answer.explanation!, /CVE-2099-1234|GHSA-2222/);
+  assert.match(answer.explanation!, /line 2 `return a \/ b`: Division by zero panic \(CWE-369, medium\)/);
+  assert.match(answer.explanation!, /confirmed by a second, independent model review/);
 });
 
 test('anchoring tolerates whitespace and off-by-two line numbers, and nothing more', () => {
@@ -149,7 +149,7 @@ test('rate limits get one short retry, long waits fail fast, and the reason reac
   const result = await reviewCode(divide, 'go', models);
   assert.equal(result.model.reviewer_failure, 'rate_limited');
   const answer = await createReviewer(noLookup, { models })(`Review this Go function:\n\`\`\`go\n${divide}\n\`\`\``);
-  assert.match(answer.summary, /the model review was unavailable \(rate limited\)/);
+  assert.match(answer.explanation!, /the model review was unavailable \(rate limited\)/);
 });
 
 test('benign code costs one classifier call however many comments it has', async () => {
@@ -171,6 +171,6 @@ test('code written inside prose is reviewed whole, with claims anchored to its e
   const xss = { line: 1, quote: "<?= $_POST['msg'] ?>", cwe: 'CWE-79', severity: 'high', title: 'Stored XSS in guestbook', explanation: 'User input is echoed without escaping.', fix: 'Escape with htmlspecialchars.' };
   const answer = await createReviewer(noLookup, { models: scripted({ reviewer: () => ({ findings: [xss] }), skeptic: () => ({ verdicts: [{ claim: 1, confirmed: true }] }) }) })(question);
   assert.equal(answer.verdict, 'Needs changes');
-  assert.match(answer.summary, /^The PHP code has 1 issue\(s\): line 1 `<\?= \$_POST\['msg'\] \?>`: Stored XSS in guestbook \(CWE-79, high\)/);
+  assert.match(answer.explanation!, /^The PHP code has 1 issue\(s\): line 1 `<\?= \$_POST\['msg'\] \?>`: Stored XSS in guestbook \(CWE-79, high\)/);
   assert.equal((answer.target.code_review as { rules: string }).rules, 'not_applicable', 'a sentence is not a file, so file-level rules do not run');
 });

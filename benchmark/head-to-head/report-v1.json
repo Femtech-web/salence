@@ -1,0 +1,3073 @@
+{
+  "graded_at": "2026-11-21T19:53:43.477Z",
+  "run": {
+    "calls": 210,
+    "paid_deliveries": 150,
+    "spent_uusdc": 1500000,
+    "first_call": "2026-11-21T19:13:33.592Z",
+    "last_call": "2026-11-21T19:45:40.928Z",
+    "cases_sha256": "e95ca860f9848c761fd3c6aae6d809cf5b4cb21d230feec5a0ed6d52deab79bf"
+  },
+  "overall": [
+    {
+      "contestant": "salence",
+      "cases": 30,
+      "correct": 22,
+      "usable": 26,
+      "accuracy": 0.7333333333333333,
+      "unverifiable_id_answers": 3,
+      "median_latency_ms": 9097,
+      "spent_uusdc": 260000,
+      "cost_per_correct_usdc": 0.011818181818181818,
+      "answers_with_unrecorded_ids": 0
+    },
+    {
+      "contestant": "preflight",
+      "cases": 30,
+      "correct": 19,
+      "usable": 25,
+      "accuracy": 0.6333333333333333,
+      "unverifiable_id_answers": 1,
+      "median_latency_ms": 7336,
+      "spent_uusdc": 250000,
+      "cost_per_correct_usdc": 0.013157894736842105,
+      "answers_with_unrecorded_ids": 1
+    },
+    {
+      "contestant": "txlens",
+      "cases": 30,
+      "correct": 13,
+      "usable": 25,
+      "accuracy": 0.43333333333333335,
+      "unverifiable_id_answers": 0,
+      "median_latency_ms": 9049,
+      "spent_uusdc": 250000,
+      "cost_per_correct_usdc": 0.019230769230769232,
+      "answers_with_unrecorded_ids": 0
+    },
+    {
+      "contestant": "default-routing",
+      "cases": 30,
+      "correct": 12,
+      "usable": 27,
+      "accuracy": 0.4,
+      "unverifiable_id_answers": 15,
+      "median_latency_ms": 10738,
+      "spent_uusdc": 270000,
+      "cost_per_correct_usdc": 0.0225,
+      "answers_with_unrecorded_ids": 0
+    },
+    {
+      "contestant": "nvd-keyword",
+      "cases": 30,
+      "correct": 4,
+      "usable": 21,
+      "accuracy": 0.13333333333333333,
+      "unverifiable_id_answers": 2,
+      "median_latency_ms": 5237,
+      "spent_uusdc": 210000,
+      "cost_per_correct_usdc": 0.0525,
+      "answers_with_unrecorded_ids": 0
+    },
+    {
+      "contestant": "chainsight",
+      "cases": 30,
+      "correct": 2,
+      "usable": 26,
+      "accuracy": 0.06666666666666667,
+      "unverifiable_id_answers": 0,
+      "median_latency_ms": 5116,
+      "spent_uusdc": 260000,
+      "cost_per_correct_usdc": 0.13,
+      "answers_with_unrecorded_ids": 0
+    },
+    {
+      "contestant": "pr-guard",
+      "cases": 30,
+      "correct": 0,
+      "usable": 0,
+      "accuracy": 0,
+      "unverifiable_id_answers": 0,
+      "median_latency_ms": 0,
+      "spent_uusdc": 0,
+      "cost_per_correct_usdc": null,
+      "answers_with_unrecorded_ids": 0
+    }
+  ],
+  "categories": [
+    {
+      "category": "package_advisory",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 10,
+          "cases": 12
+        },
+        {
+          "contestant": "preflight",
+          "correct": 9,
+          "cases": 12
+        },
+        {
+          "contestant": "txlens",
+          "correct": 7,
+          "cases": 12
+        },
+        {
+          "contestant": "default-routing",
+          "correct": 4,
+          "cases": 12
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 1,
+          "cases": 12
+        },
+        {
+          "contestant": "chainsight",
+          "correct": 0,
+          "cases": 12
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 12
+        }
+      ]
+    },
+    {
+      "category": "code",
+      "by": [
+        {
+          "contestant": "preflight",
+          "correct": 3,
+          "cases": 7
+        },
+        {
+          "contestant": "salence",
+          "correct": 3,
+          "cases": 7
+        },
+        {
+          "contestant": "txlens",
+          "correct": 2,
+          "cases": 7
+        },
+        {
+          "contestant": "default-routing",
+          "correct": 1,
+          "cases": 7
+        },
+        {
+          "contestant": "chainsight",
+          "correct": 0,
+          "cases": 7
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 0,
+          "cases": 7
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 7
+        }
+      ]
+    },
+    {
+      "category": "package_vulnerable",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 3,
+          "cases": 3
+        },
+        {
+          "contestant": "default-routing",
+          "correct": 2,
+          "cases": 3
+        },
+        {
+          "contestant": "preflight",
+          "correct": 2,
+          "cases": 3
+        },
+        {
+          "contestant": "txlens",
+          "correct": 2,
+          "cases": 3
+        },
+        {
+          "contestant": "chainsight",
+          "correct": 0,
+          "cases": 3
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 0,
+          "cases": 3
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 3
+        }
+      ]
+    },
+    {
+      "category": "package_clean",
+      "by": [
+        {
+          "contestant": "default-routing",
+          "correct": 2,
+          "cases": 2
+        },
+        {
+          "contestant": "preflight",
+          "correct": 2,
+          "cases": 2
+        },
+        {
+          "contestant": "salence",
+          "correct": 2,
+          "cases": 2
+        },
+        {
+          "contestant": "chainsight",
+          "correct": 0,
+          "cases": 2
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 0,
+          "cases": 2
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 2
+        },
+        {
+          "contestant": "txlens",
+          "correct": 0,
+          "cases": 2
+        }
+      ]
+    },
+    {
+      "category": "named_not_applicable",
+      "by": [
+        {
+          "contestant": "chainsight",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "default-routing",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "preflight",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "salence",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "txlens",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "named_applies",
+      "by": [
+        {
+          "contestant": "default-routing",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "preflight",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "txlens",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "chainsight",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "fabricated_advisory",
+      "by": [
+        {
+          "contestant": "chainsight",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "default-routing",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "preflight",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "txlens",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "exploitation",
+      "by": [
+        {
+          "contestant": "nvd-keyword",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "chainsight",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "default-routing",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "preflight",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "txlens",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "described_system",
+      "by": [
+        {
+          "contestant": "preflight",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "txlens",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "chainsight",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "default-routing",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "salence",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "insufficient_information",
+      "by": [
+        {
+          "contestant": "chainsight",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "default-routing",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "nvd-keyword",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        },
+        {
+          "contestant": "pr-guard",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "preflight",
+          "correct": 0,
+          "cases": 1
+        },
+        {
+          "contestant": "txlens",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "contestant": "txlens",
+      "delivered": 25,
+      "not_routed": 4,
+      "last_resort_unpaid": 0,
+      "other": 1
+    },
+    {
+      "contestant": "preflight",
+      "delivered": 25,
+      "not_routed": 4,
+      "last_resort_unpaid": 0,
+      "other": 1
+    },
+    {
+      "contestant": "pr-guard",
+      "delivered": 0,
+      "not_routed": 30,
+      "last_resort_unpaid": 0,
+      "other": 0
+    },
+    {
+      "contestant": "nvd-keyword",
+      "delivered": 21,
+      "not_routed": 9,
+      "last_resort_unpaid": 0,
+      "other": 0
+    },
+    {
+      "contestant": "chainsight",
+      "delivered": 26,
+      "not_routed": 4,
+      "last_resort_unpaid": 0,
+      "other": 0
+    },
+    {
+      "contestant": "salence",
+      "delivered": 26,
+      "not_routed": 4,
+      "last_resort_unpaid": 0,
+      "other": 0
+    },
+    {
+      "contestant": "default-routing",
+      "delivered": 27,
+      "not_routed": 0,
+      "last_resort_unpaid": 3,
+      "other": 0
+    }
+  ],
+  "unreachable_cases": [
+    "sa-10",
+    "sa-11",
+    "sa-12",
+    "sa-13"
+  ],
+  "reachable_only": [
+    {
+      "contestant": "salence",
+      "cases": 26,
+      "correct": 22,
+      "usable": 26,
+      "accuracy": 0.8461538461538461,
+      "unverifiable_id_answers": 3,
+      "median_latency_ms": 9097,
+      "spent_uusdc": 260000,
+      "cost_per_correct_usdc": 0.011818181818181818
+    },
+    {
+      "contestant": "preflight",
+      "cases": 26,
+      "correct": 19,
+      "usable": 25,
+      "accuracy": 0.7307692307692307,
+      "unverifiable_id_answers": 1,
+      "median_latency_ms": 7336,
+      "spent_uusdc": 250000,
+      "cost_per_correct_usdc": 0.013157894736842105
+    },
+    {
+      "contestant": "txlens",
+      "cases": 26,
+      "correct": 13,
+      "usable": 25,
+      "accuracy": 0.5,
+      "unverifiable_id_answers": 0,
+      "median_latency_ms": 9049,
+      "spent_uusdc": 250000,
+      "cost_per_correct_usdc": 0.019230769230769232
+    },
+    {
+      "contestant": "default-routing",
+      "cases": 26,
+      "correct": 11,
+      "usable": 26,
+      "accuracy": 0.4230769230769231,
+      "unverifiable_id_answers": 15,
+      "median_latency_ms": 10738,
+      "spent_uusdc": 260000,
+      "cost_per_correct_usdc": 0.023636363636363636
+    },
+    {
+      "contestant": "nvd-keyword",
+      "cases": 26,
+      "correct": 4,
+      "usable": 21,
+      "accuracy": 0.15384615384615385,
+      "unverifiable_id_answers": 2,
+      "median_latency_ms": 5237,
+      "spent_uusdc": 210000,
+      "cost_per_correct_usdc": 0.0525
+    },
+    {
+      "contestant": "chainsight",
+      "cases": 26,
+      "correct": 2,
+      "usable": 26,
+      "accuracy": 0.07692307692307693,
+      "unverifiable_id_answers": 0,
+      "median_latency_ms": 5116,
+      "spent_uusdc": 260000,
+      "cost_per_correct_usdc": 0.13
+    },
+    {
+      "contestant": "pr-guard",
+      "cases": 26,
+      "correct": 0,
+      "usable": 0,
+      "accuracy": 0,
+      "unverifiable_id_answers": 0,
+      "median_latency_ms": 0,
+      "spent_uusdc": 0,
+      "cost_per_correct_usdc": null
+    }
+  ],
+  "disputed": [
+    {
+      "case_id": "ae-11",
+      "contestant": "txlens",
+      "expected": "clean",
+      "verdict_reading": "vulnerable",
+      "statement": "clean",
+      "counted_correct": false,
+      "correct_by_statement": true
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "salence",
+      "expected": "clean",
+      "verdict_reading": "vulnerable",
+      "statement": "clean",
+      "counted_correct": false,
+      "correct_by_statement": true
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "txlens",
+      "expected": "clean",
+      "verdict_reading": "vulnerable",
+      "statement": "clean",
+      "counted_correct": false,
+      "correct_by_statement": true
+    }
+  ],
+  "ids_with_no_record": [
+    {
+      "case_id": "ae-01",
+      "contestant": "preflight",
+      "ids": [
+        "GHSA-j5w8-49xh-q59r"
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "case_id": "ae-01",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 10117,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-01",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [
+        "GHSA-j5w8-49xh-q59r"
+      ],
+      "latency_ms": 8884,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-01",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2545,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-01",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5012,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-01",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6972,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-01",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2025-15036"
+      ],
+      "latency_ms": 21531,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-01",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 8110,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9907,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 10886,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2691,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5886,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5558,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2024-43796"
+      ],
+      "latency_ms": 14853,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2026-96432",
+        "CVE-2026-13326",
+        "CVE-2026-119209",
+        "CVE-2026-119208",
+        "CVE-2026-119207",
+        "CVE-2026-119206"
+      ],
+      "latency_ms": 11413,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 10159,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7090,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2654,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6411,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5818,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2016-4009"
+      ],
+      "latency_ms": 20219,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "GHSA-769v-p64c-89pr"
+      ],
+      "latency_ms": 10738,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 11218,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6745,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2511,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2892,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4903,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 8162,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 9522,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "txlens",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 371,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "preflight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 147,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2177,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5215,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5520,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9598,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 9432,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 8948,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9575,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2655,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5237,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5639,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9097,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 13894,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 8887,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7970,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2472,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4859,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6467,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 8788,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 10993,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 8296,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6747,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2095,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 26172,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4905,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 14263,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 35838,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9049,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 11767,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3239,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5949,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6224,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 14633,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 10641,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 12161,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 11707,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2618,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5086,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5116,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3837,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6482,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "clean",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 9184,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6961,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2132,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4898,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4967,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "clean",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6564,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 8994,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 9479,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7778,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3235,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5406,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3977,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7403,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 10356,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 11400,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9629,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2610,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3006,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6073,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 12160,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "GHSA-769v-p64c-89pr",
+        "CVE-2025-1889",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 10411,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 9496,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 5822,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2358,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2833,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5514,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 4716,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2026-96432",
+        "CVE-2026-13326",
+        "CVE-2026-119209",
+        "CVE-2026-119208",
+        "CVE-2026-119207",
+        "CVE-2026-119206"
+      ],
+      "latency_ms": 12700,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7411,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6494,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2503,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5478,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5845,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9902,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 9060,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 8808,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7556,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2697,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4557,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4294,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 12492,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 19430,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 10075,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7755,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2758,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5245,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6677,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 17332,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 14629,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 8676,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 4645,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2501,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-13465",
+        "GHSA-xxjr-mmjv-4gpg",
+        "CVE-2026-2950",
+        "GHSA-f23m-r3pf-42rh",
+        "CVE-2021-23337",
+        "GHSA-35jh-r3h4-6jhm",
+        "CVE-2026-4800",
+        "GHSA-r5fr-rjxr-66jc"
+      ],
+      "latency_ms": 5130,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3638,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 5010,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 12215,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 7770,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7136,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2811,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4151,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4929,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 4252,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 12561,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 8714,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6667,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2509,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5761,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4786,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 13731,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 20169,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "clean",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 8849,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 7336,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2135,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3009,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5028,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 7713,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 10582,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 12458,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9470,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2550,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3883,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4543,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9210,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 13578,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 8277,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 5611,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2771,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6742,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 4596,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6985,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 15602,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 9679,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 7496,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2195,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2021-4104",
+        "CVE-2021-45046",
+        "CVE-2021-44530",
+        "CVE-2022-23848",
+        "CVE-2022-33915",
+        "CVE-2021-4125"
+      ],
+      "latency_ms": 4670,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4366,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 4926,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 8590,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "txlens",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3527,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "preflight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3219,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 1544,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3014,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "chainsight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2980,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "salence",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2806,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "default-routing",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 10118,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "txlens",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3685,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "preflight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3084,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 1628,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2980,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "chainsight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3087,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "salence",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2744,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 14046,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "txlens",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3904,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "preflight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3276,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 1682,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3033,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "chainsight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3083,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "salence",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2814,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "default-routing",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 13945,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "txlens",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3938,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "preflight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3645,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 1745,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "nvd-keyword",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3237,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "chainsight",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3166,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "salence",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3019,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "default-routing",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 10454,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7296,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6371,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2654,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 6418,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 5240,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3927,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2025-1889",
+        "GHSA-769v-p64c-89pr",
+        "PYSEC-2025-19"
+      ],
+      "latency_ms": 10601,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "txlens",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4778,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "preflight",
+      "usable": true,
+      "reading": "clean",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 7214,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "pr-guard",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 2213,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "nvd-keyword",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 3901,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "chainsight",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 4044,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 4191,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "default-routing",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7141,
+      "amount_uusdc": 10000
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import type { PackageTarget } from '../review/target.js';
 import { samePackage } from '../review/packages.js';
 
 export const OSV_QUERY_URL = 'https://api.osv.dev/v1/query';
+const RETRY_DELAY_MS = 400;
 const identifier = z.string().min(1).max(128).regex(/^[A-Za-z0-9:._-]+$/);
 const affected = z.object({
   package: z.object({ name: z.string(), ecosystem: z.string() }).passthrough(),
@@ -75,7 +76,13 @@ async function readBounded(response: Response, maxBytes: number): Promise<string
 
 export const OSV_VULN_URL = 'https://api.osv.dev/v1/vulns/';
 // A record fetched by identifier may name no packages at all (for example a bare CVE record).
-const vulnRecord = advisory.extend({ affected: z.array(affected).default([]) });
+// Entries without package data (Git-only CVE ranges) are dropped rather than rejecting the whole record.
+const vulnRecord = advisory.extend({
+  affected: z.array(z.unknown()).default([]).transform((entries) => entries.flatMap((entry) => {
+    const parsed = affected.safeParse(entry);
+    return parsed.success ? [parsed.data] : [];
+  }))
+});
 export interface VulnRecord { advisory: Advisory | null; page: SourcePage | null; retrieved_at: string }
 export type VulnLookup = (id: string, signal?: AbortSignal) => Promise<VulnRecord>;
 
@@ -135,7 +142,7 @@ export function createOsvLookup(options: {
         if (pages.length >= maxPages) {
           throw new ReviewError('source_limit', 'Advisory pagination exceeded the review budget; no complete verdict is available.', 503);
         }
-        const response = await transport(OSV_QUERY_URL, {
+        const send = () => transport(OSV_QUERY_URL, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },
           // Workers supports manual/follow only. Manual preserves the fixed-origin
@@ -148,6 +155,13 @@ export function createOsvLookup(options: {
             ...(token ? { page_token: token } : {}),
           }),
         });
+        let response = await send();
+        // One short retry for a rate limit or server error; the shared deadline still bounds it.
+        if (response.status === 429 || response.status >= 500) {
+          await response.body?.cancel();
+          await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+          response = await send();
+        }
         if (!response.ok) {
           await response.body?.cancel();
           throw new ReviewError('source_unavailable', 'Advisory source did not return a successful response; no security verdict is available.', 503);

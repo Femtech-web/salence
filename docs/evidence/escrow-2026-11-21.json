@@ -48,5 +48,97 @@
     "signal_hash": "0x4600553e4a5f8695338ffcb56f3e63610c7edd92a4c01040f34b33b12de1eb95",
     "verdict": "Needs changes",
     "at": "2026-11-21T13:32:24.298Z"
+  },
+  {
+    "operation": "escrow_deposit",
+    "amount_uusdc": "1000000",
+    "approval": "0x219ba35aa40cc4c75914442b685b5c22290f198930bc7c3fd360018066af78be",
+    "deposit": "0xbf57bce8e985ed82eea26d4dccad384c192b5de6f4da322a98cebf5e13ec4667",
+    "block": "12182485",
+    "at": "2026-11-21T14:43:16.250Z"
+  },
+  {
+    "operation": "escrow_ask",
+    "path": "/engine/v1/ask/905227",
+    "question": "Is lodash 4.18.1 affected by any known vulnerability?",
+    "status": "delivered",
+    "events": [
+      {
+        "type": "authorized",
+        "nonce": "46827e44-a219-4e17-8ed8-524f32e8ae74",
+        "resource": "/v1/ask/905227",
+        "amount_uusdc": "10000"
+      },
+      {
+        "type": "delivered",
+        "nonce": "46827e44-a219-4e17-8ed8-524f32e8ae74",
+        "resource": "/v1/ask/905227",
+        "amount_uusdc": "10000",
+        "detail": {
+          "receipt_hash": "0x966cf515778b7d3f49d88607eeb5293ebca05cbe32c8a2ea1e8c711379474462",
+          "epoch_id": 31,
+          "miner": "6157"
+        }
+      }
+    ],
+    "receipt": {
+      "receipt_hash": "0x966cf515778b7d3f49d88607eeb5293ebca05cbe32c8a2ea1e8c711379474462",
+      "rail": "escrow",
+      "payer": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+      "miner": "6157",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "amount_uusdc": "10000",
+      "epoch_id": 31,
+      "settlement": "epoch",
+      "chain": "telegraph",
+      "timestamp": 1795272487
+    },
+    "miner_id": "905227",
+    "result_shape": "intent",
+    "signal_hash": "0x30f5da63eb9700a80836f44727459e47e7bcbdaec8f7bfb0ea4357e1b7f7bc32",
+    "verdict": null,
+    "at": "2026-11-21T14:48:08.103Z"
+  },
+  {
+    "operation": "escrow_ask",
+    "path": "/engine/v1/ask/905227",
+    "question": "Our service pins django==3.2.0. Any known vulnerabilities?",
+    "status": "delivered",
+    "events": [
+      {
+        "type": "authorized",
+        "nonce": "f37bcf00-abdf-454b-8764-db179fcf4b03",
+        "resource": "/v1/ask/905227",
+        "amount_uusdc": "10000"
+      },
+      {
+        "type": "delivered",
+        "nonce": "f37bcf00-abdf-454b-8764-db179fcf4b03",
+        "resource": "/v1/ask/905227",
+        "amount_uusdc": "10000",
+        "detail": {
+          "receipt_hash": "0x9f3d6bc03d055944a6a09b1f7cdf0388931cabebe68f89d33d95034b0e2291a6",
+          "epoch_id": 31,
+          "miner": "6157"
+        }
+      }
+    ],
+    "receipt": {
+      "receipt_hash": "0x9f3d6bc03d055944a6a09b1f7cdf0388931cabebe68f89d33d95034b0e2291a6",
+      "rail": "escrow",
+      "payer": "0x9f05252a8f756e50b7e0a1f2a92c98b1ff0c5b27",
+      "miner": "6157",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "amount_uusdc": "10000",
+      "epoch_id": 31,
+      "settlement": "epoch",
+      "chain": "telegraph",
+      "timestamp": 1795273021
+    },
+    "miner_id": "905227",
+    "result_shape": "intent",
+    "signal_hash": "0xe1e8a823613cdc83c809b675e9e0dd722d5d93da0b647ecb1b121218191cfecf",
+    "verdict": "Needs changes",
+    "at": "2026-11-21T14:57:01.232Z"
   }
 ]

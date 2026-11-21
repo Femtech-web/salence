@@ -85,9 +85,9 @@ test('a vulnerable version gets a direct answer with a re-checked upgrade', asyn
   const report = await createReviewer(lookup, { exploitation: noContext })('Is fixture-package@1.0.0 vulnerable?');
   assert.equal(report.verdict, 'Needs changes');
   assert.deepEqual(report.issues, ['CVE-2099-0001']);
-  assert.match(report.summary, /I read fixture-package as an npm package/);
-  assert.match(report.summary, /fixture-package 1\.0\.0 \(npm\) is affected by 1 known advisory: CVE-2099-0001 \(high: Synthetic prototype pollution for unit tests\.; fixed in 2\.0\.0\)/);
-  assert.match(report.summary, /Upgrade to 2\.0\.0 or later/);
+  assert.match(report.explanation!, /I read fixture-package as an npm package/);
+  assert.match(report.explanation!, /fixture-package 1\.0\.0 \(npm\) is affected by 1 known advisory: CVE-2099-0001 \(high: Synthetic prototype pollution for unit tests\.; fixed in 2\.0\.0\)/);
+  assert.match(report.explanation!, /Upgrade to 2\.0\.0 or later/);
   assert.deepEqual(lookup.calls, ['npm:fixture-package@1.0.0', 'npm:fixture-package@2.0.0']);
   assert.equal((report.target.packages as { upgrade: { kind: string } }[])[0]!.upgrade.kind, 'verified_clean');
 });
@@ -98,7 +98,7 @@ test('the upgrade search follows reported fixes until OSV confirms a clean versi
     '2.0.0': [advisory('GHSA-5555-6666-7777', [], '3.0.0')],
   });
   const report = await createReviewer(lookup, { exploitation: noContext })('Is fixture-package@1.0.0 ok in npm?');
-  assert.match(report.summary, /Upgrade to 3\.0\.0 or later/);
+  assert.match(report.explanation!, /Upgrade to 3\.0\.0 or later/);
   assert.deepEqual(lookup.calls, ['npm:fixture-package@1.0.0', 'npm:fixture-package@2.0.0', 'npm:fixture-package@3.0.0']);
 });
 
@@ -107,16 +107,16 @@ test('an upgrade that is still affected, or no reported fix, is never recommende
     '1.0.0': [advisory('GHSA-2222-3333-4444', [], '2.0.0')],
     '2.0.0': [advisory('GHSA-5555-6666-7777', [], null)],
   }), { exploitation: noContext })('Is fixture-package@1.0.0 ok in npm?');
-  assert.match(still.summary, /leads to 2\.0\.0, but OSV still lists 1 advisory group\(s\) for that version/);
-  assert.doesNotMatch(still.summary, /Upgrade to/);
+  assert.match(still.explanation!, /leads to 2\.0\.0, but OSV still lists 1 advisory group\(s\) for that version/);
+  assert.doesNotMatch(still.explanation!, /Upgrade to/);
   const unfixed = await createReviewer(lookupBy({ '1.0.0': [advisory('GHSA-2222-3333-4444', [], null)] }), { exploitation: noContext })('npm package fixture-package@1.0.0?');
-  assert.match(unfixed.summary, /No fixed release above 1\.0\.0 is reported for GHSA-2222-3333-4444/);
+  assert.match(unfixed.explanation!, /No fixed release above 1\.0\.0 is reported for GHSA-2222-3333-4444/);
 });
 
 test('dotted PyPI versions get an upgrade on the same release line', async () => {
   const lookup = lookupBy({ '3.2.0': [advisory('PYSEC-2099-1', [], ['3.1.13', '3.2.5'], 'PyPI'), advisory('PYSEC-2099-2', [], ['3.2.2', '4.0.1'], 'PyPI')] });
   const report = await createReviewer(lookup, { exploitation: noContext })('Our Python app pins fixture-package==3.2.0');
-  assert.match(report.summary, /Upgrade to 3\.2\.5 or later/);
+  assert.match(report.explanation!, /Upgrade to 3\.2\.5 or later/);
   assert.deepEqual(lookup.calls, ['PyPI:fixture-package@3.2.0', 'PyPI:fixture-package@3.2.5']);
 });
 
@@ -128,23 +128,23 @@ test('a failed upgrade lookup leaves the answer intact without a recommendation'
   }) as unknown as Lookup;
   const report = await createReviewer(flaky, { exploitation: noContext })('Is fixture-package@1.0.0 vulnerable in npm?');
   assert.equal(report.verdict, 'Needs changes');
-  assert.doesNotMatch(report.summary, /Upgrade to|still lists/);
+  assert.doesNotMatch(report.explanation!, /Upgrade to|still lists/);
 });
 
 test('a clean version says no advisory applies without issuing a Secure verdict', async () => {
   const report = await createReviewer(lookupBy({}), { exploitation: noContext })('Is fixture-package@2.0.0 vulnerable in npm?');
   assert.equal(report.verdict, null);
   assert.equal(report.vulnerability_count, 0);
-  assert.match(report.summary, /OSV lists no known advisories affecting fixture-package 2\.0\.0 \(npm\)/);
-  assert.match(report.summary, /does not prove it is safe/);
+  assert.match(report.explanation!, /OSV lists no known advisories affecting fixture-package 2\.0\.0 \(npm\)/);
+  assert.match(report.explanation!, /does not prove it is safe/);
 });
 
 test('CVE questions report KEV and EPSS as different kinds of evidence', async () => {
   const report = await createReviewer(lookupBy({}), { exploitation: kevListed })('Is CVE-2099-0001 being exploited?');
   assert.equal(report.vulnerability_count, 1);
   assert.equal(report.risk_context?.length, 1);
-  assert.match(report.summary, /CVE-2099-0001 is in CISA's Known Exploited Vulnerabilities catalog \(added 2026-11-01\)/);
-  assert.match(report.summary, /exploitation activity in the next 30 days at 12\.3% \(2026-11-20\)/);
+  assert.match(report.explanation!, /CVE-2099-0001 is in CISA's Known Exploited Vulnerabilities catalog \(added 2026-11-01\)/);
+  assert.match(report.explanation!, /exploitation activity in the next 30 days at 12\.3% \(2026-11-20\)/);
 });
 
 test('supported code gets located findings; other languages are declined honestly', async () => {
@@ -152,15 +152,15 @@ test('supported code gets located findings; other languages are declined honestl
   const js = await review('Review this handler:\n```js\nfunction run(req) { return eval(req.query.code); }\n```');
   assert.equal(js.verdict, 'Needs changes');
   assert.ok(js.findings.some((f) => f.id.startsWith('SOURCE-DYNAMIC-EVAL')));
-  assert.match(js.summary, /line 1: dynamic eval \(CWE-95\)/);
+  assert.match(js.explanation!, /line 1: dynamic eval \(CWE-95\)/);
   const go = await review('Review this Go function for bugs: func div(a, b int) int { return a / b }');
   assert.equal(go.verdict, null);
-  assert.match(go.summary, /The Go code was not reviewed: no model review is configured/);
+  assert.match(go.explanation!, /The Go code was not reviewed: no model review is configured/);
   const broken = await review('Is this ok?\n```js\nconst = ;\n```');
-  assert.match(broken.summary, /could not be parsed for the deterministic rules/);
+  assert.match(broken.explanation!, /could not be parsed for the deterministic rules/);
   const nothing = await review('Can you check my app for security problems?');
   assert.equal(nothing.verdict, null);
-  assert.match(nothing.summary, /nothing was reviewed/);
+  assert.match(nothing.explanation!, /nothing was reviewed/);
 });
 
 test('an answer naming an identifier absent from its evidence is refused', () => {
@@ -182,10 +182,10 @@ test('an unnamed ecosystem is resolved from the registries and the answer says w
   const registry = (published: string[], unavailable = false) => async () => ({ published: published as never, unavailable });
   const ask = (published: string[], unavailable = false) => createReviewer(lookupBy({}), { exploitation: noContext, registry: registry(published, unavailable) })('tough-cookie 4.1.2 via our http client. prototype pollution risk?');
   const npm = await ask(['npm']);
-  assert.match(npm.summary, /^The question names no ecosystem; tough-cookie 4\.1\.2 is published on the npm registry, so it was checked as an npm package\. OSV lists no known advisories affecting tough-cookie 4\.1\.2 \(npm\)/);
-  assert.match((await ask([])).summary, /tough-cookie 4\.1\.2 is not published on npm or PyPI, so it was not looked up/);
-  assert.match((await ask([], true)).summary, /tough-cookie 4\.1\.2 was not looked up: the question names no ecosystem and a registry check failed/);
-  assert.match((await ask(['npm', 'PyPI'])).summary, /published on both npm and PyPI; it was checked as npm/);
+  assert.match(npm.explanation!, /^The question names no ecosystem; tough-cookie 4\.1\.2 is published on the npm registry, so it was checked as an npm package\. OSV lists no known advisories affecting tough-cookie 4\.1\.2 \(npm\)/);
+  assert.match((await ask([])).explanation!, /tough-cookie 4\.1\.2 is not published on npm or PyPI, so it was not looked up/);
+  assert.match((await ask([], true)).explanation!, /tough-cookie 4\.1\.2 was not looked up: the question names no ecosystem and a registry check failed/);
+  assert.match((await ask(['npm', 'PyPI'])).explanation!, /published on both npm and PyPI; it was checked as npm/);
 });
 
 test('inline code and described systems in prose are detected with a language hint', () => {
@@ -213,4 +213,15 @@ test('code without fences and described weaknesses are recognised', () => {
   assert.equal(parseQuestion('our link preview fetches any user url server-side. how do we stop SSRF?')!.code?.inline, true);
   assert.equal(parseQuestion('what does SSRF stand for?')!.code, null, 'a definition question is not a described system');
   assert.equal(detectLanguage('def update\n  @user.update(params.require(:user).permit!)\nend'), 'ruby');
+});
+
+test('summary is a short headline that leads with the answer; the narrative is kept in explanation', async () => {
+  const lookup = lookupBy({ '1.0.0': [advisory('GHSA-2222-3333-4444', ['CVE-2099-0001'], '2.0.0'), advisory('GHSA-5555-6666-7777', [], '2.0.0')] });
+  const report = await createReviewer(lookup, { exploitation: noContext })('Is fixture-package@1.0.0 vulnerable in npm?');
+  assert.equal(report.summary, 'fixture-package 1.0.0 (npm) is affected by 2 known advisories; the most severe is CVE-2099-0001 (high). Upgrade to 2.0.0 or later; OSV lists no advisories for it.');
+  assert.ok(report.summary.length <= 480);
+  assert.match(report.explanation!, /is affected by 2 known advisories: CVE-2099-0001 \(high: Synthetic prototype pollution/);
+  const focused = await createReviewer(lookupBy({ '1.0.0': [advisory('GHSA-2222-3333-4444', ['CVE-2099-0001'], '2.0.0')] }), { exploitation: noContext })('Is GHSA-2222-3333-4444 valid for fixture-package@1.0.0 in npm?');
+  assert.match(focused.summary, /^Yes: GHSA-2222-3333-4444 \(CVE-2099-0001\) applies to fixture-package 1\.0\.0 \(npm\) \(high; fixed in 2\.0\.0\)\. Upgrade to 2\.0\.0 or later/);
+  assert.equal((await createReviewer(lookupBy({}), { exploitation: noContext })('Can you check my app?')).summary, 'Nothing was reviewed: send an exact package version, an advisory or CVE identifier, or code.');
 });

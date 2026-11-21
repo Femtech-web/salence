@@ -1,0 +1,57 @@
+{
+  "version": "v1",
+  "frozen_at": "2026-11-21T14:42:12.735Z",
+  "cases": 30,
+  "cases_sha256": "e95ca860f9848c761fd3c6aae6d809cf5b4cb21d230feec5a0ed6d52deab79bf",
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "node": "https://devnode.telegraphprotocol.com",
+  "spend_cap_uusdc": "2500000",
+  "sources": {
+    "adversarialeval": {
+      "repo": "Ritapossible/AdversarialEval",
+      "commit": "ad66d395059a865fa1cb6a133bda920901d9aef4",
+      "file": "data/public/security_review.train.jsonl",
+      "license": "MIT, Copyright (c) 2026 Ritapossible"
+    },
+    "salence": "authored; expectations computed from OSV, CISA KEV and OSV by-identifier records at freeze time"
+  },
+  "selection_rule": "Top five SECURITY_REVIEW_GENERAL Miners in the last security ranking whose top five could be read in full (epoch 27, captured 2026-11-21 01:18 UTC; epoch 30 data lists ranks 5 and below only; epoch 31 published no security ranking), plus Salence, plus default routing.",
+  "contestants": [
+    {
+      "key": "txlens",
+      "label": "TxLens (rank 1)",
+      "path": "/engine/v1/ask/9002"
+    },
+    {
+      "key": "preflight",
+      "label": "PREFLIGHT (rank 2)",
+      "path": "/engine/v1/ask/20260828"
+    },
+    {
+      "key": "pr-guard",
+      "label": "PR Guard Sentinel (rank 3)",
+      "path": "/engine/v1/ask/731001"
+    },
+    {
+      "key": "nvd-keyword",
+      "label": "NVD Keyword Review (rank 4)",
+      "path": "/engine/v1/ask/77007"
+    },
+    {
+      "key": "chainsight",
+      "label": "ChainSight (rank 5)",
+      "path": "/engine/v1/ask/302"
+    },
+    {
+      "key": "salence",
+      "label": "Salence",
+      "path": "/engine/v1/ask/905227"
+    },
+    {
+      "key": "default-routing",
+      "label": "Default routing (no Miner named)",
+      "path": "/engine/v1/ask"
+    }
+  ],
+  "grading": "src/benchmark/grade.ts at the commit that adds this manifest"
+}

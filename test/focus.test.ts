@@ -40,8 +40,8 @@ function sources(listing: Advisory[] | 'too_large', byId: Advisory[]) {
 test('a named alert that applies is answered yes, with only that alert in the verdict', async () => {
   const { review, vulnCalls } = sources([inRange, other], []);
   const report = await review('Dependabot raised GHSA-2222-3333-4444 on demo-lib==3.10.0 in a worker. Is the alert valid?');
-  assert.match(report.summary, /^Yes: GHSA-2222-3333-4444 \(CVE-2099-1111\) applies to demo-lib 3\.10\.0 \(PyPI\)\. \(high: Synthetic issue/);
-  assert.match(report.summary, /OSV also lists 1 other advisory for demo-lib 3\.10\.0 \(PyPI\): GHSA-5555-6666-7777 \(medium\)/);
+  assert.match(report.explanation!, /^Yes: GHSA-2222-3333-4444 \(CVE-2099-1111\) applies to demo-lib 3\.10\.0 \(PyPI\)\. \(high: Synthetic issue/);
+  assert.match(report.explanation!, /OSV also lists 1 other advisory for demo-lib 3\.10\.0 \(PyPI\): GHSA-5555-6666-7777 \(medium\)/);
   assert.deepEqual(report.issues, ['CVE-2099-1111']);
   assert.equal(report.verdict, 'Needs changes');
   assert.deepEqual(vulnCalls, [], 'membership in the version list needs no extra lookup');
@@ -50,26 +50,26 @@ test('a named alert that applies is answered yes, with only that alert in the ve
 test('a named alert outside its affected range is answered no, with the range as the reason', async () => {
   const { review } = sources([inRange], [oldFix]);
   const report = await review('Our scanner flags demo-lib==3.10.0 for GHSA-8888-9999-cccc. True positive or not?');
-  assert.match(report.summary, /^No: GHSA-8888-9999-cccc does not apply to demo-lib 3\.10\.0 \(PyPI\)\. OSV lists it for versions before 3\.9\.4, which does not include 3\.10\.0\./);
+  assert.match(report.explanation!, /^No: GHSA-8888-9999-cccc does not apply to demo-lib 3\.10\.0 \(PyPI\)\. OSV lists it for versions before 3\.9\.4, which does not include 3\.10\.0\./);
   assert.equal(report.verdict, null);
   assert.equal(report.vulnerability_count, 0);
-  assert.match(report.summary, /OSV also lists 1 other advisory for demo-lib 3\.10\.0 \(PyPI\): CVE-2099-1111 \(high\)\./);
+  assert.match(report.explanation!, /OSV also lists 1 other advisory for demo-lib 3\.10\.0 \(PyPI\): CVE-2099-1111 \(high\)\./);
 });
 
 test('unknown and misattributed identifiers are called out instead of being confirmed', async () => {
   const unknown = await sources([inRange], []).review('Is demo-lib==3.10.0 affected by GHSA-qqqq-rrrr-vvvv?');
-  assert.match(unknown.summary, /OSV has no record of GHSA-qqqq-rrrr-vvvv, so it cannot be confirmed/);
+  assert.match(unknown.explanation!, /OSV has no record of GHSA-qqqq-rrrr-vvvv, so it cannot be confirmed/);
   assert.equal(unknown.verdict, null);
   const misplaced = await sources([inRange], [foreign]).review('Is demo-lib==3.10.0 affected by GHSA-cccc-ffff-gggg?');
-  assert.match(misplaced.summary, /^No: GHSA-cccc-ffff-gggg is not an advisory for demo-lib; OSV lists it for other-lib \(npm\)\./);
+  assert.match(misplaced.explanation!, /^No: GHSA-cccc-ffff-gggg is not an advisory for demo-lib; OSV lists it for other-lib \(npm\)\./);
 });
 
 test('a version with too many advisories still gets the named alert answered by identifier', async () => {
   const listed = record('GHSA-2222-3333-4444', [], [{ introduced: '2.3.0' }, { fixed: '2.3.1' }], { name: 'tensorflow', versions: ['2.3.0'] });
   const { review, vulnCalls } = sources('too_large', [listed]);
   const report = await review('Our scanner flags tensorflow==2.3.0 for GHSA-2222-3333-4444. Is it affected?');
-  assert.match(report.summary, /^Yes: GHSA-2222-3333-4444 applies to tensorflow 2\.3\.0 \(PyPI\)/);
-  assert.match(report.summary, /more advisories for tensorflow 2\.3\.0 \(PyPI\) than this review can process/);
+  assert.match(report.explanation!, /^Yes: GHSA-2222-3333-4444 applies to tensorflow 2\.3\.0 \(PyPI\)/);
+  assert.match(report.explanation!, /more advisories for tensorflow 2\.3\.0 \(PyPI\) than this review can process/);
   assert.equal(report.verdict, 'Needs changes');
   assert.deepEqual(vulnCalls, ['GHSA-2222-3333-4444']);
   assert.equal((report.target.packages as { advisory_list: string }[])[0]!.advisory_list, 'exceeds_budget');
@@ -77,7 +77,7 @@ test('a version with too many advisories still gets the named alert answered by 
 
 test('when the version list and the ranges disagree, neither answer is claimed', async () => {
   const report = await sources([], [inRange]).review('Is demo-lib==3.10.0 affected by GHSA-2222-3333-4444?');
-  assert.match(report.summary, /^Whether GHSA-2222-3333-4444 applies to demo-lib 3\.10\.0 \(PyPI\) could not be determined/);
+  assert.match(report.explanation!, /^Whether GHSA-2222-3333-4444 applies to demo-lib 3\.10\.0 \(PyPI\) could not be determined/);
   assert.equal(report.verdict, null);
 });
 
@@ -100,8 +100,8 @@ test('a CVE alias named next to its GHSA is settled once, and a bare CVE record 
   const bareCve = { id: 'CVE-2099-1111', aliases: [], modified: '2026-01-01T00:00:00Z', affected: [] } as unknown as Advisory;
   const { review, vulnCalls } = sources([inRange], [bareCve]);
   const report = await review('Dependabot raised GHSA-2222-3333-4444 (CVE-2099-1111) on demo-lib==3.10.0. Valid?');
-  assert.match(report.summary, /^Yes: GHSA-2222-3333-4444 \(CVE-2099-1111\) applies/);
-  assert.doesNotMatch(report.summary, /Whether CVE-2099-1111/);
+  assert.match(report.explanation!, /^Yes: GHSA-2222-3333-4444 \(CVE-2099-1111\) applies/);
+  assert.doesNotMatch(report.explanation!, /Whether CVE-2099-1111/);
   assert.deepEqual(vulnCalls, []);
 });
 
@@ -110,7 +110,7 @@ test('an unreachable advisory record leaves that advisory undetermined instead o
   const down: VulnLookup = async () => { throw new ReviewError('source_unavailable', 'synthetic outage', 503); };
   const review = createReviewer(lookup, { exploitation: (async () => { throw new Error('not used'); }) as ExploitationLookup, vulnLookup: down });
   const report = await review('Is demo-lib==3.10.0 affected by GHSA-8888-9999-cccc?');
-  assert.match(report.summary, /^Whether GHSA-8888-9999-cccc applies to demo-lib 3\.10\.0 \(PyPI\) could not be determined/);
+  assert.match(report.explanation!, /^Whether GHSA-8888-9999-cccc applies to demo-lib 3\.10\.0 \(PyPI\) could not be determined/);
 });
 
 test('a slow full list still leaves the named advisory answered by identifier', async () => {
@@ -118,7 +118,16 @@ test('a slow full list still leaves the named advisory answered by identifier', 
   const slow: Lookup = async () => { throw new ReviewError('source_timeout', 'synthetic slow list', 503); };
   const vulnLookup: VulnLookup = async () => ({ advisory: listed, page, retrieved_at: '2026-11-21T00:00:00.000Z' });
   const report = await createReviewer(slow, { vulnLookup, exploitation: (async () => { throw new Error('not used'); }) as ExploitationLookup })('Is demo-lib==3.10.0 affected by GHSA-2222-3333-4444?');
-  assert.match(report.summary, /^Yes: GHSA-2222-3333-4444 applies to demo-lib 3\.10\.0 \(PyPI\)/);
-  assert.match(report.summary, /full advisory list for demo-lib 3\.10\.0 \(PyPI\) could not be retrieved in time/);
+  assert.match(report.explanation!, /^Yes: GHSA-2222-3333-4444 applies to demo-lib 3\.10\.0 \(PyPI\)/);
+  assert.match(report.explanation!, /full advisory list for demo-lib 3\.10\.0 \(PyPI\) could not be retrieved in time/);
   assert.equal((report.target.packages as { advisory_list: string }[])[0]!.advisory_list, 'timed_out');
+});
+
+test('a CVE record whose affected entries carry only Git ranges is read, not rejected', async () => {
+  const { createOsvVulnLookup } = await import('../src/advisories/osv.js');
+  const record = { id: 'CVE-2099-4242', aliases: ['GHSA-2222-3333-4444'], modified: '2026-01-01T00:00:00Z', affected: [{ ranges: [{ type: 'GIT', repo: 'https://example.com/x', events: [{ introduced: '0' }] }] }] };
+  const lookup = createOsvVulnLookup({ fetch: (async () => Response.json(record)) as unknown as typeof fetch });
+  const result = await lookup('CVE-2099-4242');
+  assert.equal(result.advisory?.id, 'CVE-2099-4242');
+  assert.deepEqual(result.advisory?.affected, []);
 });

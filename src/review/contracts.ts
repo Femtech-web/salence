@@ -36,6 +36,8 @@ export const reviewReportSchema = z.object({
     epss: z.object({ score: z.string().regex(/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/), percentile: z.string().regex(/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/), date: z.string() }).strict().nullable(),
   }).strict()).max(5).optional(),
   issues: z.array(z.string()), summary: z.string().min(1),
+  // Full narrative when summary is a short headline (the Intent defines summary as one or two sentences).
+  explanation: z.string().optional(),
   findings: z.array(findingSchema),
   coverage: z.object({ checked: z.array(z.string()), not_checked: z.array(z.string()), uncertainty: z.string() }).strict(),
   source: z.object({

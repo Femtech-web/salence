@@ -27,7 +27,7 @@ test('an unusual phrasing is read by the model, verified on the registry and ans
   const calls: string[] = [];
   const review = createReviewer(noAdvisories, { registry: npmOnly, models: reader({ packages: [{ name: 'jsonwebtoken', version: '8.5.1' }, { name: 'invented-lib', version: '1.0.0' }] }, calls) });
   const report = await review("need the GHSA for the jsonwebtoken 'none algorithm' issue for our SBOM exception. we're on 8.5.1.");
-  assert.match(report.summary, /jsonwebtoken 8\.5\.1 is published on the npm registry, so it was checked as an npm package\. OSV lists no known advisories affecting jsonwebtoken 8\.5\.1 \(npm\)/);
+  assert.match(report.explanation!, /jsonwebtoken 8\.5\.1 is published on the npm registry, so it was checked as an npm package\. OSV lists no known advisories affecting jsonwebtoken 8\.5\.1 \(npm\)/);
   assert.deepEqual(report.target.reader, { status: 'extracted', model: 'test/reader', kept: 1, dropped_unanchored: 1, failure: null });
   assert.ok(report.coverage.checked.some((c) => c.startsWith('Package names in free text read by test/reader')));
   assert.deepEqual(calls, ['test/reader']);
@@ -39,5 +39,5 @@ test('the reader is skipped when the parser already found something, and its out
   assert.deepEqual(calls, [], 'deterministic extraction needs no model');
   const down = await createReviewer(noAdvisories, { registry: npmOnly, models: reader(new Error('down')) })("we're on 8.5.1 of the token library. safe?");
   assert.equal((down.target.reader as { status: string }).status, 'unavailable');
-  assert.match(down.summary, /nothing was reviewed/);
+  assert.match(down.explanation!, /nothing was reviewed/);
 });

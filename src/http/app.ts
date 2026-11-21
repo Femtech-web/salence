@@ -4,6 +4,7 @@ import { ReviewError } from '../errors.js';
 import { createOsvLookup } from '../advisories/osv.js';
 import type { Lookup } from '../advisories/osv.js';
 import { createReviewer } from '../review/review.js';
+import { toWire } from '../review/wire.js';
 import type { ModelConfig } from '../models/chat.js';
 
 export async function buildApp(options: { lookup?: Lookup; models?: ModelConfig | null; rateLimitMax?: number; maxConcurrent?: number } = {}) {
@@ -39,13 +40,13 @@ export async function buildApp(options: { lookup?: Lookup; models?: ModelConfig 
   app.get('/health', async () => ({
     status: 'ok',
     service: 'salence',
-    version: '0.6.2',
+    version: '0.7.2',
     capability: 'pinned-npm-and-bounded-javascript-config-review',
     telegraph_registration: 'not_registered',
     upstream_readiness: 'not_checked',
   }));
 
-  app.post<{ Body: { target: string } }>('/review', {
+  app.post<{ Body: { target: string }; Querystring: { detail?: string } }>('/review', {
     config: { rateLimit: {} },
     schema: { body: {
       type: 'object', required: ['target'], additionalProperties: false,
@@ -57,7 +58,7 @@ export async function buildApp(options: { lookup?: Lookup; models?: ModelConfig 
       throw new ReviewError('capacity_exceeded', 'Review capacity is temporarily exhausted; no security verdict is available.', 503);
     }
     inFlight++;
-    try { return await review(request.body.target); }
+    try { return toWire(await review(request.body.target), request.query.detail === 'full' ? 'full' : 'compact'); }
     finally { inFlight--; }
   });
 

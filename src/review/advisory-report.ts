@@ -62,7 +62,8 @@ export function summarize(target: PackageTarget, result: AdvisoryLookup) {
         references: (a.references ?? []).filter((r) => sourceUrl(r.url)),
         fixed_versions_reported: [...new Set(a.affected
           .filter((a) => samePackage(a.package, target))
-          .flatMap((a) => a.ranges?.flatMap((r) => r.events.flatMap((e) => e.fixed ? [e.fixed] : [])) ?? []))],
+          // Git ranges carry commit hashes, which are not installable versions.
+          .flatMap((a) => a.ranges?.filter((r) => r.type !== 'GIT').flatMap((r) => r.events.flatMap((e) => e.fixed ? [e.fixed] : [])) ?? []))],
       })),
       remediation: 'Review the cited advisory and choose a compatible release outside its affected ranges. Reported fixed versions may belong to different release lines and are not an automatic upgrade recommendation.',
     };

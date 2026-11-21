@@ -22,6 +22,8 @@ test('Worker and Fastify expose the same review semantics and evidence', async (
   assert.equal(response.status, 200);
   const edge = await response.json() as typeof node;
   delete node.source.retrieved_at; delete edge.source.retrieved_at;
+  // The full-report hash covers the retrieval timestamp, which differs between the two calls.
+  delete node.detail.full_report_sha256; delete edge.detail.full_report_sha256;
   assert.deepEqual(edge, node);
   assert.equal(response.headers.get('cache-control'), 'no-store');
 });

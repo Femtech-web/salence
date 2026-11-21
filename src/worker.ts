@@ -2,6 +2,7 @@ import './worker-validation.js';
 import { createOsvLookup } from './advisories/osv.js';
 import type { Lookup } from './advisories/osv.js';
 import { createReviewer } from './review/review.js';
+import { toWire } from './review/wire.js';
 import type { Reviewer } from './review/review.js';
 import { modelConfigFromEnv } from './models/chat.js';
 import type { ModelConfig, ModelEnv } from './models/chat.js';
@@ -62,7 +63,7 @@ export function createWorker(lookup: Lookup = createOsvLookup({ maxPages: 3, max
   return {
     async fetch(request: Request, env: WorkerEnv): Promise<Response> {
       const path = new URL(request.url).pathname;
-      if (request.method === 'GET' && path === '/health') return json({ status: 'ok', service: 'salence', version: '0.6.2', code_review: env.SALENCE_MODEL_API_KEY ? 'rules_and_models' : 'rules_only', telegraph_registration: env.MINER_REGISTRATION_ID ? 'registered_onchain' : 'not_registered', telegraph_registration_id: env.MINER_REGISTRATION_ID ?? null, telegraph_activation: 'not_checked', upstream_readiness: 'not_checked' });
+      if (request.method === 'GET' && path === '/health') return json({ status: 'ok', service: 'salence', version: '0.7.2', code_review: env.SALENCE_MODEL_API_KEY ? 'rules_and_models' : 'rules_only', telegraph_registration: env.MINER_REGISTRATION_ID ? 'registered_onchain' : 'not_registered', telegraph_registration_id: env.MINER_REGISTRATION_ID ?? null, telegraph_activation: 'not_checked', upstream_readiness: 'not_checked' });
       const configure = Object.hasOwn(CONFIGURATIONS, path) ? CONFIGURATIONS[path] : undefined;
       if (request.method === 'GET' && configure) {
         if (!env.MINER_PUBLIC_URL) return failure(503, 'configuration_pending', 'Public origin has not been configured.');
@@ -90,7 +91,7 @@ export function createWorker(lookup: Lookup = createOsvLookup({ maxPages: 3, max
             || typeof body.target !== 'string' || body.target.length < 1 || body.target.length > 32768) {
             return failure(400, 'invalid_request', 'Send only a non-empty target string, maximum 32768 characters.');
           }
-          return json(await reviewerFor(env)(body.target));
+          return json(toWire(await reviewerFor(env)(body.target), new URL(request.url).searchParams.get('detail') === 'full' ? 'full' : 'compact'));
         } finally { inFlight--; }
       } catch (error) {
         if (error instanceof ReviewError) return failure(error.statusCode, error.code, error.message);

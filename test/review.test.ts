@@ -102,3 +102,13 @@ test('one deadline covers a stalled upstream and returns an explicit timeout', a
     await assert.rejects(createOsvLookup({ fetch: transport, timeoutMs: 10 })(parseTarget('npm:fixture-package@1.0.0')), (e) => e instanceof ReviewError && e.code === 'source_timeout');
   } finally { clearInterval(keepAlive); }
 });
+
+test('a transient OSV error gets one retry, and Git commit fixes are never reported as versions', async () => {
+  let calls = 0;
+  const gitFixed = { ...fixture('TEST-2099-009'), affected: [{ package: { name: 'fixture-package', ecosystem: 'npm' }, ranges: [
+    { type: 'SEMVER', events: [{ introduced: '0' }, { fixed: '2.0.0' }] }, { type: 'GIT', repo: 'https://example.com/r', events: [{ introduced: '0' }, { fixed: 'fa7e3c996edf2d5482fff8f9d890ac2390dede4d' }] }] }] };
+  const lookup = createOsvLookup({ fetch: (async () => (++calls === 1 ? new Response('busy', { status: 429 }) : Response.json({ vulns: [gitFixed] }))) as unknown as typeof fetch });
+  const result = await createReviewer(lookup)('npm:fixture-package@1.0.0');
+  assert.equal(calls, 2);
+  assert.deepEqual(result.findings[0]?.evidence[0]?.fixed_versions_reported, ['2.0.0']);
+});

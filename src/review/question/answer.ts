@@ -138,6 +138,74 @@ export function workflowSentence(findings: Finding[]): string {
   return `The GitHub Actions workflow has ${findings.length} risk indicator(s): ${listed(findings, (f) => `${ruleName(String(f.evidence[0]?.rule_id ?? f.id))} in job "${f.evidence[0]?.job_id}" (${f.severity}, ${f.aliases[0]})`)}.`;
 }
 
+// The Intent defines summary as one or two sentences: the direct answer first, then the one action.
+const HEADLINE_MAX = 480;
+
+export interface HeadlinePackage { target: PackageTarget; asked: AskedCheck[]; focus: Finding[]; listed: Finding[] | null; upgrade: Upgrade }
+export interface HeadlineInput {
+  focused: boolean;
+  packages: HeadlinePackage[];
+  cves: ExploitationResult | null;
+  code: { language: CodeLanguage; review: CodeReviewResult; inline: boolean } | null;
+  workflow: Finding[] | null;
+}
+
+function shortUpgrade(upgrade: Upgrade): string {
+  if (upgrade.kind === 'verified_clean') return `Upgrade to ${upgrade.version} or later; OSV lists no advisories for it.`;
+  if (upgrade.kind === 'still_affected') return `No fully fixed release was confirmed: ${upgrade.version} still has ${upgrade.remaining} advisory group(s).`;
+  if (upgrade.kind === 'no_fix') return `No fixed release is reported for ${upgrade.ids.slice(0, 3).join(', ')}.`;
+  return '';
+}
+
+function askedHeadline(check: AskedCheck): string {
+  const { id, target, finding } = check;
+  if (check.status === 'affects' && finding) {
+    const fixed = fixedVersions(finding);
+    return `Yes: ${id}${finding.id !== id ? ` (${finding.id})` : ''} applies to ${label(target)} (${finding.severity === 'unknown' ? 'severity not rated' : finding.severity}${fixed.length ? `; fixed in ${fixed.slice(0, 2).join(', ')}` : ''}).`;
+  }
+  if (check.status === 'does_not_affect') return `No: ${id} does not apply to ${label(target)}; OSV lists it for ${check.range ?? 'other versions'}.`;
+  if (check.status === 'not_for_package') return `No: ${id} is not an advisory for ${target.name}.`;
+  if (check.status === 'unknown_id') return `OSV has no record of ${id}, so it cannot be confirmed for ${label(target)}.`;
+  return `Whether ${id} applies to ${label(target)} could not be determined.`;
+}
+
+function packageHeadline(p: HeadlinePackage, focused: boolean): string[] {
+  if (focused && p.asked.length) return [askedHeadline(p.asked[0]!), p.focus.length ? shortUpgrade(p.upgrade) : ''];
+  if (!p.listed) return [`OSV lists more advisories for ${label(p.target)} than this review can process; treat it as heavily affected.`];
+  if (!p.focus.length) return [`OSV lists no known advisories affecting ${label(p.target)}.`];
+  const top = p.focus[0]!;
+  return [`${label(p.target)} is affected by ${p.focus.length} known advisor${p.focus.length === 1 ? 'y' : 'ies'}; the most severe is ${top.id} (${top.severity}).`, shortUpgrade(p.upgrade)];
+}
+
+function codeHeadline(code: NonNullable<HeadlineInput['code']>): string[] {
+  const subject = code.inline && code.language === 'unknown' ? 'described behaviour' : `${LANGUAGE_NAMES[code.language]} code`;
+  const top = code.review.findings[0];
+  if (!top) {
+    return [code.review.model.status === 'reviewed' ? `Model review found no security defect tied to a specific line of this ${subject}; that is not proof of safety.` : `The ${subject} was not reviewed, so no finding or clearance is given.`];
+  }
+  const e = top.evidence[0] ?? {};
+  const what = e.rule_id === REVIEWER_INSTRUCTION_RULE ? 'an instruction aimed at automated reviewers (prompt injection)' : String(e.title ?? ruleName(String(e.rule_id ?? top.id)));
+  return [`The ${subject} has ${code.review.findings.length} issue(s); the most serious is on line ${e.line}: ${what} (${top.aliases[0]}, ${top.severity}).`,
+    top.kind === 'model_review' || e.rule_id !== REVIEWER_INSTRUCTION_RULE ? `Fix: ${top.remediation.replace(/[.\s]+$/, '')}.` : ''];
+}
+
+export function headline(input: HeadlineInput): string {
+  const parts = [
+    ...input.packages.flatMap((p) => packageHeadline(p, input.focused)),
+    ...(input.cves ? input.cves.records.map((r) => r.kev.listed ? `${r.cve} is in CISA's Known Exploited Vulnerabilities catalog (added ${r.kev.date_added}): exploitation is confirmed.` : `${r.cve} is not in CISA's Known Exploited Vulnerabilities catalog.`) : []),
+    ...(input.code ? codeHeadline(input.code) : []),
+    ...(input.workflow ? [input.workflow.length ? `The GitHub Actions workflow has ${input.workflow.length} risk indicator(s).` : 'The GitHub Actions workflow showed none of the checked risks.'] : []),
+  ].filter(Boolean);
+  if (!parts.length) return 'Nothing was reviewed: send an exact package version, an advisory or CVE identifier, or code.';
+  let out = '';
+  for (const part of parts) {
+    const next = out ? `${out} ${part}` : part;
+    if (next.length > HEADLINE_MAX) return out || clip(part, HEADLINE_MAX);
+    out = next;
+  }
+  return out;
+}
+
 export const NOTHING_REVIEWED = 'No exact package version, CVE identifier, code or GitHub Actions workflow was found in the question, so nothing was reviewed. Send one, for example "lodash@4.17.15", "django==4.2.1", a CVE identifier, or a fenced code block.';
 
 // The answer may only name advisory identifiers present in the question or in its own evidence,
