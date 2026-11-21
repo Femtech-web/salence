@@ -21,7 +21,8 @@ export const reviewReportSchema = z.object({
   status: z.literal('complete_for_supported_scope'),
   intent: z.literal('SECURITY_REVIEW_GENERAL'), intent_schema_version: z.literal(3),
   target: z.record(z.string(), z.unknown()),
-  verdict: z.literal('Needs changes').nullable(),
+  // Secure only for a question whose named advisories were each confirmed not to apply (see question/review.ts).
+  verdict: z.enum(['Needs changes', 'Secure']).nullable(),
   vulnerability_count: z.number().int().min(0).max(100000),
   triage: z.object({ policy: z.literal('project-triage-v1'), exposure_origin: z.literal('caller_assertions'),
     entries: z.array(z.object({ finding_id: z.string(), asset_id: z.string(), priority: z.enum(['urgent_review', 'high_review', 'review', 'needs_context']),
@@ -47,7 +48,7 @@ export const reviewReportSchema = z.object({
   }).strict(),
 }).strict().superRefine((report, ctx) => {
   if (report.vulnerability_count !== report.findings.length) ctx.addIssue({ code: 'custom', message: 'Finding count mismatch.' });
-  if (report.verdict !== (report.findings.length ? 'Needs changes' : null)) ctx.addIssue({ code: 'custom', message: 'Verdict inconsistent with bounded findings.' });
+  if ((report.verdict === 'Needs changes') !== (report.findings.length > 0)) ctx.addIssue({ code: 'custom', message: 'Verdict inconsistent with bounded findings.' });
   if (report.triage) {
     const pairs = new Set<string>();
     const selected = report.triage.selected_context_cves;

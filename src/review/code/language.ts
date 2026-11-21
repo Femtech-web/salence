@@ -24,6 +24,8 @@ export function detectLanguage(code: string, tag = ''): CodeLanguage {
   if (/^\s*def\s+\w+\s*\(.*\)\s*(?:->\s*[\w[\], .]+)?:/m.test(code)) return 'python';
   if (/^\s*(?:from\s+[\w.]+\s+)?import\s+[\w.]+\s*$/m.test(code) && !braces) return 'python';
   if (/^\s*(?:with\s+.+\s+as\s+\w+|for\s+\w+(?:,\s*\w+)*\s+in\s+.+|if\s+.+|elif\s+.+)\s*:\s*$/m.test(code) && !braces) return 'python';
+  // Braces alone do not rule Python out: f-strings and dict literals use them, `if not ...:` is Python-only.
+  if (/^\s*(?:el)?if\s+not\s+.+:\s*$/m.test(code) || (/\bf(["'])[^"'\n]*\{[^}\n]+\}[^"'\n]*\1/.test(code) && !/;\s*$/m.test(code))) return 'python';
   if (/\b(?:public|private|protected)\s+(?:static\s+)?(?:final\s+)?(?:class|void|[A-Z]\w*(?:<[^>]*>)?)\s+\w+/.test(code)) return /\busing\s+System\b|\bnamespace\s+\w/.test(code) ? 'csharp' : 'java';
   if (/^\s*(?:SELECT|INSERT|UPDATE|DELETE|CREATE)\b/i.test(code) && !/[{}]/.test(code)) return 'sql';
   if (/^\s*(?:final\s+)?[A-Z]\w*(?:<[^>\n]*>)?(?:\[\])?\s+\w+\s*=\s*.+;\s*$/m.test(code) && !/\b(?:const|let|var)\s/.test(code)) return 'java';

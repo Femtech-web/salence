@@ -69,6 +69,21 @@ function contextEcosystem(text: string): Ecosystem | null {
 
 const codeStart = /(?:^|\n|:[ \t]+)[ \t]*(?=with\s+[\w.]+\(|for\s+\w+\s+in\s|[A-Z]\w*(?:<[^>\n]*>)?\s+\w+\s*=\s*\S|(?:async\s+)?function\b|const\s|let\s|var\s|import\s|require\s*\(|def\s|func\s|fn\s|class\s|public\s|private\s|#include|<\?php|pragma\s+solidity|contract\s|app\.(?:get|post|put|use)\s*\(|router\.\w+\s*\(|SELECT\s|module\.exports)/;
 
+// Unfenced code with no keyword to anchor on, such as `key = f"..."` followed by `if not ...:`: two consecutive
+// code-shaped lines. `==` is excluded so a requirements list is not read as code.
+const CODE_LINE = /^[ \t]*(?:[A-Za-z_$][\w.$]*(?:\[[^\]\n]*\])?[ \t]*[-+*/|&]?=(?!=)[ \t]*\S|(?:if|elif|while)\b.*:[ \t]*$|(?:else|try|finally):[ \t]*$|except\b.*:[ \t]*$|return\b|raise\b|throw\b|[\w.$]+\(.*\)[ \t]*;?[ \t]*$|[{}][ \t]*$)/;
+
+function codeRun(text: string): { index: number } | null {
+  const lines = text.split('\n');
+  let offset = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const next = lines.slice(i + 1).find((l) => l.trim());
+    if (CODE_LINE.test(lines[i]!) && next !== undefined && CODE_LINE.test(next)) return { index: offset };
+    offset += lines[i]!.length + 1;
+  }
+  return null;
+}
+
 function extractCode(text: string, notes: string[]): { code: string; tag: string; raw: string } | null {
   const fenced = [...text.matchAll(/```[ \t]*([\w+#.-]*)[^\n]*\n([\s\S]*?)```/g)].filter((m) => m[2]!.trim());
   if (fenced.length) {
@@ -77,7 +92,7 @@ function extractCode(text: string, notes: string[]): { code: string; tag: string
   }
   const workflowStart = /^(?:name|on):/m.exec(text);
   if (workflowStart && /^jobs:/m.test(text)) return { code: text.slice(workflowStart.index).trim(), tag: 'yaml', raw: text.slice(workflowStart.index) };
-  const start = codeStart.exec(text);
+  const start = codeStart.exec(text) ?? codeRun(text);
   if (!start) return null;
   const raw = text.slice(start.index);
   const code = raw.replace(/^:?\s*/, '').trim();
@@ -92,7 +107,14 @@ const PROSE_LANGUAGE: [CodeLanguage, RegExp][] = [
 
 // Code or a described system written inside prose, such as `<?= $_POST['msg'] ?>` or "POST /api/otp/verify ...".
 // A question that names a weakness about its own system ("fetches any user url server-side ... SSRF") is a described system.
-const DESCRIBED_WEAKNESS = /\b(?:ssrf|xss|csrf|idor|sql\s*injection|sqli|path\s*traversal|zip\s*slip|directory\s*traversal|deserializ\w*|xxe|ldap\s*injection|command\s*injection|open\s*redirect|prompt\s*injection|brute[\s-]?force|rate[\s-]?limit\w*|mass\s*assignment|race\s*condition|privilege\s*escalation|session\s*fixation)\b/i;
+const DESCRIBED_WEAKNESS = new RegExp(`\\b(?:${[
+  /ssrf|xss|csrf|idor|sql\s*injection|sqli|path\s*traversal|zip\s*slip|directory\s*traversal|deserializ\w*|xxe|ldap\s*injection|command\s*injection/,
+  /open\s*redirect|prompt\s*injection|brute[\s-]?force|rate[\s-]?limit\w*|mass\s*assignment|race\s*condition|privilege\s*escalation|session\s*fixation/,
+  // Authentication and secret handling described in words rather than named.
+  /no\s+(?:attempt|retry|login|guess)\s+limits?|(?:unlimited|unthrottled)\s+(?:attempts|tries|retries|guesses)|\d[\s-]?digit\s+(?:code|pin|otp|token)/,
+  /(?:never|doesn'?t|does\s+not)\s+expires?|plain[\s-]?text\s+passwords?|passwords?\s+(?:are\s+|is\s+)?(?:stored\s+)?in\s+plain[\s-]?text|hard[\s-]?coded\s+(?:secrets?|keys?|passwords?|credentials?|tokens?)/,
+  /(?:md5|sha-?1|unsalted)\s+(?:hash(?:es|ed|ing)?\s+)?(?:for\s+)?passwords?|without\s+(?:any\s+)?(?:auth\w*|authori[sz]ation)\s+checks?/,
+].map((part) => part.source).join('|')})\\b`, 'i');
 const SYSTEM_WORDS = /\b(?:our|we|my|user|users|endpoint|api|service|server|app|feature|upload|fetch\w*|login|form|page|route|handler)\b/i;
 
 function inlineCode(text: string): { language: CodeLanguage; code: string; inline: true } | null {

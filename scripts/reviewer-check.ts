@@ -35,9 +35,9 @@ async function main() {
       passed: triageResponse.ok && triage.triage?.entries.some((e) => e.asset_id === 'public-api' && e.priority === 'urgent_review' && e.context_cves.includes('CVE-2021-44228')) === true && triage.triage.incidents[0]?.assessment === 'availability_report_not_compromise_evidence',
       canonical_finding_count: triage.vulnerability_count, priorities: triage.triage?.entries.map((e) => ({ asset_id: e.asset_id, priority: e.priority, finding_id: e.finding_id })) });
     for (const name of ['own', 'own-benign']) {
-      const purchasePath = `docs/evidence/telegraph-security-preflight-${name}-2026-11-02.json`;
+      const purchasePath = `docs/evidence/archive/telegraph-security-preflight-${name}-2026-11-02.json`;
       const purchase = JSON.parse(await readFile(purchasePath, 'utf8'));
-      const stored = JSON.parse(await readFile(`docs/evidence/signal-${purchase.response.signal_hash.slice(2)}.json`, 'utf8'));
+      const stored = JSON.parse(await readFile(`docs/evidence/archive/signal-${purchase.response.signal_hash.slice(2)}.json`, 'utf8'));
       const verification = verifySignalEvidence(stored.envelope, purchase);
       observations.push({ name: `historical-paid-${name}-integrity`, passed: verification.commitment_verified,
         signal_hash: verification.signal_hash, canonical_differences: verification.canonical_differences });

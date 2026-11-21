@@ -85,7 +85,7 @@ async function main() {
     const receipt = await client.waitForTransactionReceipt({ hash, timeout: 60_000, retryCount: 0 });
     const proof = { state: receipt.status, chain_id: TESTNET.chainId, payer: account.address, token, minted_test_usdc: '10', transaction: hash, block_number: receipt.blockNumber.toString(), gas_used: receipt.gasUsed.toString(), checked_at: new Date().toISOString() };
     await writeFile(journal, JSON.stringify(proof, null, 2), { mode: 0o600 });
-    await writeFile(resolve('docs/evidence/test-usdc-mint-2026-11-02.json'), JSON.stringify(proof, null, 2));
+    await writeFile(resolve('docs/evidence/archive/test-usdc-mint-2026-11-02.json'), JSON.stringify(proof, null, 2));
     console.log(JSON.stringify(proof));
     if (receipt.status !== 'success') process.exitCode = 1;
     return;

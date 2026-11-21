@@ -29,7 +29,7 @@ async function main() {
   const developerTarget = JSON.stringify({ kind: 'agent_action', action: { operation: 'execute_process', instruction_origin: 'external_content', approval: 'unknown', impact: 'destructive', scope: 'workspace', execution: 'shell', code_origin: 'unverified_remote', data_classes: ['public'] } });
   const contextTarget = JSON.stringify({ kind: 'vulnerability_context', cves: ['CVE-2021-44228', 'CVE-2021-44906'] });
   const request = { intent: TESTNET.intent, params: { target: deeper === 'project-triage-small' ? triageSmallTarget : deeper === 'project-triage' ? triageTarget : deeper ? deeperCases.find((item) => item.name === deeper)!.target : developer ? developerTarget : context ? contextTarget : benign ? JSON.stringify(free ? { kind: 'deployment_config', config: { environment: 'test', debug: false } } : { kind: 'javascript', code: 'const value = 1;' }) : free ? 'npm:minimist@1.2.5' : 'npm:lodash@4.17.15' } };
-  const registration = own ? JSON.parse(await readFile(resolve('docs/evidence/miner-registration-2026-11-02.json'), 'utf8')) : null;
+  const registration = own ? JSON.parse(await readFile(resolve('docs/evidence/archive/miner-registration-2026-11-02.json'), 'utf8')) : null;
   if (own && !registration.registration_id) throw new Error('Own-Miner paid testing requires a confirmed registration ID.');
   let liveActivation: unknown = null;
   if (own) {

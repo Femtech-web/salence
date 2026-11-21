@@ -68,7 +68,15 @@ Both were made after a 2-case pilot and before any full-run call. The case file 
 - **`sa-06`**: asked whether CVE-2020-8203 applies to lodash 4.17.21. Salence could not determine it. The CVE record has no npm range, and Salence did not follow the CVE to its GitHub advisory. Every other contestant also got this question wrong.
 - **`ae-11`**: see above.
 
-Fixes for these gaps will be measured in a separate, labelled run. Results from different runs are never merged.
+## Labelled re-run: Salence 0.7.3 (21 Nov 2026)
+
+Version 0.7.3 addressed these gaps: it reads unfenced code and weaknesses described in words, answers a CVE through its GitHub advisory, and sends `Secure` when a named alert is confirmed not to apply and OSV lists nothing else for the version. The same 30 frozen questions were then bought from Salence alone through Telegraph (`npm run h2h -- run --run salence-0.7.3 --only salence --send`).
+
+**24 of 30 correct** (24 of the 26 questions Telegraph could route), 0.26 test USDC: [`report-v1-salence-0.7.3.md`](report-v1-salence-0.7.3.md), raw answers in [`results-v1-salence-0.7.3.jsonl`](results-v1-salence-0.7.3.jsonl). `ae-10`, `sa-06` and `sa-14` are now correct.
+
+Read this with care. The fixes were made after seeing these questions, so the re-run shows the gaps are closed, not that Salence would score 24/30 on unseen questions. It is reported on its own and never merged with the original run.
+
+The two remaining misses are `ae-11` and `ae-12`. In both, Salence answers that the named alert does not apply and that OSV lists 4 or 5 other advisories for the version, and it leaves the verdict empty. Telegraph delivered both with the verdict `Needs changes`, which Salence did not send. For `ae-12` it also removed the leading "No:" from Salence's summary. Both fields were marked `ok`. The grader counts the delivered verdict, as the frozen rule requires.
 
 ## Limitations
 

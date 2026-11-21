@@ -194,6 +194,14 @@ function coverage(packages: PackageResult[], focused: boolean, context: Exploita
   };
 }
 
+// Secure answers the question asked, never "the package is safe": every named advisory was confirmed not to apply,
+// OSV's complete list names nothing else for the version, and nothing else in the question went unreviewed.
+function confirmedNotApplicable(packages: PackageResult[], findings: Finding[], question: QuestionTarget, notes: string[]): boolean {
+  if (findings.length || question.code || question.workflow || notes.length || !packages.length) return false;
+  return packages.every((p) => p.listStatus === 'complete' && !p.context.length && p.asked.length > 0
+    && p.asked.every((a) => a.status === 'does_not_affect' || a.status === 'not_for_package'));
+}
+
 export async function reviewQuestion(question: QuestionTarget, sources: QuestionSources): Promise<ReviewReport> {
   const signal = AbortSignal.timeout(SOURCE_DEADLINE_MS);
   const evidence: Evidence = { pages: [], queries: [{ question_sha256: question.sha256 }] };
@@ -219,9 +227,11 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
     ...(!packages.length && !cves.context && !code && !question.workflow ? [NOTHING_REVIEWED] : []),
   ];
   const explanation = parts.join(' ');
+  const verdict = findings.length ? 'Needs changes' : focused && confirmedNotApplicable(packages, findings, question, notes) ? 'Secure' : null;
   const summary = headline({ focused, packages, cves: cves.context, workflow,
     code: question.code && code ? { language: question.code.language, review: code, inline: question.code.inline } : null });
-  for (const text of [summary, explanation]) assertGrounded(text, [...findings, ...packages.flatMap((p) => p.context)], question.advisories);
+  const aliasesUsed = packages.flatMap((p) => p.asked.flatMap((a) => a.via ? [a.via] : []));
+  for (const text of [summary, explanation]) assertGrounded(text, [...findings, ...packages.flatMap((p) => p.context)], [...question.advisories, ...aliasesUsed]);
 
   return reviewReportSchema.parse({
     status: 'complete_for_supported_scope', intent: 'SECURITY_REVIEW_GENERAL', intent_schema_version: 3,
@@ -233,7 +243,7 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
       ...(code ? { code_review: { rules: code.rules, model: code.model, injection: code.injection } } : {}),
       ...(reading.status !== 'not_needed' ? { reader: { status: reading.status, model: reading.model, kept: reading.candidates.length, dropped_unanchored: reading.dropped_unanchored, failure: reading.failure } } : {}),
     },
-    verdict: findings.length ? 'Needs changes' : null,
+    verdict,
     vulnerability_count: findings.length,
     issues: findings.map((f) => f.id),
     findings,

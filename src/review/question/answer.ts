@@ -1,4 +1,4 @@
-import { advisoryIds } from '../contracts.js';
+import { advisoryIds, severityRank } from '../contracts.js';
 import type { Finding } from '../contracts.js';
 import type { PackageTarget } from '../packages.js';
 import { LANGUAGE_NAMES } from '../code/language.js';
@@ -64,8 +64,9 @@ export function askedSentence(check: AskedCheck): string {
     const alias = finding.id !== id ? ` (${finding.id})` : '';
     return `Yes: ${id}${alias} applies to ${label(target)}. ${advisoryLine(finding).replace(`${finding.id} (`, '(')}.`;
   }
-  if (check.status === 'does_not_affect') return `No: ${id} does not apply to ${label(target)}. OSV lists it for ${check.range ?? 'other versions'}, which does not include ${target.version}.`;
-  if (check.status === 'not_for_package') return `No: ${id} is not an advisory for ${target.name}; OSV lists it for ${check.listed_for.join(', ')}.`;
+  const via = check.via ? ` (as ${check.via})` : '';
+  if (check.status === 'does_not_affect') return `No: ${id} does not apply to ${label(target)}. OSV lists it${via} for ${check.range ?? 'other versions'}, which does not include ${target.version}.`;
+  if (check.status === 'not_for_package') return `No: ${id} is not an advisory for ${target.name}; OSV lists it${via} for ${check.listed_for.join(', ')}.`;
   if (check.status === 'unknown_id') return `OSV has no record of ${id}, so it cannot be confirmed for ${label(target)}; check the identifier.`;
   return `Whether ${id} applies to ${label(target)} could not be determined from OSV's version data.`;
 }
@@ -141,7 +142,7 @@ export function workflowSentence(findings: Finding[]): string {
 // The Intent defines summary as one or two sentences: the direct answer first, then the one action.
 const HEADLINE_MAX = 480;
 
-export interface HeadlinePackage { target: PackageTarget; asked: AskedCheck[]; focus: Finding[]; listed: Finding[] | null; upgrade: Upgrade }
+export interface HeadlinePackage { target: PackageTarget; asked: AskedCheck[]; focus: Finding[]; context: Finding[]; listed: Finding[] | null; upgrade: Upgrade }
 export interface HeadlineInput {
   focused: boolean;
   packages: HeadlinePackage[];
@@ -169,8 +170,15 @@ function askedHeadline(check: AskedCheck): string {
   return `Whether ${id} applies to ${label(target)} could not be determined.`;
 }
 
+// A "no" about the named advisory must not read as "no known advisories" when OSV lists others for the version.
+function otherAdvisories(context: Finding[]): string {
+  if (!context.length) return '';
+  const top = [...context].sort((a, b) => severityRank[b.severity] - severityRank[a.severity])[0]!;
+  return `OSV lists ${context.length} other advisor${context.length === 1 ? 'y' : 'ies'} for this version; the most severe is ${top.id} (${top.severity}).`;
+}
+
 function packageHeadline(p: HeadlinePackage, focused: boolean): string[] {
-  if (focused && p.asked.length) return [askedHeadline(p.asked[0]!), p.focus.length ? shortUpgrade(p.upgrade) : ''];
+  if (focused && p.asked.length) return [askedHeadline(p.asked[0]!), p.focus.length ? shortUpgrade(p.upgrade) : otherAdvisories(p.context)];
   if (!p.listed) return [`OSV lists more advisories for ${label(p.target)} than this review can process; treat it as heavily affected.`];
   if (!p.focus.length) return [`OSV lists no known advisories affecting ${label(p.target)}.`];
   const top = p.focus[0]!;

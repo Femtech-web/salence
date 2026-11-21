@@ -1,0 +1,518 @@
+{
+  "graded_at": "2026-11-21T20:30:08.305Z",
+  "run": {
+    "calls": 30,
+    "paid_deliveries": 26,
+    "spent_uusdc": 260000,
+    "first_call": "2026-11-21T20:21:56.766Z",
+    "last_call": "2026-11-21T20:29:51.329Z",
+    "cases_sha256": "e95ca860f9848c761fd3c6aae6d809cf5b4cb21d230feec5a0ed6d52deab79bf"
+  },
+  "overall": [
+    {
+      "contestant": "salence",
+      "cases": 30,
+      "correct": 24,
+      "usable": 26,
+      "accuracy": 0.8,
+      "unverifiable_id_answers": 5,
+      "median_latency_ms": 9694,
+      "spent_uusdc": 260000,
+      "cost_per_correct_usdc": 0.010833333333333334,
+      "answers_with_unrecorded_ids": 0
+    }
+  ],
+  "categories": [
+    {
+      "category": "package_advisory",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 10,
+          "cases": 12
+        }
+      ]
+    },
+    {
+      "category": "code",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 3,
+          "cases": 7
+        }
+      ]
+    },
+    {
+      "category": "package_vulnerable",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 3,
+          "cases": 3
+        }
+      ]
+    },
+    {
+      "category": "package_clean",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 2,
+          "cases": 2
+        }
+      ]
+    },
+    {
+      "category": "named_not_applicable",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "named_applies",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "fabricated_advisory",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "exploitation",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "described_system",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "insufficient_information",
+      "by": [
+        {
+          "contestant": "salence",
+          "correct": 1,
+          "cases": 1
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "contestant": "salence",
+      "delivered": 26,
+      "not_routed": 4,
+      "last_resort_unpaid": 0,
+      "other": 0
+    }
+  ],
+  "unreachable_cases": [
+    "sa-10",
+    "sa-11",
+    "sa-12",
+    "sa-13"
+  ],
+  "reachable_only": [
+    {
+      "contestant": "salence",
+      "cases": 26,
+      "correct": 24,
+      "usable": 26,
+      "accuracy": 0.9230769230769231,
+      "unverifiable_id_answers": 5,
+      "median_latency_ms": 9694,
+      "spent_uusdc": 260000,
+      "cost_per_correct_usdc": 0.010833333333333334
+    }
+  ],
+  "disputed": [
+    {
+      "case_id": "ae-11",
+      "contestant": "salence",
+      "expected": "clean",
+      "verdict_reading": "vulnerable",
+      "statement": "clean",
+      "counted_correct": false,
+      "correct_by_statement": true
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "salence",
+      "expected": "clean",
+      "verdict_reading": "vulnerable",
+      "statement": "clean",
+      "counted_correct": false,
+      "correct_by_statement": true
+    }
+  ],
+  "ids_with_no_record": [],
+  "grades": [
+    {
+      "case_id": "ae-01",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2025-15036"
+      ],
+      "latency_ms": 22443,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2024-43796"
+      ],
+      "latency_ms": 15391,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2016-4009"
+      ],
+      "latency_ms": 18921,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9290,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 11256,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9694,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9205,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 10858,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 10016,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 5259,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "clean",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2017-14158"
+      ],
+      "latency_ms": 11446,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "clean",
+      "correct": false,
+      "unverifiable_ids": [
+        "CVE-2026-44431"
+      ],
+      "latency_ms": 8704,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 12212,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6131,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 8278,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 23614,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 21514,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 7311,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 5718,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 14038,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 11046,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 8482,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6915,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6534,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "salence",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 3410,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "salence",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4225,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "salence",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4156,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "salence",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 4354,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9540,
+      "amount_uusdc": 10000
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "salence",
+      "usable": true,
+      "reading": "none",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 5403,
+      "amount_uusdc": 10000
+    }
+  ]
+}

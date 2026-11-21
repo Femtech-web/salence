@@ -16,6 +16,8 @@ export interface AskedCheck {
   listed_for: string[];
   // The identifiers this check settles, so an alias named alongside it is not checked twice.
   covers: string[];
+  // The aliased advisory that supplied the package data, when the named one had none.
+  via?: string;
 }
 
 export interface FocusContext {
@@ -39,6 +41,14 @@ function record(id: string, context: FocusContext): Promise<VulnRecord> {
   return pending;
 }
 
+async function viaAlias(id: string, aliases: string[], target: PackageTarget, listed: Finding[] | null, context: FocusContext): Promise<AskedCheck | null> {
+  for (const alias of aliases.filter((a) => !a.startsWith('CVE-')).slice(0, 3)) {
+    const check = await checkAsked(alias, target, listed, context);
+    if (check.status !== 'unknown_id' && check.status !== 'undetermined') return { ...check, id, via: alias, covers: [...new Set([id, ...check.covers])] };
+  }
+  return null;
+}
+
 // `listed` is OSV's per-version list for the package, or null when that list was too large to review.
 export async function checkAsked(id: string, target: PackageTarget, listed: Finding[] | null, context: FocusContext): Promise<AskedCheck> {
   const base = { id, target, finding: null, range: null, listed_for: [], covers: [id] };
@@ -57,8 +67,8 @@ export async function checkAsked(id: string, target: PackageTarget, listed: Find
   const status = applicability(advisory, target);
   const range = describeRanges(advisory, target);
   if (status === 'not_for_package') {
-    // CVE records can lack package data, so absence from them proves nothing about the package.
-    if (id.startsWith('CVE-')) return { ...base, status: 'undetermined' };
+    // CVE records often carry only Git ranges; their package data lives in the aliased advisory (usually a GHSA).
+    if (id.startsWith('CVE-')) return (await viaAlias(id, advisory.aliases ?? [], target, listed, context)) ?? { ...base, status: 'undetermined' };
     return { ...base, status, covers, listed_for: [...new Set(advisory.affected.map((a) => `${a.package.name} (${a.package.ecosystem})`))].slice(0, 3) };
   }
   if (status === 'affects') {

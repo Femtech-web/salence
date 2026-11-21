@@ -18,9 +18,15 @@ import type { Ecosystem } from '../src/review/packages.js';
 //   quote                  unpaid probe of every contestant
 //   run [--limit N] --send paid, resumable run; refuses if the case file differs from the manifest
 //   grade                  score the journal without paying
+// Options for run and grade: --run <label> keeps a labelled re-run in its own journal and report, never merged with
+// the original run; --only <key,key> limits the contestants.
 const DIR = resolve('benchmark/head-to-head');
 const VERSION = 'v1';
-const files = { cases: `${DIR}/cases-${VERSION}.jsonl`, manifest: `${DIR}/manifest-${VERSION}.json`, journal: `${DIR}/results-${VERSION}.jsonl`, report: `${DIR}/report-${VERSION}.json`, markdown: `${DIR}/report-${VERSION}.md` };
+const option = (flag: string) => { const at = process.argv.indexOf(flag); return at >= 0 ? process.argv[at + 1] : undefined; };
+const RUN_LABEL = option('--run');
+if (RUN_LABEL !== undefined && !/^[a-z0-9][a-z0-9.-]{0,40}$/.test(RUN_LABEL)) throw new Error('--run takes a short lowercase label such as salence-0.7.3.');
+const RUN = RUN_LABEL ? `${VERSION}-${RUN_LABEL}` : VERSION;
+const files = { cases: `${DIR}/cases-${VERSION}.jsonl`, manifest: `${DIR}/manifest-${VERSION}.json`, journal: `${DIR}/results-${RUN}.jsonl`, report: `${DIR}/report-${RUN}.json`, markdown: `${DIR}/report-${RUN}.md` };
 const ADVERSARIALEVAL = { repo: 'Ritapossible/AdversarialEval', commit: 'ad66d395059a865fa1cb6a133bda920901d9aef4', file: 'data/public/security_review.train.jsonl', license: 'MIT, Copyright (c) 2026 Ritapossible' };
 const SPEND_CAP_UUSDC = 2_500_000n;
 
@@ -37,6 +43,8 @@ const CONTESTANTS = [
   { key: 'salence', label: 'Salence', path: '/engine/v1/ask/905227' },
   { key: 'default-routing', label: 'Default routing (no Miner named)', path: '/engine/v1/ask' },
 ] as const;
+const ONLY = option('--only')?.split(',');
+const contestants = CONTESTANTS.filter((c) => !ONLY || ONLY.includes(c.key));
 
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 const body = (prompt: string) => ({ intent: TESTNET.intent, params: { target: prompt } });
@@ -124,7 +132,7 @@ async function journal(): Promise<(CallRecord & { at?: string })[]> {
 
 async function quote() {
   const { cases } = await loadFrozen();
-  for (const c of CONTESTANTS) {
+  for (const c of contestants) {
     const response = await fetch(`${TESTNET.node}${c.path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body(cases[0]!.prompt)), redirect: 'error', signal: AbortSignal.timeout(30_000) });
     const json = await response.json().catch(() => ({})) as { accepts?: { scheme: string }[]; error?: string; reason?: string };
     console.log(JSON.stringify({ contestant: c.key, http: response.status, escrow_offered: Boolean(json.accepts?.some((a) => a.scheme === 'escrow')), note: json.error ?? json.reason ?? null }));
@@ -134,7 +142,7 @@ async function quote() {
 async function run(limit: number, send: boolean) {
   const { cases, manifest } = await loadFrozen();
   const done = new Set((await journal()).map((r) => `${r.case_id}|${r.contestant}`));
-  const pending = cases.slice(0, limit).flatMap((c) => CONTESTANTS.map((k) => ({ c, k }))).filter(({ c, k }) => !done.has(`${c.id}|${k.key}`));
+  const pending = cases.slice(0, limit).flatMap((c) => contestants.map((k) => ({ c, k }))).filter(({ c, k }) => !done.has(`${c.id}|${k.key}`));
   console.log(JSON.stringify({ pending: pending.length, max_cost_uusdc: pending.length * 10_000, cap_uusdc: manifest.spend_cap_uusdc }));
   if (!send) return;
   const account = await loadTestAccount();
@@ -192,13 +200,13 @@ async function grade() {
 
   const failure = (r: CallRecord & { reason?: string }) => r.status === 'delivered' ? 'delivered'
     : /got HTTP 503/.test(r.reason ?? '') ? 'not_routed' : /no escrow receipt/.test(r.reason ?? '') ? 'last_resort_unpaid' : 'other';
-  const failures = CONTESTANTS.map((c) => {
+  const failures = contestants.map((c) => {
     const mine = records.filter((r) => r.contestant === c.key).map(failure);
     return { contestant: c.key, delivered: mine.filter((f) => f === 'delivered').length, not_routed: mine.filter((f) => f === 'not_routed').length,
       last_resort_unpaid: mine.filter((f) => f === 'last_resort_unpaid').length, other: mine.filter((f) => f === 'other').length };
   });
   // Cases no named Miner could receive: every call naming a Miner was refused by the node before payment.
-  const named = CONTESTANTS.filter((c) => c.key !== 'default-routing').map((c) => c.key as string);
+  const named = contestants.filter((c) => c.key !== 'default-routing').map((c) => c.key as string);
   const unreachable = cases.filter((c) => named.every((k) => { const r = records.find((x) => x.case_id === c.id && x.contestant === k); return r && failure(r) === 'not_routed'; })).map((c) => c.id);
   const reachable = summarize(grades.filter((g) => !unreachable.includes(g.case_id)));
   const disputed = grades.filter((g) => g.usable && g.statement !== 'none' && g.statement !== g.reading)
@@ -215,8 +223,9 @@ async function grade() {
   const table = (head: string[], rows: string[][]) => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
   const order = overall.map((s) => s.contestant);
   const md = [
-    `# Head-to-head ${VERSION}: results`,
-    `${run.calls} calls (${cases.length} frozen questions × ${CONTESTANTS.length} contestants), ${run.first_call} to ${run.last_call}, Ethereum Sepolia escrow. ${run.paid_deliveries} paid answers, ${(run.spent_uusdc / 1_000_000).toFixed(2)} test USDC. Case file SHA-256 \`${run.cases_sha256}\`. Graded ${new Date().toISOString().slice(0, 16)} UTC.`,
+    `# Head-to-head ${RUN}: results`,
+    ...(RUN_LABEL ? [`Labelled re-run "${RUN_LABEL}" of the frozen ${VERSION} questions. It is reported on its own and never merged with the original run.`] : []),
+    `${run.calls} calls (${cases.length} frozen questions × ${contestants.length} contestant${contestants.length === 1 ? '' : 's'}), ${run.first_call} to ${run.last_call}, Ethereum Sepolia escrow. ${run.paid_deliveries} paid answers, ${(run.spent_uusdc / 1_000_000).toFixed(2)} test USDC. Case file SHA-256 \`${run.cases_sha256}\`. Graded ${new Date().toISOString().slice(0, 16)} UTC.`,
     '## Results under the frozen rule',
     table(['Contestant', 'Correct', 'Usable answers', 'Answers naming IDs found in no advisory database', 'Answers naming real IDs outside the reference', 'Median latency', 'Cost per correct answer'],
       overall.map((s) => [name(s.contestant), pct(s.correct, s.cases), `${s.usable}/${s.cases}`, String(s.answers_with_unrecorded_ids), String(s.unverifiable_id_answers - s.answers_with_unrecorded_ids), `${s.median_latency_ms} ms`, s.cost_per_correct_usdc === null ? 'n/a' : `$${s.cost_per_correct_usdc.toFixed(3)}`])),

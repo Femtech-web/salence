@@ -56,6 +56,31 @@ test('a named alert outside its affected range is answered no, with the range as
   assert.match(report.explanation!, /OSV also lists 1 other advisory for demo-lib 3\.10\.0 \(PyPI\): CVE-2099-1111 \(high\)\./);
 });
 
+test('the summary of a "no" names the other advisories OSV lists for the version, and the verdict stays empty', async () => {
+  const report = await sources([inRange], [oldFix]).review('Our scanner flags demo-lib==3.10.0 for GHSA-8888-9999-cccc. True positive or not?');
+  assert.equal(report.summary, 'No: GHSA-8888-9999-cccc does not apply to demo-lib 3.10.0 (PyPI); OSV lists it for versions before 3.9.4. OSV lists 1 other advisory for this version; the most severe is CVE-2099-1111 (high).');
+  assert.equal(report.verdict, null, 'Secure would misdescribe a version with other known advisories');
+});
+
+test('Secure is issued only when the named alert does not apply and OSV lists nothing else for the version', async () => {
+  const report = await sources([], [oldFix]).review('Our scanner flags demo-lib==3.10.0 for GHSA-8888-9999-cccc. True positive or not?');
+  assert.equal(report.verdict, 'Secure');
+  assert.equal(report.vulnerability_count, 0);
+  assert.equal(report.summary, 'No: GHSA-8888-9999-cccc does not apply to demo-lib 3.10.0 (PyPI); OSV lists it for versions before 3.9.4.');
+  for (const question of ['Is demo-lib==3.10.0 affected by GHSA-qqqq-rrrr-vvvv?', 'Is demo-lib==3.10.0 vulnerable?']) {
+    assert.equal((await sources([], [oldFix]).review(question)).verdict, null, `${question}: an unknown alert or an empty list is not Secure`);
+  }
+});
+
+test('a CVE whose record has no package data is answered through its aliased advisory', async () => {
+  const cveOnly = { id: 'CVE-2099-2222', aliases: ['GHSA-8888-9999-cccc'], modified: '2026-01-01T00:00:00Z', affected: [] } as unknown as Advisory;
+  const { review, vulnCalls } = sources([], [oldFix, cveOnly]);
+  const report = await review('Our scanner flags CVE-2099-2222 on demo-lib==3.10.0. Is that alert valid?');
+  assert.match(report.explanation!, /^No: CVE-2099-2222 does not apply to demo-lib 3\.10\.0 \(PyPI\)\. OSV lists it \(as GHSA-8888-9999-cccc\) for versions before 3\.9\.4, which does not include 3\.10\.0\./);
+  assert.equal(report.verdict, 'Secure');
+  assert.deepEqual(vulnCalls, ['CVE-2099-2222', 'GHSA-8888-9999-cccc']);
+});
+
 test('unknown and misattributed identifiers are called out instead of being confirmed', async () => {
   const unknown = await sources([inRange], []).review('Is demo-lib==3.10.0 affected by GHSA-qqqq-rrrr-vvvv?');
   assert.match(unknown.explanation!, /OSV has no record of GHSA-qqqq-rrrr-vvvv, so it cannot be confirmed/);

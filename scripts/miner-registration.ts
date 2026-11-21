@@ -14,7 +14,7 @@ const QUOTER: Address = '0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3';
 const FACTORY: Address = '0x0227628f3F023bb0B980b67D528571c95c6DaC1c';
 const POOL: Address = '0x3AF68f69b9c9Cb36bAc5dac6a9e2899eeB03B0f7';
 const ORIGIN = 'https://telegraph-evidence-security.truly-learning-app.workers.dev';
-const evidenceFile = resolve('docs/evidence/miner-registration-2026-11-02.json');
+const evidenceFile = resolve('docs/evidence/archive/miner-registration-2026-11-02.json');
 const tokenAbi = parseAbi(['function balanceOf(address) view returns (uint256)', 'function allowance(address,address) view returns (uint256)', 'function approve(address,uint256) returns (bool)', 'event Transfer(address indexed from,address indexed to,uint256 value)']);
 const registryAbi = parseAbi([
   'function machinaToken() view returns (address)',

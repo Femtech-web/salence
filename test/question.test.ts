@@ -215,6 +215,16 @@ test('code without fences and described weaknesses are recognised', () => {
   assert.equal(detectLanguage('def update\n  @user.update(params.require(:user).permit!)\nend'), 'ruby');
 });
 
+test('unanchored code lines and authentication weaknesses described in words are recognised', () => {
+  const download = parseQuestion('Download link (boto3):\n\nkey = f"exports/{user.id}/{export_id}.csv"\nif not Export.query.filter_by(id=export_id).first():\n    abort(404)\nreturn redirect(url)')!;
+  assert.deepEqual([download.code?.language, download.code?.inline], ['python', false]);
+  assert.equal(parseQuestion('Are these pins vulnerable?\ndjango==3.2.0\nrequests==2.31.0')!.code, null, 'a requirements list is not code');
+  assert.equal(parseQuestion('We moved to a new host.\nIt went well overall.')!.code, null);
+  const reset = parseQuestion('Our password reset accepts a 4-digit code with no attempt limit and the code stays valid for an hour. Is that a problem?')!;
+  assert.equal(reset.code?.inline, true);
+  assert.equal(parseQuestion('Our service stores passwords in plain text. Is that acceptable?')!.code?.inline, true);
+});
+
 test('summary is a short headline that leads with the answer; the narrative is kept in explanation', async () => {
   const lookup = lookupBy({ '1.0.0': [advisory('GHSA-2222-3333-4444', ['CVE-2099-0001'], '2.0.0'), advisory('GHSA-5555-6666-7777', [], '2.0.0')] });
   const report = await createReviewer(lookup, { exploitation: noContext })('Is fixture-package@1.0.0 vulnerable in npm?');

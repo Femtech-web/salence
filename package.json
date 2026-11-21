@@ -1,9 +1,9 @@
 {
   "name": "salence",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "private": true,
   "type": "module",
-  "description": "Bounded evidence-backed security review provider for Telegraph V2",
+  "description": "Salence: evidence-grounded security answers for Telegraph SECURITY_REVIEW_GENERAL",
   "engines": {
     "node": ">=22.18.0 <23 || >=24.11.0"
   },

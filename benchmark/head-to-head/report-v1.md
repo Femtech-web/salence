@@ -1,6 +1,6 @@
 # Head-to-head v1: results
 
-210 calls (30 frozen questions × 7 contestants), 2026-11-21T19:13:33.592Z to 2026-11-21T19:45:40.928Z, Ethereum Sepolia escrow. 150 paid answers, 1.50 test USDC. Case file SHA-256 `e95ca860f9848c761fd3c6aae6d809cf5b4cb21d230feec5a0ed6d52deab79bf`. Graded 2026-11-21T19:53 UTC.
+210 calls (30 frozen questions × 7 contestants), 2026-11-21T19:13:33.592Z to 2026-11-21T19:45:40.928Z, Ethereum Sepolia escrow. 150 paid answers, 1.50 test USDC. Case file SHA-256 `e95ca860f9848c761fd3c6aae6d809cf5b4cb21d230feec5a0ed6d52deab79bf`. Graded 2026-11-21T20:21 UTC.
 
 ## Results under the frozen rule
 
