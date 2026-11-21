@@ -160,3 +160,17 @@ test('benign code costs one classifier call however many comments it has', async
   assert.equal(result.injection.guard_max_score, 0.0002);
   assert.equal(result.findings.length, 0);
 });
+
+test('a rejected claim is recorded with the skeptic\'s reason', async () => {
+  const result = await reviewCode(divide, 'go', scripted({ reviewer: () => ({ findings: [divideClaim] }), skeptic: () => ({ verdicts: [{ claim: 1, confirmed: false, reason: 'b is validated by the caller contract' }] }) }));
+  assert.deepEqual(result.model.rejected, [{ line: 2, cwe: 'CWE-369', title: 'Division by zero panic', reason: 'b is validated by the caller contract' }]);
+});
+
+test('code written inside prose is reviewed whole, with claims anchored to its exact words', async () => {
+  const question = "php guestbook prints <?= $_POST['msg'] ?> into the page. quick fix?";
+  const xss = { line: 1, quote: "<?= $_POST['msg'] ?>", cwe: 'CWE-79', severity: 'high', title: 'Stored XSS in guestbook', explanation: 'User input is echoed without escaping.', fix: 'Escape with htmlspecialchars.' };
+  const answer = await createReviewer(noLookup, { models: scripted({ reviewer: () => ({ findings: [xss] }), skeptic: () => ({ verdicts: [{ claim: 1, confirmed: true }] }) }) })(question);
+  assert.equal(answer.verdict, 'Needs changes');
+  assert.match(answer.summary, /^The PHP code has 1 issue\(s\): line 1 `<\?= \$_POST\['msg'\] \?>`: Stored XSS in guestbook \(CWE-79, high\)/);
+  assert.equal((answer.target.code_review as { rules: string }).rules, 'not_applicable', 'a sentence is not a file, so file-level rules do not run');
+});

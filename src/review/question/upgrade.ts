@@ -13,6 +13,7 @@ export type Upgrade =
 export interface LookupBudget { lookups: number }
 
 const MAX_ROUNDS = 3;
+const LOOKUP_BUDGET_MS = 3000;
 
 export function fixedVersions(finding: Finding): string[] {
   return [...new Set(finding.evidence.flatMap((e) => Array.isArray(e.fixed_versions_reported) ? e.fixed_versions_reported as string[] : []))];
@@ -48,7 +49,9 @@ export async function findUpgrade(target: PackageTarget, findings: Finding[], lo
     if (next.kind !== 'candidate') return round === 0 ? next : { kind: 'still_affected', version: floor, remaining: remaining.length };
     const version = target.ecosystem === 'Go' && !next.version.startsWith('v') ? `v${next.version}` : next.version;
     budget.lookups--;
-    try { remaining = summarize({ ...target, version }, await lookup({ ...target, version }, signal)).findings; }
+    // Each candidate gets a short budget of its own, so the search can never consume the whole answer deadline.
+    const own = AbortSignal.timeout(LOOKUP_BUDGET_MS);
+    try { remaining = summarize({ ...target, version }, await lookup({ ...target, version }, AbortSignal.any([signal, own]))).findings; }
     catch (error) { if (error instanceof ReviewError) return { kind: 'not_computed' }; throw error; }
     if (!remaining.length) return { kind: 'verified_clean', version };
     floor = version;

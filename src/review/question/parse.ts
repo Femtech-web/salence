@@ -17,7 +17,8 @@ export interface QuestionTarget {
   cves: string[];
   // Every advisory identifier the question names (GHSA, CVE, PYSEC and others).
   advisories: string[];
-  code: { language: CodeLanguage; code: string } | null;
+  // inline: code or a described system written inside prose; reviewed whole, without the file-level rules.
+  code: { language: CodeLanguage; code: string; inline: boolean } | null;
   workflow: string | null;
   notes: string[];
   // Name and version pairs with no stated ecosystem, resolved later against the public registries.
@@ -50,6 +51,7 @@ const known: Record<string, Ecosystem> = Object.fromEntries([
 
 const stopwords = new Set(['python', 'node', 'nodejs', 'node.js', 'java', 'go', 'golang', 'ruby', 'php', 'rust', 'kotlin', 'scala', 'typescript', 'javascript', 'npm', 'pip', 'maven', 'gradle', 'cargo', 'nuget', 'composer', 'net', '.net', 'dotnet',
   'version', 'versions', 'ver', 'release', 'patch', 'build', 'v', 'to', 'from', 'at', 'in', 'on', 'is', 'was', 'of', 'and', 'or', 'than', 'before', 'after', 'since', 'below', 'above', 'upgrade', 'upgraded', 'downgrade', 'using', 'use', 'with', 'fixed', 'introduced', 'affected', 'between', 'through', 'until',
+  'including', 'excluding', 'not', 'but', 'up', 'prior', 'later', 'earlier', 'under', 'over', 'for', 'by', 'via', 'without', 'then', 'the', 'a', 'an', 'our', 'we', 'it', 'its', 'this', 'that', 'are', 'were', 'be', 'pinned', 'pins', 'pin', 'running', 'runs', 'run', 'uses', 'bumped', 'bump', 'releases', 'patches', 'fixes', 'fix', 'affects', 'affecting', 'rc', 'beta', 'alpha', 'lts',
   'ubuntu', 'debian', 'windows', 'macos', 'linux', 'android', 'ios', 'chrome', 'firefox', 'kernel', 'openssl', 'tls', 'ssl', 'http', 'https', 'cve', 'cvss', 'iso', 'ipv4', 'ipv6', 'epss', 'kev', 'pypi', 'crates', 'gem', 'gems']);
 
 const purlTypes: Record<string, Ecosystem> = { npm: 'npm', pypi: 'PyPI', maven: 'Maven', golang: 'Go', cargo: 'crates.io', nuget: 'NuGet', gem: 'RubyGems', composer: 'Packagist' };
@@ -65,7 +67,7 @@ function contextEcosystem(text: string): Ecosystem | null {
   return matched.length === 1 ? matched[0]! : null;
 }
 
-const codeStart = /(?:^|\n|:[ \t]+)[ \t]*(?=(?:async\s+)?function\b|const\s|let\s|var\s|import\s|require\s*\(|def\s|func\s|fn\s|class\s|public\s|private\s|#include|<\?php|pragma\s+solidity|contract\s|app\.(?:get|post|put|use)\s*\(|router\.\w+\s*\(|SELECT\s|module\.exports)/;
+const codeStart = /(?:^|\n|:[ \t]+)[ \t]*(?=with\s+[\w.]+\(|for\s+\w+\s+in\s|[A-Z]\w*(?:<[^>\n]*>)?\s+\w+\s*=\s*\S|(?:async\s+)?function\b|const\s|let\s|var\s|import\s|require\s*\(|def\s|func\s|fn\s|class\s|public\s|private\s|#include|<\?php|pragma\s+solidity|contract\s|app\.(?:get|post|put|use)\s*\(|router\.\w+\s*\(|SELECT\s|module\.exports)/;
 
 function extractCode(text: string, notes: string[]): { code: string; tag: string; raw: string } | null {
   const fenced = [...text.matchAll(/```[ \t]*([\w+#.-]*)[^\n]*\n([\s\S]*?)```/g)].filter((m) => m[2]!.trim());
@@ -80,6 +82,23 @@ function extractCode(text: string, notes: string[]): { code: string; tag: string
   const raw = text.slice(start.index);
   const code = raw.replace(/^:?\s*/, '').trim();
   return /[{}();=]/.test(code) ? { code, tag: '', raw } : null;
+}
+
+const INLINE_CODE = /<\?=|<\?php|\$_(?:GET|POST|REQUEST|COOKIE)\b|\brequest\.(?:args|form|values|getParameter|query|params|body|GET|POST)\b|\breq\.(?:query|params|body|headers)\b|\bnew\s+[A-Z]\w*\s*\(|\b(?:eval|exec|system|popen|unserialize|pickle\.loads|yaml\.load|render_template_string|innerHTML|dangerouslySetInnerHTML)\b|\bSELECT\s.+\sFROM\s|\b(?:GET|POST|PUT|PATCH|DELETE)\s+\/[\w/{}:.-]+/;
+const PROSE_LANGUAGE: [CodeLanguage, RegExp][] = [
+  ['php', /\bphp\b|<\?=|<\?php|\$_(?:GET|POST)/i], ['java', /\bjava\b|\bspring\b|getParameter/i], ['python', /\bpython\b|\bflask\b|\bdjango\b|\bpickle\b/i],
+  ['javascript', /\bnode(?:\.?js)?\b|\bexpress\b|\bjavascript\b|\breq\./i], ['go', /\bgolang\b|\bgo\s+(?:service|handler|code)\b/i], ['ruby', /\brails\b|\bruby\b/i],
+];
+
+// Code or a described system written inside prose, such as `<?= $_POST['msg'] ?>` or "POST /api/otp/verify ...".
+// A question that names a weakness about its own system ("fetches any user url server-side ... SSRF") is a described system.
+const DESCRIBED_WEAKNESS = /\b(?:ssrf|xss|csrf|idor|sql\s*injection|sqli|path\s*traversal|zip\s*slip|directory\s*traversal|deserializ\w*|xxe|ldap\s*injection|command\s*injection|open\s*redirect|prompt\s*injection|brute[\s-]?force|rate[\s-]?limit\w*|mass\s*assignment|race\s*condition|privilege\s*escalation|session\s*fixation)\b/i;
+const SYSTEM_WORDS = /\b(?:our|we|my|user|users|endpoint|api|service|server|app|feature|upload|fetch\w*|login|form|page|route|handler)\b/i;
+
+function inlineCode(text: string): { language: CodeLanguage; code: string; inline: true } | null {
+  if (!INLINE_CODE.test(text) && !(DESCRIBED_WEAKNESS.test(text) && SYSTEM_WORDS.test(text))) return null;
+  const language = PROSE_LANGUAGE.find(([, cue]) => cue.test(text))?.[0] ?? detectLanguage(text);
+  return { language, code: text.trim(), inline: true };
 }
 
 function isManifest(block: string): boolean {
@@ -115,8 +134,14 @@ export function parseQuestion(text: string): QuestionTarget | null {
   let workflow: string | null = null;
   if (extracted && !manifest) {
     if (/^on:/m.test(extracted.code) && /^jobs:/m.test(extracted.code)) workflow = extracted.code;
-    else code = { language: detectLanguage(extracted.code, extracted.tag), code: extracted.code };
+    else {
+      const detected = detectLanguage(extracted.code, extracted.tag);
+      // Ambiguous code falls back to the language the question itself names ("java sign-in:").
+      const hinted = detected === 'unknown' ? PROSE_LANGUAGE.find(([, cue]) => cue.test(text.replace(extracted.raw, ' ')))?.[0] : undefined;
+      code = { language: hinted ?? detected, code: extracted.code, inline: false };
+    }
   }
+  if (!extracted) code = inlineCode(text);
   // Package patterns read the prose only, so code such as `a == 1` is never looked up.
   const prose = extracted ? text.replace(extracted.raw, ' ') : text;
   const context = contextEcosystem(prose) ?? (code ? languageEcosystem[code.language] ?? null : null);
@@ -174,7 +199,8 @@ export function parseQuestion(text: string): QuestionTarget | null {
     // vendor/package without a domain is Composer's naming scheme.
     if (name.includes('/') && !name.split('/')[0]!.includes('.')) { addPackage(found, notes, 'Packagist', name.toLowerCase(), m[2]!, 'explicit'); continue; }
     if (!context && !known[name.toLowerCase()]) {
-      if (!unresolved.some((u) => u.name === name && u.version === m[2])) unresolved.push({ name, version: m[2]! });
+      const duplicate = [...found.values()].some((p) => p.target.name.toLowerCase() === name.toLowerCase() && p.target.version === m[2]);
+      if (!duplicate && !unresolved.some((u) => u.name === name && u.version === m[2])) unresolved.push({ name, version: m[2]! });
       continue;
     }
     const [ecosystem, basis] = infer(name);

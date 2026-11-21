@@ -109,6 +109,8 @@ test('paid Worker reviews sanitized agent metadata and refuses raw secret fields
 test('the legacy commitment stays byte-stable while the Salence configuration is served beside it', async () => {
   const origin = 'https://telegraph-evidence-security.truly-learning-app.workers.dev';
   assert.equal(createLegacyMinerConfiguration(origin).sha256, '4e02315d359b1ddb38b66b6756aba583e96ef52dfee7c54c25bb4dfac8415c65', 'registration 4938 commits to these exact bytes');
+  // Changing the Salence configuration breaks registration 6157's commitment: publish a new path and updateMiner instead.
+  assert.equal(createMinerConfiguration(origin).sha256, 'd491e4206df5ef21fccc31d790ef7822ff7ac2ab6517dd054aba1ea9bfe59a48', 'registration 6157 commits to these exact bytes');
   const worker = createWorker(noSource);
   const salence = await worker.fetch(new Request(`https://miner.example.com${MINER_YAML_PATH}`), env);
   const yaml = await salence.text();

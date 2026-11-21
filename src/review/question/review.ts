@@ -25,6 +25,8 @@ import { askedSentence, assertGrounded, assumedEcosystemSentence, registryEcosys
 
 const SOURCE_DEADLINE_MS = 12000;
 const UPGRADE_LOOKUP_BUDGET = 6;
+// With advisories named, the full list may use only part of the deadline so the by-identifier answer always has time.
+const LIST_BUDGET_WITH_NAMED_MS = 6000;
 
 export interface QuestionSources {
   lookup: Lookup;
@@ -45,8 +47,11 @@ type Evidence = { pages: SourcePage[]; queries: Record<string, unknown>[] };
 // A version with hundreds of advisories is answered without its full list, never failed outright. A slow list
 // is tolerated only when the question names advisories, because those can still be answered by identifier.
 async function listAdvisories(target: PackageTarget, lookup: Lookup, signal: AbortSignal, evidence: Evidence, namedAdvisories: boolean): Promise<{ listed: Finding[] | null; status: ListStatus }> {
+  // Held in a variable: a timeout signal referenced only by AbortSignal.any() can be collected before it fires.
+  const reserve = namedAdvisories ? AbortSignal.timeout(LIST_BUDGET_WITH_NAMED_MS) : null;
+  const listSignal = reserve ? AbortSignal.any([signal, reserve]) : signal;
   try {
-    const report = summarize(target, await lookup(target, signal));
+    const report = summarize(target, await lookup(target, listSignal));
     evidence.pages.push(...report.source.pages);
     evidence.queries.push({ package: target, retrieved_at: report.source.retrieved_at });
     return { listed: report.findings, status: 'complete' };
@@ -55,7 +60,7 @@ async function listAdvisories(target: PackageTarget, lookup: Lookup, signal: Abo
       evidence.queries.push({ package: target, result: 'advisory_list_exceeds_budget' });
       return { listed: null, status: 'exceeds_budget' };
     }
-    if (error instanceof ReviewError && error.code === 'source_timeout' && namedAdvisories && !signal.aborted) {
+    if (error instanceof ReviewError && error.code === 'source_timeout' && reserve && !signal.aborted) {
       evidence.queries.push({ package: target, result: 'advisory_list_timed_out' });
       return { listed: null, status: 'timed_out' };
     }
@@ -121,7 +126,8 @@ async function reviewPackages(question: QuestionTarget, sources: QuestionSources
       ? [...new Map(asked.flatMap((a) => a.status === 'affects' && a.finding ? [[a.finding.id, a.finding] as const] : [])).values()]
       : listed ?? [];
     const context = question.advisories.length ? (listed ?? []).filter((f) => !focus.some((x) => x.id === f.id)) : [];
-    results.push({ target, basis, listed, listStatus, asked, focus, context, upgrade: await findUpgrade(target, focus, sources.lookup, signal, budget) });
+    const upgrade = listStatus === 'complete' ? await findUpgrade(target, focus, sources.lookup, signal, budget) : { kind: 'not_computed' as const };
+    results.push({ target, basis, listed, listStatus, asked, focus, context, upgrade });
   }
   relevantChecks(results);
   return results;
@@ -194,19 +200,20 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
   const notes = [...question.notes];
   const reading = await readUnusualPhrasing(question, sources.models, signal);
   const resolved = await resolveEcosystems({ ...question, unresolved: [...question.unresolved, ...reading.candidates] }, sources.registry, signal, notes);
-  const target = { ...question, packages: [...question.packages, ...resolved].slice(0, MAX_QUESTION_PACKAGES) };
+  const key = (p: QuestionTarget['packages'][number]) => `${p.target.ecosystem}:${p.target.name}@${p.target.version}`;
+  const target = { ...question, packages: [...new Map([...question.packages, ...resolved].map((p) => [key(p), p])).values()].slice(0, MAX_QUESTION_PACKAGES) };
   const focused = target.advisories.length > 0 && target.packages.length > 0;
 
   const packages = await reviewPackages(target, sources, signal, evidence);
   const cves = await reviewCves(question, sources.exploitation, signal, evidence);
-  const code = question.code ? await reviewCode(question.code.code, question.code.language, sources.models) : null;
+  const code = question.code ? await reviewCode(question.code.code, question.code.language, sources.models, { inline: question.code.inline }) : null;
   const workflow = reviewWorkflow(question, notes);
 
   const findings = [...mergeFindings([...packages.flatMap((p) => p.focus), ...cves.findings]), ...(code?.findings ?? []), ...(workflow ?? [])];
   const parts = [
     ...packages.flatMap((p) => packageParts(p, focused)),
     ...(cves.context ? [cveSentence(cves.context)] : []),
-    ...(question.code && code ? [codeSentence(question.code.language, code)] : []),
+    ...(question.code && code ? [codeSentence(question.code.language, code, question.code.inline)] : []),
     ...(workflow ? [workflowSentence(workflow)] : []),
     ...notes,
     ...(!packages.length && !cves.context && !code && !question.workflow ? [NOTHING_REVIEWED] : []),

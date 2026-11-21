@@ -113,19 +113,20 @@ function codeFindingLine(f: Finding): string {
   return `line ${e.line}: ${ruleName(String(e.rule_id))} (${f.aliases[0]}). ${e.input_trace ?? ''}`.trim();
 }
 
-export function codeSentence(language: CodeLanguage, review: CodeReviewResult): string {
+export function codeSentence(language: CodeLanguage, review: CodeReviewResult, inline = false): string {
   const name = LANGUAGE_NAMES[language];
+  const subject = inline && language === 'unknown' ? 'described behaviour' : `${name} code`;
   const { model, rules, findings } = review;
   if (findings.length) {
     const basis = !model.reported ? ''
       : model.skeptic_status === 'confirmed' ? ' Each model finding is anchored to its quoted line and was confirmed by a second, independent model review.'
       : ` Model findings are anchored to their quoted lines but not confirmed, because the second review was unavailable (${failure(model.skeptic_failure)}).`;
-    return `The ${name} code has ${findings.length} issue(s): ${listed(findings, codeFindingLine)}.${basis}`;
+    return `The ${subject} has ${findings.length} issue(s): ${listed(findings, codeFindingLine)}.${basis}`;
   }
   const unparsed = rules === 'unparsed' ? ` It could not be parsed as a complete ${name} file, so the deterministic ${name} rules did not run.` : '';
   if (model.status === 'reviewed') {
     const rejected = model.rejected_by_skeptic ? ` A second, independent review rejected ${model.rejected_by_skeptic} proposed claim(s) as unsupported.` : '';
-    return `Model review found no security defect it could tie to a specific line of this ${name} code.${rejected}${unparsed} That is not proof of safety: runtime behaviour, other files and how the code is called were not seen.`;
+    return `Model review found no security defect it could tie to a specific line of this ${subject}.${rejected}${unparsed} That is not proof of safety: runtime behaviour, other files and how the code is called were not seen.`;
   }
   const modelGap = model.status === 'unavailable' ? `the model review was unavailable (${failure(model.reviewer_failure)})` : 'no model review is configured';
   if (rules === 'clean') return `The bounded ${name} rules found no eval/Function or shell-execution sink reached by dynamic input, but ${modelGap}. Other flaw classes such as SQL injection were not checked, so this is not a clean bill of health.`;

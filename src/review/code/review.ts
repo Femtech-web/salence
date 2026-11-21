@@ -20,13 +20,15 @@ export interface CodeReviewResult {
 }
 
 // Three independent layers. Models can add findings but never remove deterministic ones.
-export async function reviewCode(source: string, language: CodeLanguage, models: ModelConfig | null, deadlineMs = DEFAULT_DEADLINE_MS): Promise<CodeReviewResult> {
+// `inline` input is prose that contains code or describes a system; file-level rules do not apply to it.
+export async function reviewCode(source: string, language: CodeLanguage, models: ModelConfig | null, options: { inline?: boolean; deadlineMs?: number } = {}): Promise<CodeReviewResult> {
+  const deadlineMs = options.deadlineMs ?? DEFAULT_DEADLINE_MS;
   const code = source.slice(0, MAX_CODE_CHARS);
   const signal = AbortSignal.timeout(deadlineMs);
 
   let rules: CodeReviewResult['rules'] = 'not_applicable';
   let ruleFindings: Finding[] = [];
-  if (language === 'javascript' || language === 'typescript') {
+  if (!options.inline && (language === 'javascript' || language === 'typescript')) {
     try {
       ruleFindings = checkSource(code, language);
       rules = ruleFindings.length ? 'findings' : 'clean';

@@ -112,3 +112,13 @@ test('an unreachable advisory record leaves that advisory undetermined instead o
   const report = await review('Is demo-lib==3.10.0 affected by GHSA-8888-9999-cccc?');
   assert.match(report.summary, /^Whether GHSA-8888-9999-cccc applies to demo-lib 3\.10\.0 \(PyPI\) could not be determined/);
 });
+
+test('a slow full list still leaves the named advisory answered by identifier', async () => {
+  const listed = record('GHSA-2222-3333-4444', [], [{ introduced: '0' }, { fixed: '3.10.1' }]);
+  const slow: Lookup = async () => { throw new ReviewError('source_timeout', 'synthetic slow list', 503); };
+  const vulnLookup: VulnLookup = async () => ({ advisory: listed, page, retrieved_at: '2026-11-21T00:00:00.000Z' });
+  const report = await createReviewer(slow, { vulnLookup, exploitation: (async () => { throw new Error('not used'); }) as ExploitationLookup })('Is demo-lib==3.10.0 affected by GHSA-2222-3333-4444?');
+  assert.match(report.summary, /^Yes: GHSA-2222-3333-4444 applies to demo-lib 3\.10\.0 \(PyPI\)/);
+  assert.match(report.summary, /full advisory list for demo-lib 3\.10\.0 \(PyPI\) could not be retrieved in time/);
+  assert.equal((report.target.packages as { advisory_list: string }[])[0]!.advisory_list, 'timed_out');
+});

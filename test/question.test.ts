@@ -187,3 +187,30 @@ test('an unnamed ecosystem is resolved from the registries and the answer says w
   assert.match((await ask([], true)).summary, /tough-cookie 4\.1\.2 was not looked up: the question names no ecosystem and a registry check failed/);
   assert.match((await ask(['npm', 'PyPI'])).summary, /published on both npm and PyPI; it was checked as npm/);
 });
+
+test('inline code and described systems in prose are detected with a language hint', () => {
+  const php = parseQuestion("php guestbook prints <?= $_POST['msg'] ?> into the page. quick fix?")!;
+  assert.deepEqual([php.code?.language, php.code?.inline], ['php', true]);
+  const java = parseQuestion('java: new FileInputStream("/var/app/docs/" + request.getParameter("doc")) then streamed to the client. json.')!;
+  assert.deepEqual([java.code?.language, java.code?.inline], ['java', true]);
+  assert.equal(parseQuestion('POST /api/otp/verify checks a 6-digit code, no attempt limit, codes valid 10 min.')!.code?.inline, true);
+  const fenced = parseQuestion('Is this safe?\n```js\neval(req.query.code);\n```')!;
+  assert.equal(fenced.code?.inline, false, 'fenced code keeps the file-level rules');
+  assert.equal(parseQuestion('Is lodash 4.17.21 vulnerable?')!.code, null);
+});
+
+test('advisory excerpts and English words never become extra package lookups', () => {
+  const q = parseQuestion('Scanner flags demo-ml==2.3.0 for GHSA-2222-3333-4444. Excerpt: "affects demo-ml 2.3.0 up to but not including 2.3.1". Real?')!;
+  assert.deepEqual(q.packages.map((p) => `${p.target.name}@${p.target.version}`), ['demo-ml@2.3.0']);
+  assert.deepEqual(q.unresolved, [], 'neither the excerpt repeat nor "including 2.3.1" is a new candidate');
+});
+
+test('code without fences and described weaknesses are recognised', () => {
+  const ldap = parseQuestion('java sign-in:\n\nString filter = "(uid=" + name + ")";\nNamingEnumeration<SearchResult> r = ctx.search("dc=x", filter, c);')!;
+  assert.deepEqual([ldap.code?.language, ldap.code?.inline], ['java', false]);
+  const zip = parseQuestion('python unpack:\n\nwith zipfile.ZipFile(f) as z:\n    for m in z.namelist():\n        z.extract(m, out)')!;
+  assert.equal(zip.code?.language, 'python');
+  assert.equal(parseQuestion('our link preview fetches any user url server-side. how do we stop SSRF?')!.code?.inline, true);
+  assert.equal(parseQuestion('what does SSRF stand for?')!.code, null, 'a definition question is not a described system');
+  assert.equal(detectLanguage('def update\n  @user.update(params.require(:user).permit!)\nend'), 'ruby');
+});
