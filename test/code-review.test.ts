@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createOpenAiCompatibleChat, modelConfigFromEnv, DEFAULT_MODELS } from '../src/models/chat.js';
+import { createOpenAiCompatibleChat, modelConfigFromEnv, DEFAULT_MODELS, ModelError } from '../src/models/chat.js';
 import type { ChatModel, ChatRequest, ModelConfig } from '../src/models/chat.js';
 import { reviewCode } from '../src/review/code/review.js';
 import { anchorQuote, cleanModelText } from '../src/review/code/model-review.js';
@@ -44,12 +44,55 @@ test('quotes that are not in the code, malformed claims and rejected claims are 
   const dropped = await reviewCode(divide, 'go', invented);
   assert.equal(dropped.findings.length, 0);
   assert.deepEqual([dropped.model.dropped_unanchored, dropped.model.dropped_invalid], [1, 1]);
-  assert.equal(invented.calls.length, 1, 'no surviving claim, so no skeptic call');
+  assert.equal(invented.calls.length, 2, 'no surviving claim, so the skeptic model reviews the code independently');
+  assert.equal(invented.calls[1]!.model, 'test/skeptic');
+  assert.equal(dropped.model.second_review, 'unavailable');
   const rejected = await reviewCode(divide, 'go', scripted({ reviewer: () => ({ findings: [divideClaim] }), skeptic: () => ({ verdicts: [{ claim: 1, confirmed: false }] }) }));
   assert.equal(rejected.findings.length, 0);
   assert.equal(rejected.model.rejected_by_skeptic, 1);
   const skipped = await reviewCode(divide, 'go', scripted({ reviewer: () => ({ findings: [divideClaim] }), skeptic: () => ({ verdicts: [] }) }));
   assert.equal(skipped.findings.length, 0, 'a claim the skeptic skipped is not confirmed');
+});
+
+// The same model answers as a reviewer or as a checker depending on the system prompt it is given.
+const asReviewer = (r: ChatRequest) => r.system!.includes('senior application security reviewer');
+
+test('clean code needs a second, independent review before it is called Secure', async () => {
+  const clean = scripted({ reviewer: () => ({ findings: [] }), skeptic: (r) => asReviewer(r) ? { findings: [] } : { verdicts: [] } });
+  const result = await reviewCode(divide, 'go', clean);
+  assert.deepEqual([result.findings.length, result.model.second_review], [0, 'clean']);
+  assert.deepEqual(clean.calls.map((c) => [c.model, asReviewer(c)]), [['test/reviewer', true], ['test/skeptic', true]]);
+  const answer = await createReviewer(noLookup, { models: clean })(`Is this safe?\n\`\`\`go\n${divide}\n\`\`\``);
+  assert.equal(answer.verdict, 'Secure');
+  assert.equal(answer.summary, 'Two independent model reviews found no security defect in this Go code; runtime behaviour and other files were not seen.');
+
+  const caught = scripted({ reviewer: (r) => asReviewer(r) ? { findings: [] } : { verdicts: [{ claim: 1, confirmed: true }] }, skeptic: () => ({ findings: [divideClaim] }) });
+  const second = await reviewCode(divide, 'go', caught);
+  assert.deepEqual([second.findings.length, second.findings[0]!.confidence, second.model.second_review], [1, 'model_confirmed', 'found']);
+  assert.match(second.findings[0]!.severity_basis, /^Proposed by test\/skeptic, anchored to the quoted line, and confirmed by an independent test\/reviewer review/);
+
+  const lonely = createReviewer(noLookup, { models: scripted({ reviewer: () => ({ findings: [] }) }) });
+  const unconfirmed = await lonely(`Is this safe?\n\`\`\`go\n${divide}\n\`\`\``);
+  assert.equal(unconfirmed.verdict, null, 'one model finding nothing is not Secure');
+  assert.match(unconfirmed.explanation!, /The independent second review was unavailable \(unreachable\), so no clean result is claimed/);
+  const described = await createReviewer(noLookup, { models: clean })('Our login form locks the account after five failed attempts. Is there a brute force problem?');
+  assert.equal(described.verdict, null, 'a described system is never called Secure');
+});
+
+test('a rate-limited skeptic hands its role to the fallback model, never to the reviewer', async () => {
+  const calls: string[] = [];
+  const models: ModelConfig = { reviewer: 'test/reviewer', skeptic: 'test/skeptic', skepticFallback: 'test/fallback', guard: null, chat: async (r) => {
+    calls.push(r.model);
+    if (r.model === 'test/skeptic') throw new ModelError('rate_limited', 429);
+    return JSON.stringify({ findings: [] });
+  } };
+  const result = await reviewCode(divide, 'go', models);
+  assert.deepEqual(calls, ['test/reviewer', 'test/skeptic', 'test/fallback']);
+  assert.deepEqual([result.model.second_review, result.model.skeptic], ['clean', 'test/fallback']);
+  const strict = await reviewCode(divide, 'go', { ...models, skepticFallback: null });
+  assert.equal(strict.model.second_review, 'unavailable');
+  assert.equal(modelConfigFromEnv({ SALENCE_MODEL_API_KEY: 'k' })!.skepticFallback, DEFAULT_MODELS.skepticFallback);
+  assert.equal(modelConfigFromEnv({ SALENCE_MODEL_API_KEY: 'k', SALENCE_SKEPTIC_FALLBACK_MODEL: 'none' })!.skepticFallback, null);
 });
 
 test('model outages degrade to labelled, honest answers instead of errors', async () => {

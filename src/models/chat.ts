@@ -6,6 +6,8 @@ export interface ModelConfig {
   chat: ChatModel;
   reviewer: string;
   skeptic: string;
+  // Takes the skeptic's role when the skeptic is rate-limited; must also differ in family from the reviewer.
+  skepticFallback?: string | null;
   guard: string | null;
   // Small model that only points at package names in free text; absent means no extraction.
   reader?: string | null;
@@ -16,6 +18,7 @@ export interface ModelEnv {
   SALENCE_MODEL_BASE_URL?: string;
   SALENCE_REVIEWER_MODEL?: string;
   SALENCE_SKEPTIC_MODEL?: string;
+  SALENCE_SKEPTIC_FALLBACK_MODEL?: string;
   SALENCE_GUARD_MODEL?: string;
   SALENCE_READER_MODEL?: string;
 }
@@ -25,6 +28,7 @@ export const DEFAULT_MODELS = {
   baseUrl: 'https://api.groq.com/openai/v1',
   reviewer: 'openai/gpt-oss-120b',
   skeptic: 'qwen/qwen3.8-27b',
+  skepticFallback: 'llama-3.3-70b-versatile',
   guard: 'meta-llama/llama-prompt-guard-2-86m',
   reader: 'openai/gpt-oss-20b',
 } as const;
@@ -90,16 +94,19 @@ export function createOpenAiCompatibleChat(options: { apiKey: string; baseUrl?: 
   };
 }
 
-// No key means the deterministic layers run alone. SALENCE_GUARD_MODEL=none disables the classifier.
+// No key means the deterministic layers run alone. SALENCE_GUARD_MODEL=none disables the classifier, and
+// SALENCE_SKEPTIC_FALLBACK_MODEL=none disables the fallback.
 export function modelConfigFromEnv(env: ModelEnv, fetchImpl?: typeof fetch): ModelConfig | null {
   const apiKey = env.SALENCE_MODEL_API_KEY?.trim();
   if (!apiKey) return null;
   const guard = env.SALENCE_GUARD_MODEL?.trim() || DEFAULT_MODELS.guard;
+  const fallback = env.SALENCE_SKEPTIC_FALLBACK_MODEL?.trim() || DEFAULT_MODELS.skepticFallback;
   const baseUrl = env.SALENCE_MODEL_BASE_URL?.trim();
   return {
     chat: createOpenAiCompatibleChat({ apiKey, ...(baseUrl ? { baseUrl } : {}), ...(fetchImpl ? { fetch: fetchImpl } : {}) }),
     reviewer: env.SALENCE_REVIEWER_MODEL?.trim() || DEFAULT_MODELS.reviewer,
     skeptic: env.SALENCE_SKEPTIC_MODEL?.trim() || DEFAULT_MODELS.skeptic,
+    skepticFallback: fallback === 'none' ? null : fallback,
     guard: guard === 'none' ? null : guard,
     reader: env.SALENCE_READER_MODEL?.trim() || DEFAULT_MODELS.reader,
   };

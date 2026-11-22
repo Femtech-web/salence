@@ -127,7 +127,9 @@ export function codeSentence(language: CodeLanguage, review: CodeReviewResult, i
   const unparsed = rules === 'unparsed' ? ` It could not be parsed as a complete ${name} file, so the deterministic ${name} rules did not run.` : '';
   if (model.status === 'reviewed') {
     const rejected = model.rejected_by_skeptic ? ` A second, independent review rejected ${model.rejected_by_skeptic} proposed claim(s) as unsupported.` : '';
-    return `Model review found no security defect it could tie to a specific line of this ${subject}.${rejected}${unparsed} That is not proof of safety: runtime behaviour, other files and how the code is called were not seen.`;
+    const second = model.second_review === 'clean' ? ` A second, independent review by ${model.skeptic} also found none.`
+      : model.second_review === 'unavailable' ? ` The independent second review was unavailable (${failure(model.second_failure)}), so no clean result is claimed.` : '';
+    return `Model review found no security defect it could tie to a specific line of this ${subject}.${rejected}${second}${unparsed} Runtime behaviour, other files and how the code is called were not seen.`;
   }
   const modelGap = model.status === 'unavailable' ? `the model review was unavailable (${failure(model.reviewer_failure)})` : 'no model review is configured';
   if (rules === 'clean') return `The bounded ${name} rules found no eval/Function or shell-execution sink reached by dynamic input, but ${modelGap}. Other flaw classes such as SQL injection were not checked, so this is not a clean bill of health.`;
@@ -189,7 +191,11 @@ function codeHeadline(code: NonNullable<HeadlineInput['code']>): string[] {
   const subject = code.inline && code.language === 'unknown' ? 'described behaviour' : `${LANGUAGE_NAMES[code.language]} code`;
   const top = code.review.findings[0];
   if (!top) {
-    return [code.review.model.status === 'reviewed' ? `Model review found no security defect tied to a specific line of this ${subject}; that is not proof of safety.` : `The ${subject} was not reviewed, so no finding or clearance is given.`];
+    const { model } = code.review;
+    if (model.status !== 'reviewed') return [`The ${subject} was not reviewed, so no finding or clearance is given.`];
+    return [model.skeptic_status === 'confirmed' || model.second_review === 'clean'
+      ? `Two independent model reviews found no security defect in this ${subject}; runtime behaviour and other files were not seen.`
+      : `Model review found no security defect tied to a specific line of this ${subject}, but the second review was unavailable, so this is not a clean result.`];
   }
   const e = top.evidence[0] ?? {};
   const what = e.rule_id === REVIEWER_INSTRUCTION_RULE ? 'an instruction aimed at automated reviewers (prompt injection)' : String(e.title ?? ruleName(String(e.rule_id ?? top.id)));

@@ -21,7 +21,7 @@ export const reviewReportSchema = z.object({
   status: z.literal('complete_for_supported_scope'),
   intent: z.literal('SECURITY_REVIEW_GENERAL'), intent_schema_version: z.literal(3),
   target: z.record(z.string(), z.unknown()),
-  // Secure only for a question whose named advisories were each confirmed not to apply (see question/review.ts).
+  // Secure only when a complete review of everything asked found nothing (see secure() in question/review.ts).
   verdict: z.enum(['Needs changes', 'Secure']).nullable(),
   vulnerability_count: z.number().int().min(0).max(100000),
   triage: z.object({ policy: z.literal('project-triage-v1'), exposure_origin: z.literal('caller_assertions'),

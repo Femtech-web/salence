@@ -131,9 +131,10 @@ test('a failed upgrade lookup leaves the answer intact without a recommendation'
   assert.doesNotMatch(report.explanation!, /Upgrade to|still lists/);
 });
 
-test('a clean version says no advisory applies without issuing a Secure verdict', async () => {
+test('a version with a complete, empty advisory list is Secure, and the answer says what was checked', async () => {
   const report = await createReviewer(lookupBy({}), { exploitation: noContext })('Is fixture-package@2.0.0 vulnerable in npm?');
-  assert.equal(report.verdict, null);
+  assert.equal(report.verdict, 'Secure');
+  assert.equal(report.summary, 'OSV lists no known advisories affecting fixture-package 2.0.0 (npm).');
   assert.equal(report.vulnerability_count, 0);
   assert.match(report.explanation!, /OSV lists no known advisories affecting fixture-package 2\.0\.0 \(npm\)/);
   assert.match(report.explanation!, /does not prove it is safe/);

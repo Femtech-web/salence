@@ -40,7 +40,7 @@ export async function buildApp(options: { lookup?: Lookup; models?: ModelConfig 
   app.get('/health', async () => ({
     status: 'ok',
     service: 'salence',
-    version: '0.7.3',
+    version: '0.7.5',
     capability: 'pinned-npm-and-bounded-javascript-config-review',
     telegraph_registration: 'not_registered',
     upstream_readiness: 'not_checked',

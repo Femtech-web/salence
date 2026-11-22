@@ -194,12 +194,23 @@ function coverage(packages: PackageResult[], focused: boolean, context: Exploita
   };
 }
 
-// Secure answers the question asked, never "the package is safe": every named advisory was confirmed not to apply,
-// OSV's complete list names nothing else for the version, and nothing else in the question went unreviewed.
-function confirmedNotApplicable(packages: PackageResult[], findings: Finding[], question: QuestionTarget, notes: string[]): boolean {
-  if (findings.length || question.code || question.workflow || notes.length || !packages.length) return false;
-  return packages.every((p) => p.listStatus === 'complete' && !p.context.length && p.asked.length > 0
-    && p.asked.every((a) => a.status === 'does_not_affect' || a.status === 'not_for_package'));
+// Two independent models looked and nothing held up: either the skeptic checked and rejected every claim, or the
+// second model's own review found nothing either.
+function cleanCodeReview(code: CodeReviewResult, inline: boolean): boolean {
+  const { model } = code;
+  return !inline && !code.truncated && !code.findings.length && code.rules !== 'unparsed' && model.status === 'reviewed'
+    && (model.skeptic_status === 'confirmed' || model.second_review === 'clean');
+}
+
+// Secure means a complete review of everything the question asked found nothing. Any part that could not be fully
+// checked (an assumed ecosystem, a truncated or partly reviewed list, an undetermined alert, a model outage, a note)
+// withholds it. CVE-only questions and workflows never get Secure: KEV absence and bounded rules are not clearance.
+function secure(question: QuestionTarget, packages: PackageResult[], focused: boolean, code: CodeReviewResult | null, findings: Finding[], notes: string[]): boolean {
+  if (findings.length || notes.length || question.workflow || (!packages.length && !code)) return false;
+  if (question.cves.length && !focused) return false;
+  const packagesClean = packages.every((p) => p.listStatus === 'complete' && p.basis !== 'assumed' && !p.focus.length && !p.context.length
+    && (!focused || (p.asked.length > 0 && p.asked.every((a) => a.status === 'does_not_affect' || a.status === 'not_for_package'))));
+  return packagesClean && (!question.code || (code !== null && cleanCodeReview(code, question.code.inline)));
 }
 
 export async function reviewQuestion(question: QuestionTarget, sources: QuestionSources): Promise<ReviewReport> {
@@ -227,7 +238,7 @@ export async function reviewQuestion(question: QuestionTarget, sources: Question
     ...(!packages.length && !cves.context && !code && !question.workflow ? [NOTHING_REVIEWED] : []),
   ];
   const explanation = parts.join(' ');
-  const verdict = findings.length ? 'Needs changes' : focused && confirmedNotApplicable(packages, findings, question, notes) ? 'Secure' : null;
+  const verdict = findings.length ? 'Needs changes' : secure(question, packages, focused, code, findings, notes) ? 'Secure' : null;
   const summary = headline({ focused, packages, cves: cves.context, workflow,
     code: question.code && code ? { language: question.code.language, review: code, inline: question.code.inline } : null });
   const aliasesUsed = packages.flatMap((p) => p.asked.flatMap((a) => a.via ? [a.via] : []));

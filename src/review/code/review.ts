@@ -4,7 +4,7 @@ import type { Finding } from '../contracts.js';
 import { checkSource } from '../source-analysis.js';
 import { detectReviewerInjection } from './injection.js';
 import type { InjectionResult } from './injection.js';
-import { reviewWithModels } from './model-review.js';
+import { MAX_LINES, reviewWithModels } from './model-review.js';
 import type { ModelReviewStats } from './model-review.js';
 import type { CodeLanguage } from './language.js';
 
@@ -17,6 +17,8 @@ export interface CodeReviewResult {
   rules: 'findings' | 'clean' | 'unparsed' | 'not_applicable';
   model: ModelReviewStats;
   injection: Omit<InjectionResult, 'findings'>;
+  // Code beyond the character or line budget was not reviewed.
+  truncated: boolean;
 }
 
 // Three independent layers. Models can add findings but never remove deterministic ones.
@@ -40,5 +42,6 @@ export async function reviewCode(source: string, language: CodeLanguage, models:
 
   const [injection, model] = await Promise.all([detectReviewerInjection(code, models, signal), reviewWithModels(code, language, models, signal)]);
   const { findings: injectionFindings, ...injectionStats } = injection;
-  return { findings: [...injectionFindings, ...ruleFindings, ...model.findings], rules, model: model.stats, injection: injectionStats };
+  return { findings: [...injectionFindings, ...ruleFindings, ...model.findings], rules, model: model.stats, injection: injectionStats,
+    truncated: source.length > MAX_CODE_CHARS || code.split('\n').length > MAX_LINES };
 }

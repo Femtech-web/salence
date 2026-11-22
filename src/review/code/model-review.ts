@@ -6,7 +6,7 @@ import type { Finding } from '../contracts.js';
 import { LANGUAGE_NAMES } from './language.js';
 import type { CodeLanguage } from './language.js';
 
-const MAX_LINES = 400;
+export const MAX_LINES = 400;
 const MAX_CANDIDATES = 8;
 const ANCHOR_WINDOW = [0, -1, 1, -2, 2];
 const SEVERITIES = new Set(['critical', 'high', 'medium', 'low']);
@@ -18,8 +18,11 @@ export interface ModelReviewStats {
   reviewer: string | null;
   skeptic: string | null;
   skeptic_status: 'confirmed' | 'unavailable' | 'not_needed';
+  // When the reviewer leaves nothing for the skeptic to check, the skeptic's model reviews the code independently.
+  second_review: 'clean' | 'found' | 'unavailable' | 'not_needed';
   reviewer_failure: ModelFailure | null;
   skeptic_failure: ModelFailure | null;
+  second_failure: ModelFailure | null;
   proposed: number;
   dropped_invalid: number;
   dropped_unanchored: number;
@@ -68,61 +71,94 @@ export function anchorQuote(lines: string[], line: number, quote: string): numbe
   return ANCHOR_WINDOW.map((d) => line + d).filter((n) => n >= 1 && n <= lines.length).find((n) => squash(lines[n - 1]!).includes(needle)) ?? null;
 }
 
-function toFinding(c: Candidate, config: ModelConfig, confirmed: boolean): Finding {
+function toFinding(c: Candidate, proposer: string, confirmer: string | null): Finding {
   const severity = c.severity.toLowerCase();
   return {
-    id: `MODEL-${c.cwe}:${c.anchored_line}`, aliases: [c.cwe], kind: 'model_review', confidence: confirmed ? 'model_confirmed' : 'model_unconfirmed',
+    id: `MODEL-${c.cwe}:${c.anchored_line}`, aliases: [c.cwe], kind: 'model_review', confidence: confirmer ? 'model_confirmed' : 'model_unconfirmed',
     severity: SEVERITIES.has(severity) ? severity as Finding['severity'] : 'unknown',
-    severity_basis: confirmed
-      ? `Proposed by ${config.reviewer}, anchored to the quoted line, and confirmed by an independent ${config.skeptic} review. A review finding, not a demonstrated exploit.`
-      : `Proposed by ${config.reviewer} and anchored to the quoted line; the independent second review was unavailable, so it is not confirmed.`,
+    severity_basis: confirmer
+      ? `Proposed by ${proposer}, anchored to the quoted line, and confirmed by an independent ${confirmer} review. A review finding, not a demonstrated exploit.`
+      : `Proposed by ${proposer} and anchored to the quoted line; the independent second review was unavailable, so it is not confirmed.`,
     evidence: [{ line: c.anchored_line, quote: cleanModelText(c.quote, 160), title: cleanModelText(c.title, 80), explanation: cleanModelText(c.explanation, 300),
-      reviewer_model: config.reviewer, skeptic_model: confirmed ? config.skeptic : null, reference: `https://cwe.mitre.org/data/definitions/${c.cwe.slice(4)}.html` }],
+      reviewer_model: proposer, skeptic_model: confirmer, reference: `https://cwe.mitre.org/data/definitions/${c.cwe.slice(4)}.html` }],
     remediation: cleanModelText(c.fix, 200),
   };
 }
 
+// The skeptic's role is filled by its fallback only when the skeptic is rate-limited; `stats.skeptic` records who served.
+async function asSkeptic<T>(config: ModelConfig, stats: ModelReviewStats, call: (model: string) => Promise<T>): Promise<T> {
+  try { return await call(config.skeptic); }
+  catch (error) {
+    if (!config.skepticFallback || modelFailureReason(error) !== 'rate_limited') throw error;
+    stats.skeptic = config.skepticFallback;
+    return await call(config.skepticFallback);
+  }
+}
+
+type Proposal = { candidates: Candidate[]; proposed: number; dropped_invalid: number; dropped_unanchored: number };
+type Confirmation = { kept: Candidate[]; rejected: ModelReviewStats['rejected'] };
+
+async function propose(model: string, lines: string[], language: CodeLanguage, nonce: string, config: ModelConfig, signal: AbortSignal): Promise<Proposal> {
+  const raw = await config.chat({ model, system: reviewerSystem(nonce, LANGUAGE_NAMES[language]), user: listing(lines, nonce), json: true, maxTokens: REVIEWER_MAX_TOKENS, signal });
+  const proposed = reviewSchema.parse(JSON.parse(raw)).findings;
+  const result: Proposal = { candidates: [], proposed: proposed.length, dropped_invalid: 0, dropped_unanchored: 0 };
+  for (const item of proposed.slice(0, MAX_CANDIDATES)) {
+    const parsed = candidateSchema.safeParse(item);
+    if (!parsed.success) { result.dropped_invalid++; continue; }
+    const anchored = anchorQuote(lines, parsed.data.line, parsed.data.quote);
+    if (anchored === null) { result.dropped_unanchored++; continue; }
+    result.candidates.push({ ...parsed.data, anchored_line: anchored });
+  }
+  return result;
+}
+
+async function confirm(model: string, lines: string[], nonce: string, candidates: Candidate[], config: ModelConfig, signal: AbortSignal): Promise<Confirmation> {
+  const claims = candidates.map((c, i) => `Claim ${i + 1}: line ${c.anchored_line}, quoted code "${cleanModelText(c.quote, 160)}", ${c.cwe}: ${cleanModelText(c.title, 80)}. ${cleanModelText(c.explanation, 300)}`).join('\n');
+  const raw = await config.chat({ model, system: skepticSystem(nonce), user: `${listing(lines, nonce)}\n\n${claims}`, json: true, maxTokens: SKEPTIC_MAX_TOKENS, signal });
+  const verdicts = verdictSchema.parse(JSON.parse(raw)).verdicts;
+  // A claim the checking model skipped is not confirmed.
+  const kept = candidates.filter((_, i) => verdicts.find((v) => v.claim === i + 1)?.confirmed === true);
+  const rejected = candidates.flatMap((c, i) => kept.includes(c) ? [] : [{ line: c.anchored_line, cwe: c.cwe, title: cleanModelText(c.title, 80),
+    reason: cleanModelText(verdicts.find((v) => v.claim === i + 1)?.reason ?? 'no verdict returned for this claim', 160) }]);
+  return { kept, rejected };
+}
+
 export async function reviewWithModels(code: string, language: CodeLanguage, config: ModelConfig | null, signal: AbortSignal): Promise<{ findings: Finding[]; stats: ModelReviewStats }> {
   const stats: ModelReviewStats = { status: config ? 'unavailable' : 'not_configured', reviewer: config?.reviewer ?? null, skeptic: config?.skeptic ?? null,
-    skeptic_status: 'not_needed', reviewer_failure: null, skeptic_failure: null, proposed: 0, dropped_invalid: 0, dropped_unanchored: 0, rejected_by_skeptic: 0, reported: 0, rejected: [] };
+    skeptic_status: 'not_needed', second_review: 'not_needed', reviewer_failure: null, skeptic_failure: null, second_failure: null,
+    proposed: 0, dropped_invalid: 0, dropped_unanchored: 0, rejected_by_skeptic: 0, reported: 0, rejected: [] };
   if (!config) return { findings: [], stats };
   const lines = code.split('\n').slice(0, MAX_LINES);
   const nonce = crypto.randomUUID().replace(/-/g, '').slice(0, 16);
 
-  let candidates: Candidate[] = [];
-  try {
-    const raw = await config.chat({ model: config.reviewer, system: reviewerSystem(nonce, LANGUAGE_NAMES[language]), user: listing(lines, nonce), json: true, maxTokens: REVIEWER_MAX_TOKENS, signal });
-    const proposed = reviewSchema.parse(JSON.parse(raw)).findings;
-    stats.status = 'reviewed';
-    stats.proposed = proposed.length;
-    for (const item of proposed.slice(0, MAX_CANDIDATES)) {
-      const parsed = candidateSchema.safeParse(item);
-      if (!parsed.success) { stats.dropped_invalid++; continue; }
-      const anchored = anchorQuote(lines, parsed.data.line, parsed.data.quote);
-      if (anchored === null) { stats.dropped_unanchored++; continue; }
-      candidates.push({ ...parsed.data, anchored_line: anchored });
-    }
-  } catch (error) { return { findings: [], stats: { ...stats, status: 'unavailable', reviewer_failure: modelFailureReason(error) } }; }
+  let first: Proposal;
+  try { first = await propose(config.reviewer, lines, language, nonce, config, signal); }
+  catch (error) { return { findings: [], stats: { ...stats, status: 'unavailable', reviewer_failure: modelFailureReason(error) } }; }
+  Object.assign(stats, { status: 'reviewed', proposed: first.proposed, dropped_invalid: first.dropped_invalid, dropped_unanchored: first.dropped_unanchored });
 
-  if (candidates.length) {
+  if (first.candidates.length) {
     try {
-      const claims = candidates.map((c, i) => `Claim ${i + 1}: line ${c.anchored_line}, quoted code "${cleanModelText(c.quote, 160)}", ${c.cwe}: ${cleanModelText(c.title, 80)}. ${cleanModelText(c.explanation, 300)}`).join('\n');
-      const raw = await config.chat({ model: config.skeptic, system: skepticSystem(nonce), user: `${listing(lines, nonce)}\n\n${claims}`, json: true, maxTokens: SKEPTIC_MAX_TOKENS, signal });
-      const verdicts = verdictSchema.parse(JSON.parse(raw)).verdicts;
-      stats.skeptic_status = 'confirmed';
-      // A claim the skeptic skipped is not confirmed.
-      const kept = candidates.filter((_, i) => verdicts.find((v) => v.claim === i + 1)?.confirmed === true);
-      stats.rejected_by_skeptic = candidates.length - kept.length;
-      stats.rejected = candidates.flatMap((c, i) => kept.includes(c) ? [] : [{ line: c.anchored_line, cwe: c.cwe, title: cleanModelText(c.title, 80),
-        reason: cleanModelText(verdicts.find((v) => v.claim === i + 1)?.reason ?? 'no verdict returned for this claim', 160) }]);
-      candidates = kept;
+      const { kept, rejected } = await asSkeptic(config, stats, (model) => confirm(model, lines, nonce, first.candidates, config, signal));
+      const findings = kept.map((c) => toFinding(c, config.reviewer, stats.skeptic!));
+      return { findings, stats: { ...stats, skeptic_status: 'confirmed', rejected_by_skeptic: rejected.length, rejected, reported: findings.length } };
     } catch (error) {
-      stats.skeptic_status = 'unavailable';
-      stats.skeptic_failure = modelFailureReason(error);
+      const findings = first.candidates.map((c) => toFinding(c, config.reviewer, null));
+      return { findings, stats: { ...stats, skeptic_status: 'unavailable', skeptic_failure: modelFailureReason(error), reported: findings.length } };
     }
   }
 
-  const findings = candidates.map((c) => toFinding(c, config, stats.skeptic_status === 'confirmed'));
-  stats.reported = findings.length;
-  return { findings, stats };
+  // Nothing survived the first review, so the second model has not looked yet: it reviews independently, and anything
+  // it finds must be confirmed by the first model. A clean answer needs both to find nothing.
+  let second: Proposal;
+  try { second = await asSkeptic(config, stats, (model) => propose(model, lines, language, nonce, config, signal)); }
+  catch (error) { return { findings: [], stats: { ...stats, second_review: 'unavailable', second_failure: modelFailureReason(error) } }; }
+  if (!second.candidates.length) return { findings: [], stats: { ...stats, second_review: 'clean' } };
+  try {
+    const { kept, rejected } = await confirm(config.reviewer, lines, nonce, second.candidates, config, signal);
+    const findings = kept.map((c) => toFinding(c, stats.skeptic!, config.reviewer));
+    return { findings, stats: { ...stats, second_review: findings.length ? 'found' : 'clean', rejected_by_skeptic: rejected.length, rejected, reported: findings.length } };
+  } catch (error) {
+    const findings = second.candidates.map((c) => toFinding(c, stats.skeptic!, null));
+    return { findings, stats: { ...stats, second_review: 'found', second_failure: modelFailureReason(error), reported: findings.length } };
+  }
 }

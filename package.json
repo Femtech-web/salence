@@ -1,6 +1,6 @@
 {
   "name": "salence",
-  "version": "0.7.3",
+  "version": "0.7.5",
   "private": true,
   "type": "module",
   "description": "Salence: evidence-grounded security answers for Telegraph SECURITY_REVIEW_GENERAL",

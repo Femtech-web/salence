@@ -67,9 +67,7 @@ test('Secure is issued only when the named alert does not apply and OSV lists no
   assert.equal(report.verdict, 'Secure');
   assert.equal(report.vulnerability_count, 0);
   assert.equal(report.summary, 'No: GHSA-8888-9999-cccc does not apply to demo-lib 3.10.0 (PyPI); OSV lists it for versions before 3.9.4.');
-  for (const question of ['Is demo-lib==3.10.0 affected by GHSA-qqqq-rrrr-vvvv?', 'Is demo-lib==3.10.0 vulnerable?']) {
-    assert.equal((await sources([], [oldFix]).review(question)).verdict, null, `${question}: an unknown alert or an empty list is not Secure`);
-  }
+  assert.equal((await sources([], [oldFix]).review('Is demo-lib==3.10.0 affected by GHSA-qqqq-rrrr-vvvv?')).verdict, null, 'an alert OSV has no record of is not Secure');
 });
 
 test('a CVE whose record has no package data is answered through its aliased advisory', async () => {
