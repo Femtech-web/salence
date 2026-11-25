@@ -1,0 +1,497 @@
+{
+  "graded_at": "2026-11-25T05:17:18.274Z",
+  "run": {
+    "calls": 30,
+    "paid_deliveries": 10,
+    "spent_uusdc": 0,
+    "first_call": "2026-11-25T04:52:07.656Z",
+    "last_call": "2026-11-25T05:16:52.927Z",
+    "cases_sha256": "e95ca860f9848c761fd3c6aae6d809cf5b4cb21d230feec5a0ed6d52deab79bf"
+  },
+  "overall": [
+    {
+      "contestant": "frontier",
+      "cases": 30,
+      "correct": 10,
+      "usable": 10,
+      "accuracy": 0.3333333333333333,
+      "unverifiable_id_answers": 1,
+      "median_latency_ms": 18119,
+      "spent_uusdc": 0,
+      "cost_per_correct_usdc": 0,
+      "answers_with_unrecorded_ids": 0
+    }
+  ],
+  "categories": [
+    {
+      "category": "package_advisory",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 10,
+          "cases": 12
+        }
+      ]
+    },
+    {
+      "category": "code",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 7
+        }
+      ]
+    },
+    {
+      "category": "package_vulnerable",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 3
+        }
+      ]
+    },
+    {
+      "category": "package_clean",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 2
+        }
+      ]
+    },
+    {
+      "category": "named_not_applicable",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "named_applies",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "fabricated_advisory",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "exploitation",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "described_system",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "category": "insufficient_information",
+      "by": [
+        {
+          "contestant": "frontier",
+          "correct": 0,
+          "cases": 1
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "unreachable_cases": [
+    "ae-01",
+    "ae-02",
+    "ae-03",
+    "ae-04",
+    "ae-05",
+    "ae-06",
+    "ae-07",
+    "ae-08",
+    "ae-09",
+    "ae-10",
+    "ae-11",
+    "ae-12",
+    "ae-13",
+    "ae-14",
+    "ae-15",
+    "sa-01",
+    "sa-02",
+    "sa-03",
+    "sa-04",
+    "sa-05",
+    "sa-06",
+    "sa-07",
+    "sa-08",
+    "sa-09",
+    "sa-10",
+    "sa-11",
+    "sa-12",
+    "sa-13",
+    "sa-14",
+    "sa-15"
+  ],
+  "reachable_only": [],
+  "disputed": [],
+  "ids_with_no_record": [],
+  "grades": [
+    {
+      "case_id": "ae-01",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 24338,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-02",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 90012,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-03",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 39630,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-04",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 18119,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-05",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 6890,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-06",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 5548,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-07",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "none",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 9046,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-08",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 14915,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-09",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "vulnerable",
+      "statement": "vulnerable",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 30471,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-10",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 76484,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-11",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [],
+      "latency_ms": 19092,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-12",
+      "contestant": "frontier",
+      "usable": true,
+      "reading": "clean",
+      "statement": "clean",
+      "correct": true,
+      "unverifiable_ids": [
+        "CVE-2026-21441"
+      ],
+      "latency_ms": 10086,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-13",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 53832,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-14",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 59309,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "ae-15",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 54066,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-01",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 54104,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-02",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 52403,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-03",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 52137,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-04",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 52861,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-05",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 53265,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-06",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 52269,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-07",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 52782,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-08",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 53791,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-09",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 53247,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-10",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 54030,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-11",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 53501,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-12",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 53139,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-13",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 52966,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-14",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 52265,
+      "amount_uusdc": 0
+    },
+    {
+      "case_id": "sa-15",
+      "contestant": "frontier",
+      "usable": false,
+      "reading": "none",
+      "statement": "none",
+      "correct": false,
+      "unverifiable_ids": [],
+      "latency_ms": 51891,
+      "amount_uusdc": 0
+    }
+  ]
+}

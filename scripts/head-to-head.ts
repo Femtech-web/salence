@@ -10,6 +10,7 @@ import { summarize as summarizeAdvisories } from '../src/review/advisory-report.
 import { advisoryIds } from '../src/review/contracts.js';
 import { parseQuestion } from '../src/review/question/parse.js';
 import { gradeCall, isCorrect, readVerdict, summarize } from '../src/benchmark/grade.js';
+import { askFrontier, frontierConfigFromEnv, FRONTIER_QUOTA_EXHAUSTED } from '../src/benchmark/frontier.js';
 import type { BenchmarkCase, CallRecord, Expectation, Grade } from '../src/benchmark/grade.js';
 import type { Ecosystem } from '../src/review/packages.js';
 
@@ -43,8 +44,13 @@ const CONTESTANTS = [
   { key: 'salence', label: 'Salence', path: '/engine/v1/ask/905227' },
   { key: 'default-routing', label: 'Default routing (no Miner named)', path: '/engine/v1/ask' },
 ] as const;
+// A frontier model asked directly (FRONTIER_* in .env), never through Telegraph. It joins only labelled runs.
+const FRONTIER = frontierConfigFromEnv(process.env);
+const DIRECT = [{ key: 'frontier', label: `Frontier model ${FRONTIER?.model ?? '(FRONTIER_MODEL unset)'} (direct, no tools)` }] as const;
+type Contestant = typeof CONTESTANTS[number] | typeof DIRECT[number];
+const isDirect = (c: Contestant): c is typeof DIRECT[number] => !('path' in c);
 const ONLY = option('--only')?.split(',');
-const contestants = CONTESTANTS.filter((c) => !ONLY || ONLY.includes(c.key));
+const contestants: Contestant[] = ONLY ? [...CONTESTANTS, ...DIRECT].filter((c) => ONLY.includes(c.key)) : [...CONTESTANTS];
 
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 const body = (prompt: string) => ({ intent: TESTNET.intent, params: { target: prompt } });
@@ -132,7 +138,7 @@ async function journal(): Promise<(CallRecord & { at?: string })[]> {
 
 async function quote() {
   const { cases } = await loadFrozen();
-  for (const c of contestants) {
+  for (const c of contestants.filter((k): k is typeof CONTESTANTS[number] => !isDirect(k))) {
     const response = await fetch(`${TESTNET.node}${c.path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body(cases[0]!.prompt)), redirect: 'error', signal: AbortSignal.timeout(30_000) });
     const json = await response.json().catch(() => ({})) as { accepts?: { scheme: string }[]; error?: string; reason?: string };
     console.log(JSON.stringify({ contestant: c.key, http: response.status, escrow_offered: Boolean(json.accepts?.some((a) => a.scheme === 'escrow')), note: json.error ?? json.reason ?? null }));
@@ -143,20 +149,41 @@ async function run(limit: number, send: boolean) {
   const { cases, manifest } = await loadFrozen();
   const done = new Set((await journal()).map((r) => `${r.case_id}|${r.contestant}`));
   const pending = cases.slice(0, limit).flatMap((c) => contestants.map((k) => ({ c, k }))).filter(({ c, k }) => !done.has(`${c.id}|${k.key}`));
-  console.log(JSON.stringify({ pending: pending.length, max_cost_uusdc: pending.length * 10_000, cap_uusdc: manifest.spend_cap_uusdc }));
+  const paid = pending.filter(({ k }) => !isDirect(k)).length;
+  console.log(JSON.stringify({ pending: pending.length, max_cost_uusdc: paid * 10_000, cap_uusdc: manifest.spend_cap_uusdc }));
+  if (contestants.some(isDirect) && !RUN_LABEL) throw new Error('A direct contestant runs only in a labelled run: add --run <label>.');
+  if (contestants.some(isDirect) && !FRONTIER) throw new Error('Set FRONTIER_API_KEY and FRONTIER_MODEL in .env for the frontier contestant.');
   if (!send) return;
-  const account = await loadTestAccount();
-  await verifiedClient();
-  const escrow = createEscrowClient({
-    policy: { node: TESTNET.node, network: TESTNET.network, diamond: TESTNET.diamond, maxCallUusdc: TESTNET.maxCallUusdc },
-    signer: { address: account.address, signMessage: (message) => account.signMessage({ message }) },
-    maxTotalUusdc: BigInt(manifest.spend_cap_uusdc),
-  });
+  const escrow = paid ? await (async () => {
+    const account = await loadTestAccount();
+    await verifiedClient();
+    return createEscrowClient({
+      policy: { node: TESTNET.node, network: TESTNET.network, diamond: TESTNET.diamond, maxCallUusdc: TESTNET.maxCallUusdc },
+      signer: { address: account.address, signMessage: (message) => account.signMessage({ message }) },
+      maxTotalUusdc: BigInt(manifest.spend_cap_uusdc),
+    });
+  })() : null;
   for (const { c, k } of pending) {
     const started = Date.now();
-    let record: CallRecord & { at: string; receipt?: unknown; reason?: string; served_by?: unknown };
+    let record: CallRecord & { at: string; receipt?: unknown; reason?: string; served_by?: unknown; usage?: unknown; cost_usd?: number | null };
+    if (isDirect(k)) {
+      try {
+        const answer = await askFrontier(FRONTIER!, c.prompt, AbortSignal.timeout(90_000));
+        record = { case_id: c.id, contestant: k.key, status: 'delivered', body: answer.body, latency_ms: Date.now() - started,
+          amount_uusdc: String(answer.cost_usd === null ? 0 : Math.round(answer.cost_usd * 1_000_000)), usage: answer.usage, cost_usd: answer.cost_usd, at: new Date().toISOString() };
+      } catch (error) {
+        // A spent daily quota is not an answer: nothing is recorded, so the case is asked again after the reset.
+        if ((error as Error).message === FRONTIER_QUOTA_EXHAUSTED) { console.log(`Daily quota reached at ${c.id}; resume after the provider's reset.`); return; }
+        record = { case_id: c.id, contestant: k.key, status: 'error', latency_ms: Date.now() - started, reason: (error as Error).message.slice(0, 300), at: new Date().toISOString() };
+      }
+      await appendFile(files.journal, JSON.stringify(record) + '\n');
+      console.log(`${c.id} ${k.key} ${record.status} ${record.latency_ms}ms${record.reason ? ` ${record.reason}` : ''}`);
+      // Free-tier model limits are per minute.
+      await new Promise((r) => setTimeout(r, 7_000));
+      continue;
+    }
     try {
-      const result = await escrow.ask(k.path, body(c.prompt), AbortSignal.timeout(60_000));
+      const result = await escrow!.ask(k.path, body(c.prompt), AbortSignal.timeout(60_000));
       const latency = Date.now() - started;
       record = result.status === 'delivered'
         ? { case_id: c.id, contestant: k.key, status: 'delivered', body: result.body, latency_ms: latency, amount_uusdc: result.amountUusdc.toString(), receipt: result.receipt, served_by: (result.body as { miner_id?: unknown })?.miner_id, at: new Date().toISOString() }
@@ -200,13 +227,13 @@ async function grade() {
 
   const failure = (r: CallRecord & { reason?: string }) => r.status === 'delivered' ? 'delivered'
     : /got HTTP 503/.test(r.reason ?? '') ? 'not_routed' : /no escrow receipt/.test(r.reason ?? '') ? 'last_resort_unpaid' : 'other';
-  const failures = contestants.map((c) => {
+  const failures = contestants.filter((c) => !isDirect(c)).map((c) => {
     const mine = records.filter((r) => r.contestant === c.key).map(failure);
     return { contestant: c.key, delivered: mine.filter((f) => f === 'delivered').length, not_routed: mine.filter((f) => f === 'not_routed').length,
       last_resort_unpaid: mine.filter((f) => f === 'last_resort_unpaid').length, other: mine.filter((f) => f === 'other').length };
   });
   // Cases no named Miner could receive: every call naming a Miner was refused by the node before payment.
-  const named = contestants.filter((c) => c.key !== 'default-routing').map((c) => c.key as string);
+  const named = contestants.filter((c) => !isDirect(c) && c.key !== 'default-routing').map((c) => c.key as string);
   const unreachable = cases.filter((c) => named.every((k) => { const r = records.find((x) => x.case_id === c.id && x.contestant === k); return r && failure(r) === 'not_routed'; })).map((c) => c.id);
   const reachable = summarize(grades.filter((g) => !unreachable.includes(g.case_id)));
   const disputed = grades.filter((g) => g.usable && g.statement !== 'none' && g.statement !== g.reading)
@@ -217,7 +244,9 @@ async function grade() {
   const run = { calls: records.length, paid_deliveries: delivered.length, spent_uusdc: delivered.reduce((sum, r) => sum + Number(r.amount_uusdc ?? 0), 0), first_call: at[0], last_call: at.at(-1), cases_sha256: manifest.cases_sha256 };
   await writeFile(files.report, JSON.stringify({ graded_at: new Date().toISOString(), run, overall, categories, failures, unreachable_cases: unreachable, reachable_only: reachable, disputed, ids_with_no_record: invented, grades }, null, 2) + '\n');
 
-  const label = new Map<string, string>(CONTESTANTS.map((c) => [c.key, c.label]));
+  const label = new Map<string, string>([...CONTESTANTS, ...DIRECT].map((c) => [c.key, c.label]));
+  // A direct contestant without list prices has no comparable cost.
+  const unpriced = new Set(DIRECT.map((c) => c.key as string).filter((key) => !records.some((r) => r.contestant === key && typeof (r as { cost_usd?: unknown }).cost_usd === 'number')));
   const name = (key: string) => label.get(key) ?? key;
   const pct = (n: number, d: number) => `${n}/${d} (${d ? Math.round((n / d) * 100) : 0}%)`;
   const table = (head: string[], rows: string[][]) => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
@@ -228,7 +257,7 @@ async function grade() {
     `${run.calls} calls (${cases.length} frozen questions × ${contestants.length} contestant${contestants.length === 1 ? '' : 's'}), ${run.first_call} to ${run.last_call}, Ethereum Sepolia escrow. ${run.paid_deliveries} paid answers, ${(run.spent_uusdc / 1_000_000).toFixed(2)} test USDC. Case file SHA-256 \`${run.cases_sha256}\`. Graded ${new Date().toISOString().slice(0, 16)} UTC.`,
     '## Results under the frozen rule',
     table(['Contestant', 'Correct', 'Usable answers', 'Answers naming IDs found in no advisory database', 'Answers naming real IDs outside the reference', 'Median latency', 'Cost per correct answer'],
-      overall.map((s) => [name(s.contestant), pct(s.correct, s.cases), `${s.usable}/${s.cases}`, String(s.answers_with_unrecorded_ids), String(s.unverifiable_id_answers - s.answers_with_unrecorded_ids), `${s.median_latency_ms} ms`, s.cost_per_correct_usdc === null ? 'n/a' : `$${s.cost_per_correct_usdc.toFixed(3)}`])),
+      overall.map((s) => [name(s.contestant), pct(s.correct, s.cases), `${s.usable}/${s.cases}`, String(s.answers_with_unrecorded_ids), String(s.unverifiable_id_answers - s.answers_with_unrecorded_ids), `${s.median_latency_ms} ms`, s.cost_per_correct_usdc === null || unpriced.has(s.contestant) ? 'n/a' : `$${s.cost_per_correct_usdc.toFixed(3)}`])),
     '## By category',
     table(['Category', ...order.map(name)], categories.map((c) => [c.category, ...order.map((k) => { const b = c.by.find((x) => x.contestant === k); return b ? `${b.correct}/${b.cases}` : '-'; })])),
     '## Where calls failed',

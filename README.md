@@ -9,7 +9,7 @@
 [Try it](#try-it) · [Head-to-head results](benchmark/head-to-head/README.md) · [Live health](https://telegraph-evidence-security.truly-learning-app.workers.dev/health) · [Miner config](https://telegraph-evidence-security.truly-learning-app.workers.dev/salence.yaml) · [Telegraph docs](https://anjoman.ai/docs)
 
 ![Version](https://img.shields.io/badge/version-0.7.5-4b7bec)
-![Tests](https://img.shields.io/badge/tests-156%20passing-2e9e6b)
+![Tests](https://img.shields.io/badge/tests-159%20passing-2e9e6b)
 ![Telegraph](https://img.shields.io/badge/Telegraph-registration%206157%20·%20routing%20905227-6b4fbb)
 ![Sources](https://img.shields.io/badge/sources-OSV%20·%20CISA%20KEV%20·%20FIRST%20EPSS-555)
 
@@ -133,7 +133,7 @@ Models are reached through any OpenAI-compatible endpoint: reviewer `openai/gpt-
 | Failures are labelled | A model outage, rate limit or source timeout produces a labelled partial answer, never a clearance |
 | Summaries survive Telegraph | The summary is held to two sentences; longer summaries made Telegraph's shaping empty the verdict, issues and summary fields |
 
-156 tests cover parsing, focus checks, upgrade search, code review, the wire format, escrow signing, grading and the Worker. `npm run check` runs typecheck, tests and build.
+159 tests cover parsing, focus checks, upgrade search, code review, the wire format, escrow signing, grading and the Worker. `npm run check` runs typecheck, tests and build.
 
 ## On Telegraph
 
@@ -164,7 +164,7 @@ Node 22 LTS (`.nvmrc`):
 ```bash
 npm ci
 cp .env.example .env        # optional: add SALENCE_MODEL_API_KEY for the model layers
-npm run check               # typecheck, 156 tests, build
+npm run check               # typecheck, 159 tests, build
 npm start                   # http://127.0.0.1:3101/review
 ```
 
@@ -178,7 +178,7 @@ npm run worker:deploy
 | Command | What it does |
 | --- | --- |
 | `npm run h2h -- grade` | Re-grades the published head-to-head from its journal, without paying |
-| `npm run h2h -- run [--run <label>] [--only <keys>] --send` | Runs the frozen questions through Telegraph escrow, resumable, capped at 2.5 test USDC |
+| `npm run h2h -- run [--run <label>] [--only <keys>] --send` | Runs the frozen questions through Telegraph escrow, resumable, capped at 2.5 test USDC. `--only frontier` asks a frontier model directly instead (`FRONTIER_*` in `.env`) |
 | `npm run escrow -- status \| fund <uusdc> \| ask "<question>"` | Escrow balance, deposit and a single paid ask; dry-run unless `--send` |
 | `npm run miner:update` | Dry-runs `updateMiner` for a new configuration path; `--send` submits it |
 | `npm run evidence:signal -- <purchase.json>` | Recomputes a paid report against its on-chain signal commitment |
@@ -196,7 +196,7 @@ src/
   telegraph/         Miner configuration, escrow, testnet policy
   benchmark/         head-to-head grader
   worker.ts, http/   Cloudflare Worker and Node servers
-test/                156 tests
+test/                159 tests
 benchmark/
   head-to-head/      frozen cases, manifest, raw results, reports
 scripts/             operator commands (escrow, head-to-head, Miner update, checks)

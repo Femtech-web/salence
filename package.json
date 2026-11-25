@@ -28,7 +28,7 @@
     "miner:registration": "node --import tsx scripts/miner-registration.ts",
     "miner:update": "node --import tsx scripts/update-miner.ts",
     "escrow": "node --import tsx scripts/escrow.ts",
-    "h2h": "node --import tsx scripts/head-to-head.ts",
+    "h2h": "node --env-file-if-exists=.env --import tsx scripts/head-to-head.ts",
     "evidence:signal": "node --import tsx scripts/signal-evidence.ts",
     "benchmark": "node --import tsx scripts/benchmark.ts",
     "worker:load": "node --import tsx scripts/worker-load.ts",
