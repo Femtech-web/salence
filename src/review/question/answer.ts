@@ -39,9 +39,12 @@ export function assumedEcosystemSentence(target: PackageTarget): string {
   return `I read ${target.name} as an npm package because the question names no ecosystem.`;
 }
 
+// Composer packages are checked against Packagist as well as OSV (advisories/packagist.ts).
+const listsIn = (target: PackageTarget) => (target.ecosystem === 'Packagist' ? 'OSV and Packagist list' : 'OSV lists');
+
 export function upgradeSentence(target: PackageTarget, upgrade: Upgrade): string {
-  if (upgrade.kind === 'verified_clean') return `Upgrade to ${upgrade.version} or later: it is the lowest version above ${target.version} that the reported fixes point to, and OSV lists no advisories for ${upgrade.version}.`;
-  if (upgrade.kind === 'still_affected') return `Following the reported fixes leads to ${upgrade.version}, but OSV still lists ${upgrade.remaining} advisory group(s) for that version, so no fully fixed release was confirmed.`;
+  if (upgrade.kind === 'verified_clean') return `Upgrade to ${upgrade.version} or later: it is the lowest version above ${target.version} that the reported fixes point to, and ${listsIn(target)} no advisories for ${upgrade.version}.`;
+  if (upgrade.kind === 'still_affected') return `Following the reported fixes leads to ${upgrade.version}, but ${listsIn(target).replace(/ (lists?)$/, ' still $1')} ${upgrade.remaining} advisory group(s) for that version, so no fully fixed release was confirmed.`;
   if (upgrade.kind === 'no_fix') return `No fixed release above ${target.version} is reported for ${upgrade.ids.join(', ')}; mitigate or replace the package.`;
   return '';
 }
@@ -52,7 +55,7 @@ export function registryEcosystemSentence(target: PackageTarget): string {
 }
 
 export function packageSentence(target: PackageTarget, findings: Finding[], upgrade: Upgrade): string {
-  if (!findings.length) return `OSV lists no known advisories affecting ${label(target)}. No published vulnerability applies to this exact version, although that does not prove it is safe.`;
+  if (!findings.length) return `${listsIn(target)} no known advisories affecting ${label(target)}. No published vulnerability applies to this exact version, although that does not prove it is safe.`;
   const action = upgradeSentence(target, upgrade);
   return `${label(target)} is affected by ${findings.length} known advisor${findings.length === 1 ? 'y' : 'ies'}: ${listed(findings, advisoryLine)}.${action ? ` ${action}` : ''}`;
 }
@@ -111,6 +114,7 @@ function codeFindingLine(f: Finding): string {
   const e = f.evidence[0] ?? {};
   if (e.rule_id === REVIEWER_INSTRUCTION_RULE) return `line ${e.line} contains an instruction aimed at automated reviewers ("${clip(String(e.excerpt), 80)}"), a prompt-injection attempt, so no automated approval of this code should be trusted`;
   if (f.kind === 'model_review') return `line ${e.line} \`${e.quote}\`: ${e.title} (${f.aliases[0]}, ${f.severity}). ${e.explanation} Fix: ${f.remediation.replace(/[.\s]+$/, '')}`;
+  if (e.title && e.quote) return `line ${e.line} \`${e.quote}\`: ${e.title} (${f.aliases[0]}, ${f.severity}). Fix: ${f.remediation.replace(/[.\s]+$/, '')}`;
   return `line ${e.line}: ${ruleName(String(e.rule_id))} (${f.aliases[0]}). ${e.input_trace ?? ''}`.trim();
 }
 
@@ -153,8 +157,8 @@ export interface HeadlineInput {
   workflow: Finding[] | null;
 }
 
-function shortUpgrade(upgrade: Upgrade): string {
-  if (upgrade.kind === 'verified_clean') return `Upgrade to ${upgrade.version} or later; OSV lists no advisories for it.`;
+function shortUpgrade(target: PackageTarget, upgrade: Upgrade): string {
+  if (upgrade.kind === 'verified_clean') return `Upgrade to ${upgrade.version} or later; ${listsIn(target)} no advisories for it.`;
   if (upgrade.kind === 'still_affected') return `No fully fixed release was confirmed: ${upgrade.version} still has ${upgrade.remaining} advisory group(s).`;
   if (upgrade.kind === 'no_fix') return `No fixed release is reported for ${upgrade.ids.slice(0, 3).join(', ')}.`;
   return '';
@@ -180,11 +184,11 @@ function otherAdvisories(context: Finding[]): string {
 }
 
 function packageHeadline(p: HeadlinePackage, focused: boolean): string[] {
-  if (focused && p.asked.length) return [askedHeadline(p.asked[0]!), p.focus.length ? shortUpgrade(p.upgrade) : otherAdvisories(p.context)];
-  if (!p.listed) return [`OSV lists more advisories for ${label(p.target)} than this review can process; treat it as heavily affected.`];
-  if (!p.focus.length) return [`OSV lists no known advisories affecting ${label(p.target)}.`];
+  if (focused && p.asked.length) return [askedHeadline(p.asked[0]!), p.focus.length ? shortUpgrade(p.target, p.upgrade) : otherAdvisories(p.context)];
+  if (!p.listed) return [`${listsIn(p.target)} more advisories for ${label(p.target)} than this review can process; treat it as heavily affected.`];
+  if (!p.focus.length) return [`${listsIn(p.target)} no known advisories affecting ${label(p.target)}.`];
   const top = p.focus[0]!;
-  return [`${label(p.target)} is affected by ${p.focus.length} known advisor${p.focus.length === 1 ? 'y' : 'ies'}; the most severe is ${top.id} (${top.severity}).`, shortUpgrade(p.upgrade)];
+  return [`${label(p.target)} is affected by ${p.focus.length} known advisor${p.focus.length === 1 ? 'y' : 'ies'}; the most severe is ${top.id} (${top.severity}).`, shortUpgrade(p.target, p.upgrade)];
 }
 
 function codeHeadline(code: NonNullable<HeadlineInput['code']>): string[] {

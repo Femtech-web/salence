@@ -1,8 +1,10 @@
 import type { ModelConfig } from '../../models/chat.js';
 import { ReviewError } from '../../errors.js';
+import { severityRank } from '../contracts.js';
 import type { Finding } from '../contracts.js';
 import { checkSource } from '../source-analysis.js';
 import { detectReviewerInjection } from './injection.js';
+import { checkMisconfigurations, sameWeakness } from './misconfig.js';
 import type { InjectionResult } from './injection.js';
 import { MAX_LINES, reviewWithModels } from './model-review.js';
 import type { ModelReviewStats } from './model-review.js';
@@ -40,8 +42,11 @@ export async function reviewCode(source: string, language: CodeLanguage, models:
     }
   }
 
+  const settings = checkMisconfigurations(code);
   const [injection, model] = await Promise.all([detectReviewerInjection(code, models, signal), reviewWithModels(code, language, models, signal)]);
   const { findings: injectionFindings, ...injectionStats } = injection;
-  return { findings: [...injectionFindings, ...ruleFindings, ...model.findings], rules, model: model.stats, injection: injectionStats,
+  // A model claim restating a rule finding (same weakness, same line) is not a second issue.
+  const modelFindings = model.findings.filter((m) => !settings.some((s) => sameWeakness(s.aliases[0]!, m.aliases[0]!) && Math.abs(Number(s.evidence[0]!.line) - Number(m.evidence[0]!.line)) <= 2));
+  return { findings: [...injectionFindings, ...ruleFindings, ...[...settings, ...modelFindings].sort((a, b) => severityRank[b.severity] - severityRank[a.severity])], rules, model: model.stats, injection: injectionStats,
     truncated: source.length > MAX_CODE_CHARS || code.split('\n').length > MAX_LINES };
 }

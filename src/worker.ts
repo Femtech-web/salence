@@ -1,5 +1,6 @@
 import './worker-validation.js';
 import { createOsvLookup } from './advisories/osv.js';
+import { withPackagist } from './advisories/packagist.js';
 import type { Lookup } from './advisories/osv.js';
 import { createReviewer } from './review/review.js';
 import { toWire } from './review/wire.js';
@@ -55,7 +56,7 @@ async function readBody(request: Request): Promise<string> {
 }
 
 // Both transports use the same reviewer. No Fastify server or wallet SDK is bundled into Workers.
-export function createWorker(lookup: Lookup = createOsvLookup({ maxPages: 3, maxResponseBytes: 1_500_000, maxAdvisories: 300 }), options: { models?: ModelConfig | null } = {}) {
+export function createWorker(lookup: Lookup = withPackagist(createOsvLookup({ maxPages: 3, maxResponseBytes: 1_500_000, maxAdvisories: 300 })), options: { models?: ModelConfig | null } = {}) {
   // Secrets arrive with the first request, so the reviewer is built then and reused by the isolate.
   let review: Reviewer | undefined;
   const reviewerFor = (env: WorkerEnv) => review ??= createReviewer(lookup, { models: options.models !== undefined ? options.models : modelConfigFromEnv(env) });
@@ -63,7 +64,7 @@ export function createWorker(lookup: Lookup = createOsvLookup({ maxPages: 3, max
   return {
     async fetch(request: Request, env: WorkerEnv): Promise<Response> {
       const path = new URL(request.url).pathname;
-      if (request.method === 'GET' && path === '/health') return json({ status: 'ok', service: 'salence', version: '0.7.5', code_review: env.SALENCE_MODEL_API_KEY ? 'rules_and_models' : 'rules_only', telegraph_registration: env.MINER_REGISTRATION_ID ? 'registered_onchain' : 'not_registered', telegraph_registration_id: env.MINER_REGISTRATION_ID ?? null, telegraph_activation: 'not_checked', upstream_readiness: 'not_checked' });
+      if (request.method === 'GET' && path === '/health') return json({ status: 'ok', service: 'salence', version: '0.7.7', code_review: env.SALENCE_MODEL_API_KEY ? 'rules_and_models' : 'rules_only', telegraph_registration: env.MINER_REGISTRATION_ID ? 'registered_onchain' : 'not_registered', telegraph_registration_id: env.MINER_REGISTRATION_ID ?? null, telegraph_activation: 'not_checked', upstream_readiness: 'not_checked' });
       const configure = Object.hasOwn(CONFIGURATIONS, path) ? CONFIGURATIONS[path] : undefined;
       if (request.method === 'GET' && configure) {
         if (!env.MINER_PUBLIC_URL) return failure(503, 'configuration_pending', 'Public origin has not been configured.');

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createOpenAiCompatibleChat, modelConfigFromEnv, DEFAULT_MODELS, ModelError } from '../src/models/chat.js';
 import type { ChatModel, ChatRequest, ModelConfig } from '../src/models/chat.js';
 import { reviewCode } from '../src/review/code/review.js';
+import { checkMisconfigurations } from '../src/review/code/misconfig.js';
 import { anchorQuote, cleanModelText } from '../src/review/code/model-review.js';
 import { findReviewerInstructions } from '../src/review/code/injection.js';
 import { createReviewer } from '../src/review/review.js';
@@ -216,4 +217,38 @@ test('code written inside prose is reviewed whole, with claims anchored to its e
   assert.equal(answer.verdict, 'Needs changes');
   assert.match(answer.explanation!, /^The PHP code has 1 issue\(s\): line 1 `<\?= \$_POST\['msg'\] \?>`: Stored XSS in guestbook \(CWE-79, high\)/);
   assert.equal((answer.target.code_review as { rules: string }).rules, 'not_applicable', 'a sentence is not a file, so file-level rules do not run');
+});
+
+test('well-known insecure settings are found in any language, and in prose that quotes them', async () => {
+  const ids = (text: string) => checkMisconfigurations(text).map((f) => String(f.evidence[0]!.rule_id));
+  assert.deepEqual(ids("app.config['SECRET_KEY'] = 'dev'\napp.run(debug=True, host='0.0.0.0')"), ['CFG-DEBUG-EXPOSED']);
+  assert.deepEqual(ids('if __name__ == "__main__":\n    app.run(debug=True)'), ['CFG-DEBUG-ON']);
+  assert.deepEqual(ids('Is it secure to call requests.get(url, verify=False) in production?'), ['CFG-TLS-VERIFY-OFF']);
+  assert.deepEqual(ids("payload = jwt.decode(token, verify=False)"), ['CFG-JWT-UNVERIFIED'], 'a JWT flag is not a TLS setting');
+  assert.deepEqual(ids('{"Effect": "Allow", "Principal": "*", "Action": "s3:GetObject"}'), ['CFG-PUBLIC-PRINCIPAL']);
+  assert.deepEqual(ids("ingress: port 22 from 0.0.0.0/0"), ['CFG-OPEN-ADMIN-PORT']);
+  assert.deepEqual(ids("ingress: port 443 from 0.0.0.0/0"), [], 'a public web port is normal');
+  assert.deepEqual(ids("res.setHeader('Access-Control-Allow-Origin', '*')"), [], 'a wildcard origin without credentials is not flagged');
+  assert.deepEqual(ids("app.use(cors({ origin: '*', credentials: true }))"), ['CFG-CORS-CREDENTIALS']);
+  assert.deepEqual(ids('tls := &tls.Config{InsecureSkipVerify: true}'), ['CFG-TLS-VERIFY-OFF']);
+  assert.deepEqual(ids('verify = True\nDEBUG = False'), []);
+});
+
+test('a rule finding leads the answer, and a model claim restating it is not counted twice', async () => {
+  const code = "import requests\nr = requests.get(url, verify=False)\nprint(r.text)";
+  const restated = { line: 2, quote: 'requests.get(url, verify=False)', cwe: 'CWE-295', severity: 'high', title: 'Certificate checks off', explanation: 'Any certificate is accepted.', fix: 'Remove verify=False.' };
+  const review = await reviewCode(code, 'python', scripted({ reviewer: () => ({ findings: [restated] }), skeptic: () => ({ verdicts: [{ claim: 1, confirmed: true }] }) }));
+  assert.deepEqual(review.findings.map((f) => f.id), ['CFG-TLS-VERIFY-OFF:2']);
+  const related = { ...restated, cwe: 'CWE-297', title: 'Hostname not checked' };
+  const again = await reviewCode(code, 'python', scripted({ reviewer: () => ({ findings: [related] }), skeptic: () => ({ verdicts: [{ claim: 1, confirmed: true }] }) }));
+  assert.deepEqual(again.findings.map((f) => f.id), ['CFG-TLS-VERIFY-OFF:2'], 'a related weakness class on the same line is the same issue');
+  const offline = await reviewCode(code, 'python', null);
+  assert.deepEqual(offline.findings.map((f) => f.id), ['CFG-TLS-VERIFY-OFF:2'], 'the rule needs no model');
+});
+
+test('a question that describes an insecure setting in words is reviewed instead of answered with nothing', async () => {
+  const question = 'Our S3 bucket policy allows s3:GetObject for Principal * on the backups bucket. Is that a security issue?';
+  const answer = await createReviewer(noLookup, { models: null })(question);
+  assert.equal(answer.verdict, 'Needs changes');
+  assert.match(answer.summary, /resource policy grants access to everyone \(CWE-732, high\)/);
 });

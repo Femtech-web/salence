@@ -35,6 +35,18 @@ const kevListed: ExploitationLookup = async (cves) => ({
 });
 const noContext: ExploitationLookup = async () => { throw new Error('exploitation context must not be called'); };
 
+test('registry prefixes and Composer names are read as exact packages', () => {
+  const pick = (text: string) => parseQuestion(text)!.packages.map((p) => [p.target.ecosystem, p.target.name, p.target.version]);
+  assert.deepEqual(pick('symfony/http-kernel@4.4.0'), [['Packagist', 'symfony/http-kernel', '4.4.0']]);
+  assert.deepEqual(pick('composer:Symfony/Http-Kernel@4.4.0'), [['Packagist', 'symfony/http-kernel', '4.4.0']]);
+  assert.deepEqual(pick('packagist:guzzlehttp/guzzle@6.5.0'), [['Packagist', 'guzzlehttp/guzzle', '6.5.0']]);
+  assert.deepEqual(pick('pypi:Django@3.2.0'), [['PyPI', 'django', '3.2.0']]);
+  assert.deepEqual(pick('maven:org.apache.logging.log4j:log4j-core@2.14.1'), [['Maven', 'org.apache.logging.log4j:log4j-core', '2.14.1']]);
+  assert.deepEqual(pick('gem:rack@2.0.1'), [['RubyGems', 'rack', '2.0.1']]);
+  assert.deepEqual(pick('go:golang.org/x/text@v0.3.5'), [['Go', 'golang.org/x/text', 'v0.3.5']]);
+  assert.deepEqual(pick('Is @babel/traverse@7.22.0 safe?'), [['npm', '@babel/traverse', '7.22.0']], 'a scoped npm name is not a Composer name');
+});
+
 test('package versions are read from the ways people actually ask', () => {
   const pick = (text: string) => parseQuestion(text)!.packages.map((p) => [p.target.ecosystem, p.target.name, p.target.version, p.basis]);
   assert.deepEqual(pick('Is lodash 4.17.15 vulnerable?'), [['npm', 'lodash', '4.17.15', 'known_package']]);

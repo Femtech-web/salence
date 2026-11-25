@@ -54,7 +54,7 @@ export function summarize(target: PackageTarget, result: AdvisoryLookup) {
       evidence: group.map((a) => ({
         package: target,
         advisory_id: a.id,
-        advisory_url: `https://osv.dev/vulnerability/${encodeURIComponent(a.id)}`,
+        advisory_url: a.id.startsWith('PKSA-') ? `https://packagist.org/security-advisories/${encodeURIComponent(a.id)}` : `https://osv.dev/vulnerability/${encodeURIComponent(a.id)}`,
         modified: a.modified,
         summary: a.summary?.slice(0, 2000) ?? null,
         cwe_ids: a.database_specific?.cwe_ids ?? [],

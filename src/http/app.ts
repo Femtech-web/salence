@@ -2,6 +2,7 @@ import Fastify from 'fastify';
 import rateLimit from '@fastify/rate-limit';
 import { ReviewError } from '../errors.js';
 import { createOsvLookup } from '../advisories/osv.js';
+import { withPackagist } from '../advisories/packagist.js';
 import type { Lookup } from '../advisories/osv.js';
 import { createReviewer } from '../review/review.js';
 import { toWire } from '../review/wire.js';
@@ -16,7 +17,7 @@ export async function buildApp(options: { lookup?: Lookup; models?: ModelConfig 
     connectionTimeout: 15_000,
     ajv: { customOptions: { coerceTypes: false, removeAdditional: false, useDefaults: false } },
   });
-  const review = createReviewer(options.lookup ?? createOsvLookup(), { models: options.models ?? null });
+  const review = createReviewer(options.lookup ?? withPackagist(createOsvLookup()), { models: options.models ?? null });
   let inFlight = 0;
   await app.register(rateLimit, { global: false, max: options.rateLimitMax ?? 30, timeWindow: 60_000, cache: 5000 });
 
@@ -40,7 +41,7 @@ export async function buildApp(options: { lookup?: Lookup; models?: ModelConfig 
   app.get('/health', async () => ({
     status: 'ok',
     service: 'salence',
-    version: '0.7.5',
+    version: '0.7.7',
     capability: 'pinned-npm-and-bounded-javascript-config-review',
     telegraph_registration: 'not_registered',
     upstream_readiness: 'not_checked',

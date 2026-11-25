@@ -8,7 +8,7 @@
 
 [Try it](#try-it) · [Head-to-head results](benchmark/head-to-head/README.md) · [Live health](https://telegraph-evidence-security.truly-learning-app.workers.dev/health) · [Miner config](https://telegraph-evidence-security.truly-learning-app.workers.dev/salence.yaml) · [Telegraph docs](https://anjoman.ai/docs)
 
-![Version](https://img.shields.io/badge/version-0.7.5-4b7bec)
+![Version](https://img.shields.io/badge/version-0.7.7-4b7bec)
 ![Tests](https://img.shields.io/badge/tests-159%20passing-2e9e6b)
 ![Telegraph](https://img.shields.io/badge/Telegraph-registration%206157%20·%20routing%20905227-6b4fbb)
 ![Sources](https://img.shields.io/badge/sources-OSV%20·%20CISA%20KEV%20·%20FIRST%20EPSS-555)

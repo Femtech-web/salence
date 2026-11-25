@@ -3,6 +3,7 @@ import { valid } from 'semver';
 import { packageSchema } from '../packages.js';
 import type { Ecosystem, PackageTarget } from '../packages.js';
 import { detectLanguage } from '../code/language.js';
+import { checkMisconfigurations } from '../code/misconfig.js';
 import type { CodeLanguage } from '../code/language.js';
 import { advisoryIds } from '../contracts.js';
 
@@ -55,6 +56,8 @@ const stopwords = new Set(['python', 'node', 'nodejs', 'node.js', 'java', 'go', 
   'ubuntu', 'debian', 'windows', 'macos', 'linux', 'android', 'ios', 'chrome', 'firefox', 'kernel', 'openssl', 'tls', 'ssl', 'http', 'https', 'cve', 'cvss', 'iso', 'ipv4', 'ipv6', 'epss', 'kev', 'pypi', 'crates', 'gem', 'gems']);
 
 const purlTypes: Record<string, Ecosystem> = { npm: 'npm', pypi: 'PyPI', maven: 'Maven', golang: 'Go', cargo: 'crates.io', nuget: 'NuGet', gem: 'RubyGems', composer: 'Packagist' };
+// Registry prefixes people and agents write in front of a package, as in `composer:vendor/package@1.2.3`.
+const prefixTypes: Record<string, Ecosystem> = { ...purlTypes, pip: 'PyPI', go: 'Go', crates: 'crates.io', 'crates.io': 'crates.io', rubygems: 'RubyGems', packagist: 'Packagist' };
 const requirementLine = /^\s*([A-Za-z0-9][\w.-]*)\s*==\s*(\d[\w.!+-]*)\s*(?:#.*)?$/;
 const manifestDependency = /"((?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*)"\s*:\s*"(\d+\.\d+\.\d+[\w.+-]*)"/g;
 
@@ -114,11 +117,17 @@ const DESCRIBED_WEAKNESS = new RegExp(`\\b(?:${[
   /no\s+(?:attempt|retry|login|guess)\s+limits?|(?:unlimited|unthrottled)\s+(?:attempts|tries|retries|guesses)|\d[\s-]?digit\s+(?:code|pin|otp|token)/,
   /(?:never|doesn'?t|does\s+not)\s+expires?|plain[\s-]?text\s+passwords?|passwords?\s+(?:are\s+|is\s+)?(?:stored\s+)?in\s+plain[\s-]?text|hard[\s-]?coded\s+(?:secrets?|keys?|passwords?|credentials?|tokens?)/,
   /(?:md5|sha-?1|unsalted)\s+(?:hash(?:es|ed|ing)?\s+)?(?:for\s+)?passwords?|without\s+(?:any\s+)?(?:auth\w*|authori[sz]ation)\s+checks?/,
+  // Insecure settings described in words.
+  /(?:disabl\w*|skip\w*|turn\w*\s+off|ignor\w*)\s+(?:the\s+)?(?:ssl|tls|https|certificate|cert|hostname)\s+(?:verification|validation|checks?|errors?)/,
+  /public(?:ly)?\s+(?:readable|writable|accessible|read|write)|(?:anyone|everyone|anonymous\s+users?)\s+(?:can\s+)?(?:read|write|list|access|download)/,
+  /debug\s+mode\s+(?:on|enabled|in\s+production)|runs?\s+as\s+root|running\s+as\s+root|privileged\s+(?:mode|containers?)|default\s+(?:admin\s+)?(?:passwords?|credentials?)/,
+  /(?:api\s+keys?|secrets?|tokens?|credentials?|passwords?)\s+(?:stored\s+)?in\s+(?:the\s+)?(?:front[\s-]?end|client|browser|localstorage|local\s+storage|git|repo(?:sitory)?|source\s+code)/,
+  /world[\s-]?writable|wildcard\s+(?:cors|origins?)|allow\s+all\s+origins|alg(?:orithm)?\s*[:=]?\s*["']?none/,
 ].map((part) => part.source).join('|')})\\b`, 'i');
-const SYSTEM_WORDS = /\b(?:our|we|my|user|users|endpoint|api|service|server|app|feature|upload|fetch\w*|login|form|page|route|handler)\b/i;
+const SYSTEM_WORDS = /\b(?:our|we|my|user|users|endpoint|api|service|server|app|feature|upload|fetch\w*|login|form|page|route|handler|production|prod|bucket|policy|cluster|container|database|deploy\w*|config\w*|firewall|client)\b/i;
 
 function inlineCode(text: string): { language: CodeLanguage; code: string; inline: true } | null {
-  if (!INLINE_CODE.test(text) && !(DESCRIBED_WEAKNESS.test(text) && SYSTEM_WORDS.test(text))) return null;
+  if (!INLINE_CODE.test(text) && !checkMisconfigurations(text).length && !(DESCRIBED_WEAKNESS.test(text) && SYSTEM_WORDS.test(text))) return null;
   const language = PROSE_LANGUAGE.find(([, cue]) => cue.test(text))?.[0] ?? detectLanguage(text);
   return { language, code: text.trim(), inline: true };
 }
@@ -195,6 +204,11 @@ export function parseQuestion(text: string): QuestionTarget | null {
     if (overlaps(m)) continue;
     claim(m); addPackage(found, notes, 'npm', m[1]!, m[2]!, 'explicit');
   }
+  for (const m of prose.matchAll(/\b(pypi|pip|maven|golang|go|cargo|crates(?:\.io)?|nuget|gem|rubygems|composer|packagist):([^\s@]+)@([^\s?#,;)]+)/gi)) {
+    if (overlaps(m)) continue;
+    const ecosystem = prefixTypes[m[1]!.toLowerCase()]!;
+    claim(m); addPackage(found, notes, ecosystem, ecosystem === 'PyPI' || ecosystem === 'NuGet' || ecosystem === 'Maven' ? m[2]! : m[2]!.toLowerCase(), m[3]!, 'explicit');
+  }
   for (const m of prose.matchAll(/\b([A-Za-z0-9][\w-]*(?:\.[\w-]+)+):([\w.-]+):(\d[\w.-]*)/g)) {
     if (overlaps(m)) continue;
     claim(m); addPackage(found, notes, 'Maven', `${m[1]}:${m[2]}`, m[3]!, 'explicit');
@@ -206,6 +220,11 @@ export function parseQuestion(text: string): QuestionTarget | null {
   for (const m of prose.matchAll(/\b([a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:\/[\w.~-]+)+)@(v\d+\.\d+\.\d+[\w.+-]*)/g)) {
     if (overlaps(m)) continue;
     claim(m); addPackage(found, notes, 'Go', m[1]!, m[2]!, 'explicit');
+  }
+  // vendor/package@1.2.3 with no domain in the vendor is Composer's naming scheme.
+  for (const m of prose.matchAll(/(?:^|[\s(`'"])([A-Za-z0-9][\w-]*\/[A-Za-z0-9][\w.-]*)@(v?\d+(?:\.\d+)+[\w.+-]*)/g)) {
+    if (overlaps(m)) continue;
+    claim(m); addPackage(found, notes, 'Packagist', m[1]!.toLowerCase(), m[2]!.replace(/^v/, ''), 'explicit');
   }
   for (const m of prose.matchAll(/(?:^|[\s(`'"])((?:@[a-z0-9][\w.-]*\/)?[A-Za-z0-9][\w.-]*)@(v?\d+(?:\.\d+)*[\w.+-]*)/g)) {
     if (overlaps(m)) continue;
