@@ -168,7 +168,8 @@ async function run(limit: number, send: boolean) {
     let record: CallRecord & { at: string; receipt?: unknown; reason?: string; served_by?: unknown; usage?: unknown; cost_usd?: number | null };
     if (isDirect(k)) {
       try {
-        const answer = await askFrontier(FRONTIER!, c.prompt, AbortSignal.timeout(90_000));
+        // The reasoning model can take over 90 s; a call cut short still counts against the daily quota.
+        const answer = await askFrontier(FRONTIER!, c.prompt, AbortSignal.timeout(240_000));
         record = { case_id: c.id, contestant: k.key, status: 'delivered', body: answer.body, latency_ms: Date.now() - started,
           amount_uusdc: String(answer.cost_usd === null ? 0 : Math.round(answer.cost_usd * 1_000_000)), usage: answer.usage, cost_usd: answer.cost_usd, at: new Date().toISOString() };
       } catch (error) {
